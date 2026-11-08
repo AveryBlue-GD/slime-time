@@ -118,6 +118,10 @@ var _held := {}
 var _canvas: Control
 
 
+## See retire().
+var retired := false
+
+
 func _ready() -> void:
 	layer = 15
 	add_to_group(GROUP)
@@ -153,10 +157,12 @@ func _input(event: InputEvent) -> void:
 		visible = false  # someone is using a keyboard or a gamepad
 		return
 	if event is InputEventScreenTouch:
-		visible = true
+		visible = not retired
 		var transition := get_node_or_null("/root/Transition")
 		if event.pressed and transition != null and transition.tap_toast(event.position):
 			get_viewport().set_input_as_handled()  # (a tap on the WEAR IT toast wears the item and nothing else)
+			return
+		if retired:
 			return
 		if event.pressed:
 			_tap_start[event.index] = {pos = event.position, at = Time.get_ticks_msec()}
@@ -442,6 +448,13 @@ func joystick_rect() -> Rect2:
 func hide_controls() -> void:
 	_release_all()
 	visible = false
+
+
+## The run is over (chalice or dry-up): the controls go and a touch no longer brings them back, so the joystick, JUMP
+## and the ability buttons stay off the result screen until the next level's fresh scene.
+func retire() -> void:
+	retired = true
+	hide_controls()
 
 
 ## Lets go of the pause button's `menu` press, if it is held.

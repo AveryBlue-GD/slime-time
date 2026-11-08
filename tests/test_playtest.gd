@@ -98,6 +98,14 @@ func _in_game() -> void:
 	story._finish(true, "")
 	story.abilities._refresh()
 	_check(not story.hud.ability_pod.visible, "the icons are gone once the chalice is grabbed, and stay gone")
+	var tap := InputEventScreenTouch.new()
+	tap.position = Vector2(160, 150)
+	tap.pressed = true
+	story.touch_controls._input(tap)
+	tap = tap.duplicate()
+	tap.pressed = false
+	story.touch_controls._input(tap)
+	_check(not story.touch_controls.visible, "a real touch on the result screen does not bring the controls back")
 	story.queue_free()
 	await process_frame
 	progress.hard_mode = true

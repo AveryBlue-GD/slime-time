@@ -2921,7 +2921,7 @@ func _finish(did_win: bool, text: String) -> void:
 			_survey_enter(maze.goal)  # the goal is grabbed from just short of its cell
 	_commit_survey()
 	slime.frozen = true
-	touch_controls.hide_controls()
+	touch_controls.retire()
 	hud.result_slime_rect = _slime_screen_rect()  # (a re-fitted result panel covers or clears the slime)
 	# ANI-01 / ANI-02: in a played level the result is staged (a dry-up holds ~0.9 s on the drying slime first;
 	# a win drops the panel in and ticks its lines on). Tests and Reduce Motion show it at once.
