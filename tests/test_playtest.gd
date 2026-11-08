@@ -82,6 +82,10 @@ func _start(setup: Callable) -> Node:
 
 
 func _in_game() -> void:
+	for id in Abilities.ids():
+		var used := Abilities.icon(id).get_image().get_used_rect()
+		var art_center := TouchControls.icon_top_left(id, Vector2(100, 100)) + Vector2(used.position) * 2.0 + Vector2(used.size)
+		_check(art_center == Vector2(100, 100), id + " art centered in its circle")
 	progress.tutorial_seen = 0
 	progress.mode = progress.MODE_STORY
 	progress.hard_mode = false

@@ -364,6 +364,12 @@ func set_abilities(items: Array[Dictionary]) -> void:
 		_canvas.queue_redraw()
 
 
+## Where the 2x icon of ability `id` goes so that its visible art (not its 8x8 canvas) is centered on `center`.
+static func icon_top_left(id: String, center: Vector2) -> Vector2:
+	var used := Abilities.icon(id).get_image().get_used_rect()
+	return center - Vector2(used.position) * 2.0 - Vector2(used.size)
+
+
 ## True for an ability whose button aims before it fires (AbilityRunner.AIMED).
 static func aimed(id: String) -> bool:
 	return id in AbilityRunner.AIMED
@@ -534,7 +540,7 @@ func _draw_controls() -> void:
 		var ready: bool = int(item.left) > 0 and not item.get("locked", false) and (aimed(item.id) or not aim_ring)
 		_canvas.draw_circle(at, ABILITY_RADIUS, Color(color, 0.55) if held else dim)
 		_canvas.draw_arc(at, ABILITY_RADIUS, 0.0, TAU, 24, Color(color, 0.8 if ready else 0.35), 1.0)
-		_canvas.draw_texture_rect(Abilities.icon(item.id), Rect2(at + Vector2(-8, -10), Vector2(16, 16)), false,
+		_canvas.draw_texture_rect(Abilities.icon(item.id), Rect2(icon_top_left(item.id, at), Vector2(16, 16)), false,
 			Color(1, 1, 1, 0.95 if ready else 0.35))
 		if item.id == coach_id and fmod(_coach_clock, COACH_BLINK) < COACH_BLINK / 2.0:
 			_canvas.draw_arc(at, ABILITY_RADIUS + COACH_RING, 0.0, TAU, 24, UIKit.GOLD, 2.0)  # (the tutorial's ability: tap this)
