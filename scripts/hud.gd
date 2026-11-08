@@ -125,6 +125,8 @@ var dev_badge: Control
 ## (set_abilities; hidden without any).
 var ability_pod: Control
 var ability_row: HBoxContainer
+## The chalice was grabbed: the ability icons stay off the result screen.
+var _abilities_hidden := false
 var ability_items: Array[Dictionary] = []
 var _clock_icon: TextureRect
 var _message_center: CenterContainer
@@ -764,6 +766,13 @@ func set_boons(boons: Dictionary, bladders_left := 0) -> void:
 	_pods_changed()
 
 
+## The level is won: the ability icons go, so they never sit over the result panel.
+func hide_abilities() -> void:
+	_abilities_hidden = true
+	ability_pod.visible = false
+	_pods_changed()
+
+
 ## ABILITIES: `items` = [{id, left, max}] (AbilityRunner.strip): the icon, lit while its one use is
 ## left, dimmed once used. A use that just went pops its icon (not with
 ## Reduce Motion).
@@ -790,7 +799,7 @@ func set_abilities(items: Array[Dictionary]) -> void:
 			icon.modulate = Color(2.0, 2.0, 2.0)
 			icon.create_tween().tween_property(icon, "modulate",
 				Color.WHITE if lit else Color(0.5, 0.5, 0.55, 0.7), 0.35)
-	ability_pod.visible = not items.is_empty()
+	ability_pod.visible = not items.is_empty() and not _abilities_hidden
 	_pods_changed()
 
 

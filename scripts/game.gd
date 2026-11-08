@@ -2915,6 +2915,7 @@ func _finish(did_win: bool, text: String) -> void:
 	_end_coin_catches()
 	won = did_win
 	if did_win:
+		hud.hide_abilities()
 		survey_goal = true
 		if _survey_live:
 			_survey_enter(maze.goal)  # the goal is grabbed from just short of its cell

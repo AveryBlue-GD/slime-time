@@ -89,6 +89,11 @@ func _in_game() -> void:
 	var story: Node = await _start(func() -> void: pass)
 	_check(story.abilities != null and story.abilities.levels.size() == Abilities.ids().size(), "level 1 has every ability")
 	_check(story.coach != null, "level 1 teaches them when the tutorial was skipped")
+	_check(story.hud.ability_pod.visible, "the icons show while playing")
+	story.coach.skip()
+	story._finish(true, "")
+	story.abilities._refresh()
+	_check(not story.hud.ability_pod.visible, "the icons are gone once the chalice is grabbed, and stay gone")
 	story.queue_free()
 	await process_frame
 	progress.hard_mode = true
