@@ -782,11 +782,16 @@ func _refresh() -> void:
 
 
 static func tickets_hint_text() -> String:
+	if Playtest.tickets_locked():
+		return tickets_locked_text()
 	# i18n: bottom hint, max 300px; wraps onto 2 lines past that (inside the 312 px column), lines 2
 	return Loc.t("upgrades.hint_tickets", "TICKETS FROM THE RANDOMIZER - OFF IN HARD MODE")
 
 
 static func tickets_locked_text() -> String:
+	if Playtest.tickets_locked():
+		# i18n: bottom hint (playtest build), max 300px, 1 line
+		return Loc.t("upgrades.hint_tickets_full_game", "TICKETS AND ABILITY UPGRADES: FULL GAME")
 	# i18n: bottom hint, max 300px, 1 line
 	return Loc.t("upgrades.hint_tickets_locked", "EARN TICKETS IN THE RANDOMIZER FIRST")
 

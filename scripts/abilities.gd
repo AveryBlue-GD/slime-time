@@ -29,7 +29,7 @@ static func allowed_in(game: Node) -> bool:
 		return false
 	if game.has_method("is_weekly") and game.is_weekly():
 		return false  # (BM-03: the weekly maze's fixed loadout has no abilities)
-	return game.is_random() or game.descent
+	return game.is_random() or game.descent or Playtest.on()  # (the playtest build: story levels and training too)
 
 const LIST := [
 	{id = "rifle", name = "SLIME SNIPER", tag = "SHOOTS GOO", action = "ability_rifle", key = KEY_1},  # i18n: ignore (English source; shown via display_name)

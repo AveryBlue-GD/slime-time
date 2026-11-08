@@ -68,10 +68,10 @@ func _check_preset() -> void:
 func _check_build_script() -> void:
 	var script := FileAccess.get_file_as_string("res://tools/ios_build.sh")
 	_check(script != "", "tools/ios_build.sh exists")
-	_check("--export-debug \"iOS\" build/ios/DryTrying.ipa" in script, "ios_build.sh exports the iOS preset to build/ios")
-	_check("build/ios/DryTrying.xcodeproj" in script, "ios_build.sh builds the Xcode project the export writes")
+	_check("OUT=\"build/ios\"" in script and "--export-debug \"$PRESET\" \"$OUT/DryTrying.ipa\"" in script, "ios_build.sh exports the iOS preset to build/ios")
+	_check("$OUT/DryTrying.xcodeproj" in script, "ios_build.sh builds the Xcode project the export writes")
 	var text := FileAccess.get_file_as_string("res://export_presets.cfg")
-	_check(text.count("\napplication/app_store_team_id=\"ABCDE12345\"\n") == 1, "the team line ios_build.sh's sed rewrites is there once")
+	_check(text.count("\napplication/app_store_team_id=\"ABCDE12345\"\n") == 2, "the team line ios_build.sh's sed rewrites is in both iOS presets")
 	# (the awk for SKIP_DEMO=1 rewrites the first custom_features="" after name="iOS": it must be the iOS preset's own)
 	var at := text.find("\nname=\"iOS\"\n")
 	var next := text.find("\n[preset.", at + 1)

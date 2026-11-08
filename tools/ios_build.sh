@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 # Builds the full game for a personal iPhone install (free Apple ID) and puts it on the plugged-in iPhone.
 #   ./tools/ios_build.sh [TEAM_ID]
+# PLAYTEST=1: the "Dry Trying Playtest" app (preset "iOS Playtest", its own bundle id and save, installs beside the others).
+# BUILD_ONLY=1: stop after a signed build; nothing goes on the phone.
 # TEAM_ID (10 characters) defaults to the Personal Team Xcode signed in with (Xcode > Settings > Accounts).
 # Needs Xcode, the phone plugged in, unlocked and in Developer Mode. Run it again every 7 days to renew the install
 # (the save stays). Steps for the phone: docs/ios-personal-install.md
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+PRESET="iOS"
+OUT="build/ios"
+if [[ "${PLAYTEST:-}" == "1" ]]; then
+	PRESET="iOS Playtest"
+	OUT="build/ios-playtest"
+fi
+DERIVED="$OUT-derived"
 
 TEAM="${1:-}"
 if [[ -z "$TEAM" ]]; then
@@ -35,11 +45,16 @@ sed -i '' "s/^application\/app_store_team_id=\"ABCDE12345\"$/application\/app_st
 APP_TAG="FULL"
 [[ "${SKIP_DEMO:-}" == "1" ]] && APP_TAG="FULL SKIP"
 [[ "${DEMO_END:-}" == "1" ]] && APP_TAG="DEMO END"
+[[ "${PLAYTEST:-}" == "1" ]] && APP_TAG="PLAYTEST"
 STAMP="$COMMIT $(date +%m-%d) $(date +%H:%M) $APP_TAG"
 BUILD_NO="$(date +%Y%m%d).$(date +%H%M)"
 awk -v stamp="$STAMP" '{print} /^\[application\]$/ {print ""; print "config/version=\"" stamp "\""}' project.godot > build/project.godot.tmp \
 	&& mv build/project.godot.tmp project.godot
 sed -i '' "s/^application\/version=\"1\"$/application\/version=\"$BUILD_NO\"/" export_presets.cfg
+# The home-screen name comes from the project name; this build only (restored by the trap above).
+if [[ "${PLAYTEST:-}" == "1" ]]; then
+	sed -i '' 's/^config\/name="Dry Trying"$/config\/name="Dry Trying Playtest"/' project.godot
+fi
 echo "Build: $STAMP (bundle version $BUILD_NO)"
 # SKIP_DEMO=1: a test build whose save starts past the demo's levels (Progress.skip_demo_levels).
 if [[ "${SKIP_DEMO:-}" == "1" ]]; then
@@ -47,18 +62,24 @@ if [[ "${SKIP_DEMO:-}" == "1" ]]; then
 		export_presets.cfg > build/export_presets.cfg.tmp && mv build/export_presets.cfg.tmp export_presets.cfg
 fi
 
-rm -rf build/ios
-mkdir -p build/ios
-./tools/godot.sh --path . --headless --export-debug "iOS" build/ios/DryTrying.ipa
+rm -rf "$OUT"
+mkdir -p "$OUT"
+./tools/godot.sh --path . --headless --export-debug "$PRESET" "$OUT/DryTrying.ipa"
 
-rm -rf build/ios-derived/Build/Products  # (never an old app: the install below is this build)
-xcodebuild -project build/ios/DryTrying.xcodeproj -scheme DryTrying -configuration Debug -destination generic/platform=iOS \
-	-allowProvisioningUpdates -allowProvisioningDeviceRegistration -derivedDataPath build/ios-derived -quiet build
+rm -rf "$DERIVED/Build/Products"  # (never an old app: the install below is this build)
+xcodebuild -project "$OUT/DryTrying.xcodeproj" -scheme DryTrying -configuration Debug -destination generic/platform=iOS \
+	-allowProvisioningUpdates -allowProvisioningDeviceRegistration -derivedDataPath "$DERIVED" -quiet build
+
+APP="$DERIVED/Build/Products/Debug-iphoneos/DryTrying.app"
+if [[ "${BUILD_ONLY:-}" == "1" ]]; then
+	echo "Built and signed, not installed: $APP"
+	exit 0
+fi
 
 DEVICE=$(xcrun devicectl list devices 2>/dev/null | awk '/physical/ && (/connected/ || /available/) {for (i = 1; i <= NF; i++) if ($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) {print $i; exit}}')
 if [[ -z "$DEVICE" ]]; then
 	echo "Built, but no iPhone found: plug it in, unlock it, and run this again." >&2
 	exit 1
 fi
-xcrun devicectl device install app --device "$DEVICE" build/ios-derived/Build/Products/Debug-iphoneos/DryTrying.app
+xcrun devicectl device install app --device "$DEVICE" "$APP"
 echo "Installed on the iPhone. Open Dry Trying on the phone."

@@ -862,7 +862,10 @@ func show_rewards(info: Dictionary) -> void:
 			child.queue_free()
 		_rewards_row2.visible = false
 	rewards_texts.clear()
-	if info.get("dev", false):
+	if info.get("tickets_locked", false):
+		# i18n: result reward line (playtest build), max 296px, 1 line
+		_reward_label(Loc.t("result.tickets_locked", "TICKETS: FULL GAME"), MEDAL_OWNED)
+	elif info.get("dev", false):
 		_reward_label("DEV TOGGLES: NO MEDALS, RECORDS OR TICKETS", MEDAL_OWNED)
 	elif info.get("relaxed", false):
 		_reward_label(Loc.t("result.relaxed", "RELAXED: NO MEDALS, RECORDS OR TICKETS"), MEDAL_OWNED)  # i18n: max 296px

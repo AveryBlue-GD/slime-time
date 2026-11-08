@@ -1819,6 +1819,8 @@ func random_tickets_due(attempt := 1, seed_value := 0, factor := 1.0, daily := f
 ## `factor` = random_length_factor of the maze (1.0 = the table as is).
 func random_payout(attempt := 1, seed_value := 0, factor := 1.0, daily := false) -> Dictionary:
 	_check_pay_day()
+	if Playtest.tickets_locked():
+		return {tickets = 0, table = 0, cap = "locked"}
 	if daily:  # IMP2-05: the first daily win of the day pays a flat Economy.DAILY_WIN_TICKETS, past every cap but the day's own
 		if seed_paid_today(seed_value):
 			return {tickets = 0, table = Economy.DAILY_WIN_TICKETS, cap = "paid"}
@@ -1846,6 +1848,8 @@ func seed_paid_today(seed_value: int) -> bool:
 
 ## Adds tickets (kept within 0-99,999; the amount actually added is returned). Saves unless told not to.
 func add_tickets(amount: int, save := true) -> int:
+	if amount > 0 and Playtest.tickets_locked():
+		return 0  # (the playtest build on mobile: tickets are the full game's)
 	var before := tickets
 	tickets = clampi(tickets + amount, 0, TICKETS_MAX)
 	var added := tickets - before
@@ -3036,7 +3040,10 @@ func buy_workshop(id: String) -> bool:
 ## The level in effect: 0 while the abilities are switched off (Economy.ABILITIES_ENABLED); the saved
 ## level stays in `abilities`.
 func ability_level(id: String) -> int:
-	return int(abilities.get(id, 0)) if Economy.abilities_on() else 0
+	if not Economy.abilities_on():
+		return 0
+	var saved := int(abilities.get(id, 0))
+	return maxi(saved, mini(1, Abilities.max_level(id))) if Playtest.on() else saved  # (the playtest build: level 1 from the start)
 
 
 ## What the next level of ability `id` costs (0 when maxed, and in dev mode).
@@ -3050,7 +3057,7 @@ func abilities_open() -> bool:
 
 
 func can_buy_ability(id: String) -> bool:
-	return abilities_open() and Demo.ability_open(id) and Abilities.max_level(id) > 0 and ability_level(id) < Abilities.max_level(id) \
+	return not Playtest.tickets_locked() and abilities_open() and Demo.ability_open(id) and Abilities.max_level(id) > 0 and ability_level(id) < Abilities.max_level(id) \
 		and ability_cost(id) <= tickets
 
 

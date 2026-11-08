@@ -204,6 +204,8 @@ func _next() -> void:
 func _finish_step() -> void:
 	game.progress.mark_tutorial_seen(bit(current))
 	current = ""
+	if game.get("training") == true:  # (the playtest build: a lesson's cost never leaves the low training meter too dry for the next)
+		game.refill_for_lesson()
 	runner.set_locked("")  # (between lines: none)
 	_wait = GAP
 	game.slime.hold = false
@@ -258,6 +260,8 @@ func _stop() -> void:
 	if skip_pod:
 		skip_pod.visible = false
 	set_physics_process(false)
+	if game.get("training") == true:
+		game.ability_lines_done()
 
 
 # ---------------------------------------------------------------- the SKIP pod

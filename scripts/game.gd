@@ -591,7 +591,9 @@ func _ready() -> void:
 	add_child(restart_prompt)
 	_put_on_hat()
 	abilities = AbilityRunner.create(self)
-	coach = AbilityCoach.create(self) if abilities and not training else null
+	coach = AbilityCoach.create(self) if abilities and (not training or Playtest.on()) else null
+	if training and abilities and coach == null:  # (the playtest build, after the ability lines: training stays scripted)
+		abilities.set_locked("")
 	if progress and not is_random() and not descent and not hard_mode and level <= TutorialCues.MAX_LEVEL \
 			and level > progress.levels_cleared and progress.randoms_won == 0:
 		var cues := TutorialCues.new()
@@ -682,7 +684,7 @@ func _physics_process(delta: float) -> void:
 		_spawn_at = Vector2.INF
 		hud.release_player_rect()  # (the intro texts' slime room was for the spawn spot only)
 	_relight(pos)
-	if training:
+	if training and not (coach != null and coach.is_physics_processing()):
 		_training_lines_step(delta)
 	if finished or preview_card_up or slime.hold:
 		return  # (the preview's card, the ability tutorial's hold: no clock, no drain)
@@ -1790,6 +1792,24 @@ func _setup_training() -> void:
 const TRAINING_CUES_SCRIPT := "res://scripts/training_cues.gd"
 
 
+## Between the playtest build's ability lines in the training maze: the attempt's meter again.
+func refill_for_lesson() -> void:
+	slime_remaining = Training.start_percent(training_attempt)
+	hud.set_slime(slime_remaining)
+
+
+## The playtest build's ability lines in the training maze are done: back to the scripted run (abilities held back,
+## the attempt's meter restored, the first training line).
+func ability_lines_done() -> void:
+	abilities.set_locked("")
+	if finished:
+		return
+	slime_remaining = Training.start_percent(training_attempt)
+	hud.set_slime(slime_remaining)
+	if training_attempt == 1 and not Training.coin_taken:
+		_training_line("coin_ahead")
+
+
 func _begin_training_beats() -> void:
 	if not is_inside_tree():
 		return
@@ -1798,7 +1818,7 @@ func _begin_training_beats() -> void:
 		training_beat("restart")
 		_chalice_left = Training.CHALICE_LINE_TIME
 		_training_line("chalice")
-	elif not Training.coin_taken:
+	elif not Training.coin_taken and coach == null:  # (the playtest build's ability lines go first)
 		_training_line("coin_ahead")
 
 
@@ -2735,6 +2755,8 @@ func _on_goal_body_entered(body: Node2D) -> void:
 				hud.show_rewards({relaxed = true})
 			elif assisted:
 				hud.show_rewards({assisted = true})
+			elif due.cap == "locked":
+				hud.show_rewards({tickets_locked = true})
 			elif due.cap == "paid":
 				hud.show_rewards({repeat = true})
 			else:

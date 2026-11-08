@@ -1764,6 +1764,13 @@ msgctxt "hud.pod.paid_run"
 msgid "PAID RUN {slot}/{total}"
 msgstr "THƯỞNG {slot}/{total}"
 
+#. result reward line (playtest build), max 296px, 1 line
+#. budget: max 296px, lines 1
+#: scripts/hud.gd
+msgctxt "result.tickets_locked"
+msgid "TICKETS: FULL GAME"
+msgstr ""
+
 #. max 296px
 #. budget: max 296px
 #: scripts/hud.gd
@@ -3777,6 +3784,13 @@ msgstr "RÚT XU RA LÚC NÀO CŨNG ĐƯỢC"
 msgctxt "upgrades.hint_tickets"
 msgid "TICKETS FROM THE RANDOMIZER - OFF IN HARD MODE"
 msgstr "VÉ TỪ CỔNG NGẪU NHIÊN - TẮT Ở MỨC KHÓ"
+
+#. bottom hint (playtest build), max 300px, 1 line
+#. budget: max 300px, lines 1
+#: scripts/ui/upgrades_screen.gd
+msgctxt "upgrades.hint_tickets_full_game"
+msgid "TICKETS AND ABILITY UPGRADES: FULL GAME"
+msgstr ""
 
 #. bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1

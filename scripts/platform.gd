@@ -57,6 +57,8 @@ static var _flag_read := false
 static var _fullscreen_ok := -1
 ## Tests: 1 = run as the demo, 0 = the full game, -1 = the real build / launch flag (is_demo).
 static var demo_override := -1
+## Tests: 1 = the playtest build, 0 = not, -1 = the real build / launch flag (is_playtest).
+static var playtest_override := -1
 static var _demo_flag := -1
 ## Tests: 1 / 0 = running on a Steam Deck or not (instead of the `SteamDeck` environment variable), -1 = real;
 ## a pad count to use instead of Input.get_connected_joypads() (-1 = real).
@@ -239,6 +241,13 @@ static func is_demo() -> bool:
 	return _demo_flag == 1
 
 
+## The playtest build (scripts/playtest.gd): the export feature `playtest`, or the debug flag `--playtest`.
+static func is_playtest() -> bool:
+	if playtest_override >= 0:
+		return playtest_override == 1
+	return OS.has_feature("playtest") or "--playtest" in _user_args()
+
+
 ## True when browser APIs (JavaScriptBridge) exist. Never overridden: guard every JS call with this.
 static func has_js() -> bool:
 	return OS.has_feature("web")
@@ -390,6 +399,7 @@ static func reset_overrides() -> void:
 	window_override = Vector2i.ZERO
 	last_input = INPUT_KEYS
 	demo_override = -1
+	playtest_override = -1
 	steam_deck_override = -1
 	pads_override = -1
 	ipad_override = -1

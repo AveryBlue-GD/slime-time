@@ -199,6 +199,8 @@ static var random_tickets_force := -1
 
 
 static func random_tickets() -> int:
+	if Playtest.tickets_locked():
+		return 0
 	return RANDOM_TICKETS if random_tickets_force < 0 else random_tickets_force
 const RANDOM_TICKET_PAY := 1
 ## A win with no MORE SLIME bought, or on a typed / replayed seed, pays at most this.
