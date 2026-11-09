@@ -9,4 +9,4 @@ const NORMAL := {cells = Vector2i(20, 11), seed = 7132, branching = 0.21, run = 
 
 static func line() -> String:
 	# i18n: joke under the level name, one line, max 296px. Keep it funny, not literal.
-	return Loc.t("story.level_7", "COLDER NOW. SLIME DOES NOT SHIVER, IT JIGGLES")
+	return Loc.t("story.level_7", "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES")

@@ -51,7 +51,7 @@ reported here but do not fail them (the other languages are brought in line late
 | screen | node / key | English | kind | locales | widest (text vs box) |
 |---|---|---|---|---|---|
 | budget | ach.count | {n}/{total}  PAGE {page}/{pages} | overflow | 1: pseudo | pseudo [_____88/10  PÁĞÉ {page}/{page: 222x1 vs 150x1 |
-| budget | boards.empty | YOUR BEST TIMES LIVE HERE. PLAY DAILY TO START | overflow | 1: pseudo | pseudo [________ÝÖÜR BÉŚT TÍMÉŚ ŁÍVÉ : 343x1 vs 296x1 |
+| budget | boards.empty | YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START | overflow | 1: pseudo | pseudo [________ÝÖÜR BÉŚT TÍMÉŚ ŁÍVÉ : 343x1 vs 296x1 |
 | budget | boards.ghost_on | SHOW GHOST | overflow | 1: pseudo | pseudo [_ŚHÖW ĞHÖŚT_]: 74x1 vs 70x1 |
 | budget | boards.play_daily | PLAY DAILY | overflow | 1: pseudo | pseudo [_PŁÁÝ ĐÁÍŁÝ_]: 73x1 vs 70x1 |
 | budget | boards.play_weekly | PLAY WEEKLY | overflow | 1: pseudo | pseudo [_PŁÁÝ WÉÉKŁÝ__]: 86x1 vs 80x1 |
@@ -76,15 +76,15 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | hub.prompt.weekly_ends_d | #{n}  ENDS IN {d}D | overflow | 1: pseudo | pseudo [___#88  ÉÑĐŚ ÍÑ {d}Đ___]: 132x1 vs 130x1 |
 | budget | hub.prompt.weekly_ends_h | #{n}  ENDS IN {h}H | overflow | 1: pseudo | pseudo [___#88  ÉÑĐŚ ÍÑ {h}H___]: 131x1 vs 130x1 |
 | budget | hub.quit.button | QUIT | overflow | 1: de | de BEENDEN: 42x1 vs 40x1 |
-| budget | hub.tour.coins_practice | THE PRACTICE COIN WAS FAKE. SORRY | overflow | 1: pseudo | pseudo [______THÉ PRÁÇTÍÇÉ ÇÖÍÑ WÁŚ F: 248x1 vs 192x1 |
+| budget | hub.tour.coins_practice | THE PRACTICE COIN WAS FAKE  SORRY | overflow | 1: pseudo | pseudo [______THÉ PRÁÇTÍÇÉ ÇÖÍÑ WÁŚ F: 248x1 vs 192x1 |
 | budget | hub.tour.coins | COINS STILL HIDING IN EACH LEVEL | overflow | 1: pseudo | pseudo [_____ÇÖÍÑŚ ŚTÍŁŁ HÍĐÍÑĞ ÍÑ ÉÁ: 235x1 vs 192x1 |
 | budget | hub.tour.maps | MAPS OF EVERY LEVEL YOU SMEARED | overflow | 1: pseudo | pseudo [_____MÁPŚ ÖF ÉVÉRÝ ŁÉVÉŁ ÝÖÜ : 239x1 vs 192x1 |
 | budget | hub.tour.random_locked_demo | LOCKED: BEAT {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT 88 ŁÉVÉŁŚ : 225x1 vs 192x1 |
 | budget | hub.tour.random_locked | LOCKED: BEAT ALL {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT ÁŁŁ 88 ŁÉV: 251x1 vs 192x1 |
-| budget | hub.tour.settings | SOUND, KEYS, FOG. THE BORING SIGN | overflow | 1: pseudo | pseudo [______ŚÖÜÑĐ, KÉÝŚ, FÖĞ. THÉ B: 241x1 vs 192x1 |
-| budget | hub.tour.story | HOME. IT TURNS, HIT THE WHEEL | overflow | 1: pseudo | pseudo [_____HÖMÉ. ÍT TÜRÑŚ, HÍT THÉ : 208x1 vs 192x1 |
+| budget | hub.tour.settings | SOUND, KEYS, FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [______ŚÖÜÑĐ, KÉÝŚ, FÖĞ  THÉ B: 241x1 vs 192x1 |
+| budget | hub.tour.story | HOME  IT TURNS, HIT THE WHEEL | overflow | 1: pseudo | pseudo [_____HÖMÉ  ÍT TÜRÑŚ, HÍT THÉ : 208x1 vs 192x1 |
 | budget | hub.tour.upgrades | COINS GO IN, STRONGER GOO COMES OUT | overflow | 1: pseudo | pseudo [______ÇÖÍÑŚ ĞÖ ÍÑ, ŚTRÖÑĞÉR Ğ: 256x1 vs 192x1 |
-| budget | hub.tour.wardrobe | SKINS, HATS, TRAILS. DRY UP IN STYLE | overflow | 1: pseudo | pseudo [______ŚKÍÑŚ, HÁTŚ, TRÁÍŁŚ. ĐR: 259x1 vs 192x1 |
+| budget | hub.tour.wardrobe | SKINS, HATS, TRAILS  DRY UP IN STYLE | overflow | 1: pseudo | pseudo [______ŚKÍÑŚ, HÁTŚ, TRÁÍŁŚ  ĐR: 259x1 vs 192x1 |
 | budget | hub.tour.wheel_free | SPIN FOR PRIZES, THE FIRST IS FREE | overflow | 1: pseudo | pseudo [______ŚPÍÑ FÖR PRÍŻÉŚ, THÉ FÍ: 246x1 vs 192x1 |
 | budget | hub.tour.wheel | SPIN FOR PRIZES, BRING TICKETS | overflow | 1: pseudo | pseudo [_____ŚPÍÑ FÖR PRÍŻÉŚ, BRÍÑĞ T: 218x1 vs 192x1 |
 | budget | hud.left_last_maze | LEFT LAST MAZE: ATTEMPT {n} | overflow | 1: pseudo | pseudo [____ŁÉFT ŁÁŚT MÁŻÉ: ÁTTÉMPT 8: 196x1 vs 140x- |
@@ -99,8 +99,8 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | settings.relaxed.hint | RELAXED: MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ: MÖRÉ ŚŁÍMÉ, Ñ: 308x1 vs 296x1 |
 | budget | skins.locked_pastel | PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count}) | overflow | 2: pseudo, pseudo | pseudo [__________PÁŚTÉŁ ŁÖÇKÉĐ - WÍÑ: 360x1 vs 300x1 |
 | budget | skins.pastel.off | PASTEL: OFF | overflow | 1: pseudo | pseudo [_PÁŚTÉŁ: ÖFF__]: 82x1 vs 72x1 |
-| budget | story.level_7 | COLDER NOW. SLIME DOES NOT SHIVER, IT JIGGLES | overflow | 1: pseudo | pseudo [________ÇÖŁĐÉR ÑÖW. ŚŁÍMÉ ĐÖÉ: 330x1 vs 296x- |
-| budget | story.level_8 | A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE | overflow | 1: pseudo | pseudo [________Á ÇÉŁŁ FÖR THÉ FÖRĞÖT: 358x1 vs 296x- |
+| budget | story.level_7 | COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES | overflow | 1: pseudo | pseudo [________ÇÖŁĐÉR ÑÖW  ŚŁÍMÉ ĐÖÉ: 330x1 vs 296x- |
+| budget | story.level_8 | A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE | overflow | 1: pseudo | pseudo [________Á ÇÉŁŁ FÖR THÉ FÖRĞÖT: 358x1 vs 296x- |
 | budget | training.chalice | FIND THE CHALICE TO GET OUT! | overflow | 1: pseudo | pseudo [_____FÍÑĐ THÉ ÇHÁŁÍÇÉ TÖ ĞÉT : 207x1 vs 184x1 |
 | budget | training.coin_ahead | A COIN IS UP AHEAD, GRAB IT! | overflow | 1: pseudo | pseudo [_____Á ÇÖÍÑ ÍŚ ÜP ÁHÉÁĐ, ĞRÁB: 197x1 vs 184x1 |
 | budget | training.coin_use | COINS BUY UPGRADES IN THE HUB | overflow | 1: pseudo | pseudo [_____ÇÖÍÑŚ BÜÝ ÜPĞRÁĐÉŚ ÍÑ TH: 217x1 vs 184x1 |

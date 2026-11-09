@@ -9,4 +9,4 @@ const NORMAL := {cells = Vector2i(22, 12), seed = 8131, branching = 0.12, run = 
 
 static func line() -> String:
 	# i18n: joke under the level name, one line, max 296px. Keep it funny, not literal.
-	return Loc.t("story.level_8", "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE")
+	return Loc.t("story.level_8", "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE")

@@ -133,16 +133,16 @@ func _full_tour() -> void:
 	_check(tour != null and hub.back_station().id == "story", "due: the tour is there, the archway at the back")
 	_check(hub.near.get("id", "") == "rotor" and hub.slime.position == hub.rotor.position + TourScript.SPAWN_FROM_WHEEL,
 		"...the slime starts next to the wheel")
-	_check(hub.prompt_name.text == "HOME. IT TURNS, HIT THE WHEEL" and hub.prompt_key.text == "F" and hub.prompt.visible,
-		"...the prompt box says HOME. IT TURNS, HIT THE WHEEL F")
+	_check(hub.prompt_name.text == "HOME  IT TURNS, HIT THE WHEEL" and hub.prompt_key.text == "F" and hub.prompt.visible,
+		"...the prompt box says HOME  IT TURNS, HIT THE WHEEL F")
 	_check(tour.guided and tour.skip_pod == null and tour.arrow == null, "...guided (the first visit): no SKIP pod, no arrow yet")
 	var heard: Array = []
 	hub.room_turned.connect(func(id: String, _dir: int) -> void: heard.append(id))
 	var expected := {
 		maps = "MAPS OF EVERY LEVEL YOU SMEARED", upgrades = "COINS GO IN, STRONGER GOO COMES OUT",
-		quit = "THE TRAPDOOR, FOR BEDTIME", coins = "THE PRACTICE COIN WAS FAKE. SORRY",
-		random = "LOCKED: BEAT ALL %d LEVELS FIRST" % Levels.COUNT, settings = "SOUND, KEYS, FOG. THE BORING SIGN",
-		wheel = "SPIN FOR PRIZES, THE FIRST IS FREE", wardrobe = "SKINS, HATS, TRAILS. DRY UP IN STYLE",
+		quit = "THE TRAPDOOR, FOR BEDTIME", coins = "THE PRACTICE COIN WAS FAKE  SORRY",
+		random = "LOCKED: BEAT ALL %d LEVELS FIRST" % Levels.COUNT, settings = "SOUND, KEYS, FOG  THE BORING SIGN",
+		wheel = "SPIN FOR PRIZES, THE FIRST IS FREE", wardrobe = "SKINS, HATS, TRAILS  DRY UP IN STYLE",
 	}
 	var widest := 0
 	for i in range(1, hub.stations.size()):
@@ -404,7 +404,7 @@ func _web_and_replay() -> void:
 	progress.training_skipped = true
 	progress.training_coin = false
 	hub = await _open()
-	_check(hub.tour != null and hub.prompt_name.text == "HOME. IT TURNS, HIT THE WHEEL", "a SETTINGS replay: the tour again")
+	_check(hub.tour != null and hub.prompt_name.text == "HOME  IT TURNS, HIT THE WHEEL", "a SETTINGS replay: the tour again")
 	for i in 4:
 		await _turn(hub)
 	_check(hub.prompt_name.text == "COINS STILL HIDING IN EACH LEVEL", "...no practice coin picked up: the coin bag's plain line")

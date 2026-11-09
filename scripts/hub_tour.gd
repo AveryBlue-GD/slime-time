@@ -302,7 +302,7 @@ func _end_line() -> String:
 func station_line(id: String) -> String:
 	match id:
 		"story":
-			return Loc.t("hub.tour.story", "HOME. IT TURNS, HIT THE WHEEL")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
+			return Loc.t("hub.tour.story", "HOME  IT TURNS, HIT THE WHEEL")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 		"maps":
 			return Loc.t("hub.tour.maps", "MAPS OF EVERY LEVEL YOU SMEARED")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 		"upgrades":
@@ -312,7 +312,7 @@ func station_line(id: String) -> String:
 		"coins":
 			if not Progress.training_coin:
 				return Loc.t("hub.tour.coins", "COINS STILL HIDING IN EACH LEVEL")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
-			return Loc.t("hub.tour.coins_practice", "THE PRACTICE COIN WAS FAKE. SORRY")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line (the training's coin is never saved)
+			return Loc.t("hub.tour.coins_practice", "THE PRACTICE COIN WAS FAKE  SORRY")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line (the training's coin is never saved)
 		"random":
 			if Demo.on() and not Demo.randomizer_open():
 				return Demo.full_game_text()  # (the web demo: no randomizer)
@@ -326,7 +326,7 @@ func station_line(id: String) -> String:
 				return Loc.t("hub.tour.random_locked_demo", "LOCKED: BEAT {count} LEVELS FIRST", {count = Demo.levels()})
 			return Loc.t("hub.tour.random_locked", "LOCKED: BEAT ALL {count} LEVELS FIRST", {count = Levels.COUNT})  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {count} = 10
 		"settings":
-			return Loc.t("hub.tour.settings", "SOUND, KEYS, FOG. THE BORING SIGN")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
+			return Loc.t("hub.tour.settings", "SOUND, KEYS, FOG  THE BORING SIGN")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 		"wheel":
 			if not Demo.hat_wheel_open():
 				return Demo.full_game_text()  # (the web demo: no hat wheel)
@@ -336,7 +336,7 @@ func station_line(id: String) -> String:
 				return Loc.t("hub.tour.wheel_free", "SPIN FOR PRIZES, THE FIRST IS FREE")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 			return Loc.t("hub.tour.wheel", "SPIN FOR PRIZES, BRING TICKETS")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 		"wardrobe":
-			return Loc.t("hub.tour.wardrobe", "SKINS, HATS, TRAILS. DRY UP IN STYLE")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
+			return Loc.t("hub.tour.wardrobe", "SKINS, HATS, TRAILS  DRY UP IN STYLE")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 	return ""
 
 

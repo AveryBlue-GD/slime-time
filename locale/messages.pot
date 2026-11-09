@@ -1560,7 +1560,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.story"
-msgid "HOME. IT TURNS, HIT THE WHEEL"
+msgid "HOME  IT TURNS, HIT THE WHEEL"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1595,7 +1595,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins_practice"
-msgid "THE PRACTICE COIN WAS FAKE. SORRY"
+msgid "THE PRACTICE COIN WAS FAKE  SORRY"
 msgstr ""
 
 #. hub tour line (demo build: the portal plays the FULL GAME PREVIEW maze) in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1628,7 +1628,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.settings"
-msgid "SOUND, KEYS, FOG. THE BORING SIGN"
+msgid "SOUND, KEYS, FOG  THE BORING SIGN"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1649,7 +1649,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wardrobe"
-msgid "SKINS, HATS, TRAILS. DRY UP IN STYLE"
+msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
 msgstr ""
 
 #. the stick / joystick held left, max 30px
@@ -1905,21 +1905,21 @@ msgstr ""
 #. budget: max 296px
 #: scripts/level_data/level_01.gd
 msgctxt "story.level_1"
-msgid "SPLAT. IT IS DAMP, UP IS THAT WAY"
+msgid "SPLAT  IT IS DAMP, UP IS THAT WAY"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_02.gd
 msgctxt "story.level_2"
-msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU"
+msgid "THE MINERS LEFT IN A HURRY  SO WOULD YOU"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_03.gd
 msgctxt "story.level_3"
-msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY"
+msgid "SOMEONE SWEPT THE SAND  NOT RECENTLY"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1940,21 +1940,21 @@ msgstr ""
 #. budget: max 296px
 #: scripts/level_data/level_06.gd
 msgctxt "story.level_6"
-msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY"
+msgid "THE RESIDENTS ARE QUIET  SUSPICIOUSLY"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_07.gd
 msgctxt "story.level_7"
-msgid "COLDER NOW. SLIME DOES NOT SHIVER, IT JIGGLES"
+msgid "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_08.gd
 msgctxt "story.level_8"
-msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE"
+msgid "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE"
 msgstr ""
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1968,7 +1968,7 @@ msgstr ""
 #. budget: max 296px
 #: scripts/level_data/level_10.gd
 msgctxt "story.level_10"
-msgid "HOT. THE WAY OUT IS THE CRATER, RUN"
+msgid "HOT  THE WAY OUT IS THE CRATER, RUN"
 msgstr ""
 
 #. toast, max 296px, 2 lines
@@ -2003,7 +2003,7 @@ msgstr ""
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast_reward"
-msgid "ACHIEVEMENT: {goal}. REWARD: {name}"
+msgid "ACHIEVEMENT: {goal}  REWARD: {name}"
 msgstr ""
 
 #. unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
@@ -2302,7 +2302,7 @@ msgstr ""
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.empty"
-msgid "YOUR BEST TIMES LIVE HERE. PLAY DAILY TO START"
+msgid "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"
 msgstr ""
 
 #. boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
@@ -3947,13 +3947,13 @@ msgstr ""
 #. Shown inside the game canvas when the browser has no canvas support. In a browser font, mixed case, not the pixel font.
 #: tools/web_shell.html
 msgctxt "web.canvas"
-msgid "Your browser does not support the canvas tag."
+msgid "Your browser does not support the canvas tag"
 msgstr ""
 
 #. Bar at the top of the page. In a browser font, mixed case. SETTINGS and SAVE CODE are the game's own menu names: write them exactly as in this language's settings.title and settings.save_code.
 #: tools/web_shell.html
 msgctxt "web.storage"
-msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave. Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE."
+msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave  Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE"
 msgstr ""
 
 #. Button that dismisses the storage bar. In a browser font, mixed case.
@@ -3966,8 +3966,8 @@ msgstr ""
 #: tools/web_shell.html
 msgctxt "web.lost"
 msgid ""
-"The graphics stopped working (the browser reset WebGL).\n"
-"Your progress is saved."
+"The graphics stopped working (the browser reset WebGL)\n"
+"Your progress is saved"
 msgstr ""
 
 #. Button on the WebGL cover; reloads the page. In a browser font, mixed case; match the game's own RELOAD-style buttons (caps where the script has them).
@@ -3979,15 +3979,15 @@ msgstr ""
 #. Shown when the browser cannot even read the engine script. In a browser font, mixed case. Keep DRY TRYING (the game's name) and the browser names in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.unsupported"
-msgid "Dry Trying can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
+msgid "Dry Trying can't run in this browser  Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)"
 msgstr ""
 
 #. Shown when WebGL 2 or another feature is missing; followed by web.details and the list of missing features. In a browser font, mixed case.
 #: tools/web_shell.html
 msgctxt "web.no_webgl"
 msgid ""
-"Dry Trying can't run in this browser.\n"
-"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
+"Dry Trying can't run in this browser\n"
+"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on"
 msgstr ""
 
 #. Heading above the technical details (English engine messages). In a browser font, mixed case.
@@ -4005,13 +4005,13 @@ msgstr ""
 #. First line of the start-failure notice, followed by a blank line and the engine's English error text. In a browser font, mixed case.
 #: tools/web_shell.html
 msgctxt "web.start_failed"
-msgid "Dry Trying couldn't start. Reloading the page usually helps."
+msgid "Dry Trying couldn't start  Reloading the page usually helps"
 msgstr ""
 
 #. Shown when the engine fails without any message. In a browser font, mixed case.
 #: tools/web_shell.html
 msgctxt "web.unknown_error"
-msgid "An unknown error occurred."
+msgid "An unknown error occurred"
 msgstr ""
 
 #. Big button on phones before the game starts (goes full screen, turns sideways). In a browser font, caps, short: about 12 characters.
@@ -4029,5 +4029,5 @@ msgstr ""
 #. Small hint inside the TikTok / Instagram / Facebook / YouTube built-in browser. In a browser font, mixed case. Keep Chrome and Safari in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.in_app"
-msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser."
+msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser"
 msgstr ""

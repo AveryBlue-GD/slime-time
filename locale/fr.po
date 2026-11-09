@@ -1572,7 +1572,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.story"
-msgid "HOME. IT TURNS, HIT THE WHEEL"
+msgid "HOME  IT TURNS, HIT THE WHEEL"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1607,7 +1607,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins_practice"
-msgid "THE PRACTICE COIN WAS FAKE. SORRY"
+msgid "THE PRACTICE COIN WAS FAKE  SORRY"
 msgstr ""
 
 #. hub tour line (demo build: the portal plays the FULL GAME PREVIEW maze) in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1640,7 +1640,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.settings"
-msgid "SOUND, KEYS, FOG. THE BORING SIGN"
+msgid "SOUND, KEYS, FOG  THE BORING SIGN"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1661,7 +1661,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wardrobe"
-msgid "SKINS, HATS, TRAILS. DRY UP IN STYLE"
+msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
 msgstr ""
 
 #. the stick / joystick held left, max 30px
@@ -1919,7 +1919,7 @@ msgstr "- {name} -"
 #, fuzzy
 #| msgid "SPLAT. IT IS DAMP. UP IS THAT WAY."
 msgctxt "story.level_1"
-msgid "SPLAT. IT IS DAMP, UP IS THAT WAY"
+msgid "SPLAT  IT IS DAMP, UP IS THAT WAY"
 msgstr "SPLATCH. C’EST HUMIDE. LE HAUT, C’EST PAR LÀ."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1928,7 +1928,7 @@ msgstr "SPLATCH. C’EST HUMIDE. LE HAUT, C’EST PAR LÀ."
 #, fuzzy
 #| msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU."
 msgctxt "story.level_2"
-msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU"
+msgid "THE MINERS LEFT IN A HURRY  SO WOULD YOU"
 msgstr "LES MINEURS ONT FILÉ EN VITESSE. FAIS PAREIL."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1937,7 +1937,7 @@ msgstr "LES MINEURS ONT FILÉ EN VITESSE. FAIS PAREIL."
 #, fuzzy
 #| msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY."
 msgctxt "story.level_3"
-msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY"
+msgid "SOMEONE SWEPT THE SAND  NOT RECENTLY"
 msgstr "QUELQU’UN A BALAYÉ LE SABLE. PAS RÉCEMMENT."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1964,7 +1964,7 @@ msgstr "UN SLIME DANS LA VASE. PERSONNE NE VERRA RIEN."
 #, fuzzy
 #| msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY."
 msgctxt "story.level_6"
-msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY"
+msgid "THE RESIDENTS ARE QUIET  SUSPICIOUSLY"
 msgstr "LES RÉSIDENTS SONT CALMES. LOUCHEMENT CALMES."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1973,7 +1973,7 @@ msgstr "LES RÉSIDENTS SONT CALMES. LOUCHEMENT CALMES."
 #, fuzzy
 #| msgid "COLDER NOW. SLIME DOES NOT SHIVER. IT JIGGLES."
 msgctxt "story.level_7"
-msgid "COLDER NOW. SLIME DOES NOT SHIVER, IT JIGGLES"
+msgid "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES"
 msgstr "PLUS FROID. UN SLIME NE GRELOTTE PAS. IL TREMBLOTE."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1982,7 +1982,7 @@ msgstr "PLUS FROID. UN SLIME NE GRELOTTE PAS. IL TREMBLOTE."
 #, fuzzy
 #| msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE."
 msgctxt "story.level_8"
-msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE"
+msgid "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE"
 msgstr "UN CACHOT POUR LES OUBLIÉS. TOI, TU ES INOUBLIABLE."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -2000,7 +2000,7 @@ msgstr "TOUT BRILLE. LE JOUR NE DOIT PAS ÊTRE LOIN."
 #, fuzzy
 #| msgid "HOT. THE WAY OUT IS THE CRATER. RUN."
 msgctxt "story.level_10"
-msgid "HOT. THE WAY OUT IS THE CRATER, RUN"
+msgid "HOT  THE WAY OUT IS THE CRATER, RUN"
 msgstr "IL FAIT CHAUD. LA SORTIE, C’EST LE CRATÈRE. COURS."
 
 #. toast, max 296px, 2 lines
@@ -2035,7 +2035,7 @@ msgstr ""
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast_reward"
-msgid "ACHIEVEMENT: {goal}. REWARD: {name}"
+msgid "ACHIEVEMENT: {goal}  REWARD: {name}"
 msgstr ""
 
 #. unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
@@ -2334,7 +2334,7 @@ msgstr ""
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.empty"
-msgid "YOUR BEST TIMES LIVE HERE. PLAY DAILY TO START"
+msgid "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"
 msgstr ""
 
 #. boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
@@ -4004,13 +4004,13 @@ msgstr "LUEURS {now} -> {next}"
 #. Shown inside the game canvas when the browser has no canvas support. In a browser font, mixed case, not the pixel font.
 #: tools/web_shell.html
 msgctxt "web.canvas"
-msgid "Your browser does not support the canvas tag."
+msgid "Your browser does not support the canvas tag"
 msgstr "Votre navigateur ne prend pas en charge la balise canvas."
 
 #. Bar at the top of the page. In a browser font, mixed case. SETTINGS and SAVE CODE are the game's own menu names: write them exactly as in this language's settings.title and settings.save_code.
 #: tools/web_shell.html
 msgctxt "web.storage"
-msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave. Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE."
+msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave  Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE"
 msgstr "Votre navigateur bloque le stockage pour ce jeu : votre progression ne sera pas conservée quand vous quitterez la page. Autorisez les cookies et les données de site pour cette page, ou faites une copie avec RÉGLAGES > CODE DE SAUVEGARDE."
 
 #. Button that dismisses the storage bar. In a browser font, mixed case.
@@ -4023,8 +4023,8 @@ msgstr "OK"
 #: tools/web_shell.html
 msgctxt "web.lost"
 msgid ""
-"The graphics stopped working (the browser reset WebGL).\n"
-"Your progress is saved."
+"The graphics stopped working (the browser reset WebGL)\n"
+"Your progress is saved"
 msgstr ""
 "Les graphismes ne fonctionnent plus (le navigateur a réinitialisé WebGL).\n"
 "Votre progression est sauvegardée."
@@ -4040,7 +4040,7 @@ msgstr "RECHARGER"
 #, fuzzy
 #| msgid "Slime Time can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
 msgctxt "web.unsupported"
-msgid "Dry Trying can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
+msgid "Dry Trying can't run in this browser  Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)"
 msgstr "Slime Time ne peut pas fonctionner dans ce navigateur. Essayez une version récente de Chrome, Firefox, Edge ou Safari (iPhone/iPad : iOS 15 ou plus récent)."
 
 #. Shown when WebGL 2 or another feature is missing; followed by web.details and the list of missing features. In a browser font, mixed case.
@@ -4049,8 +4049,8 @@ msgstr "Slime Time ne peut pas fonctionner dans ce navigateur. Essayez une versi
 #| msgid "Slime Time can't run in this browser.\nIt needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
 msgctxt "web.no_webgl"
 msgid ""
-"Dry Trying can't run in this browser.\n"
-"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
+"Dry Trying can't run in this browser\n"
+"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on"
 msgstr ""
 "Slime Time ne peut pas fonctionner dans ce navigateur.\n"
 "Il faut WebGL 2 : essayez une version récente de Chrome, Firefox, Edge ou Safari (iPhone/iPad : iOS 15 ou plus récent) et vérifiez que l'accélération matérielle est activée."
@@ -4072,13 +4072,13 @@ msgstr "Les fonctions suivantes, nécessaires pour exécuter des projets Godot s
 #, fuzzy
 #| msgid "Slime Time couldn't start. Reloading the page usually helps."
 msgctxt "web.start_failed"
-msgid "Dry Trying couldn't start. Reloading the page usually helps."
+msgid "Dry Trying couldn't start  Reloading the page usually helps"
 msgstr "Slime Time n'a pas pu démarrer. Recharger la page aide en général."
 
 #. Shown when the engine fails without any message. In a browser font, mixed case.
 #: tools/web_shell.html
 msgctxt "web.unknown_error"
-msgid "An unknown error occurred."
+msgid "An unknown error occurred"
 msgstr "Une erreur inconnue s'est produite."
 
 #. Big button on phones before the game starts (goes full screen, turns sideways). In a browser font, caps, short: about 12 characters.
@@ -4096,7 +4096,7 @@ msgstr ""
 #. Small hint inside the TikTok / Instagram / Facebook / YouTube built-in browser. In a browser font, mixed case. Keep Chrome and Safari in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.in_app"
-msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser."
+msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser"
 msgstr ""
 
 #~ msgctxt "wheel.need_to_spin"

@@ -1204,7 +1204,7 @@ func check_achievements(silent := false) -> bool:
 				var reward := Achievements.reward_for(id)
 				if reward != "":
 					# i18n: unlock toast with a reward, max 296px, 2 lines; {goal} = the goal text, {name} = the cosmetic won (e.g. NIGHT PAPER)
-					notify_once("ach_" + id, Loc.t("ach.toast_reward", "ACHIEVEMENT: {goal}. REWARD: {name}", {goal = a.goal, name = Cosmetics.display_name(reward)}), "ach", reward)
+					notify_once("ach_" + id, Loc.t("ach.toast_reward", "ACHIEVEMENT: {goal}  REWARD: {name}", {goal = a.goal, name = Cosmetics.display_name(reward)}), "ach", reward)
 				else:
 					# i18n: unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
 					notify_once("ach_" + id, Loc.t("ach.toast", "ACHIEVEMENT: {goal}", {goal = a.goal}), "ach")

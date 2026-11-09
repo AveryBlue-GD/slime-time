@@ -1567,7 +1567,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.story"
-msgid "HOME. IT TURNS, HIT THE WHEEL"
+msgid "HOME  IT TURNS, HIT THE WHEEL"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1602,7 +1602,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins_practice"
-msgid "THE PRACTICE COIN WAS FAKE. SORRY"
+msgid "THE PRACTICE COIN WAS FAKE  SORRY"
 msgstr ""
 
 #. hub tour line (demo build: the portal plays the FULL GAME PREVIEW maze) in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1635,7 +1635,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.settings"
-msgid "SOUND, KEYS, FOG. THE BORING SIGN"
+msgid "SOUND, KEYS, FOG  THE BORING SIGN"
 msgstr ""
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
@@ -1656,7 +1656,7 @@ msgstr ""
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wardrobe"
-msgid "SKINS, HATS, TRAILS. DRY UP IN STYLE"
+msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
 msgstr ""
 
 #. the stick / joystick held left, max 30px
@@ -1908,7 +1908,7 @@ msgstr "- {name} -"
 #, fuzzy
 #| msgid "SPLAT. IT IS DAMP. UP IS THAT WAY."
 msgctxt "story.level_1"
-msgid "SPLAT. IT IS DAMP, UP IS THAT WAY"
+msgid "SPLAT  IT IS DAMP, UP IS THAT WAY"
 msgstr "철퍽. 축축하다. 위쪽은 저쪽이다."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1917,7 +1917,7 @@ msgstr "철퍽. 축축하다. 위쪽은 저쪽이다."
 #, fuzzy
 #| msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU."
 msgctxt "story.level_2"
-msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU"
+msgid "THE MINERS LEFT IN A HURRY  SO WOULD YOU"
 msgstr "광부들은 서둘러 떠났다. 너라도 그랬겠지."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1926,7 +1926,7 @@ msgstr "광부들은 서둘러 떠났다. 너라도 그랬겠지."
 #, fuzzy
 #| msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY."
 msgctxt "story.level_3"
-msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY"
+msgid "SOMEONE SWEPT THE SAND  NOT RECENTLY"
 msgstr "누군가 모래를 쓸었다. 최근은 아니다."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1953,7 +1953,7 @@ msgstr "슬라임 속의 슬라임. 아무도 눈치 못 챈다."
 #, fuzzy
 #| msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY."
 msgctxt "story.level_6"
-msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY"
+msgid "THE RESIDENTS ARE QUIET  SUSPICIOUSLY"
 msgstr "주민들이 조용하다. 수상할 만큼."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1962,7 +1962,7 @@ msgstr "주민들이 조용하다. 수상할 만큼."
 #, fuzzy
 #| msgid "COLDER NOW. SLIME DOES NOT SHIVER. IT JIGGLES."
 msgctxt "story.level_7"
-msgid "COLDER NOW. SLIME DOES NOT SHIVER, IT JIGGLES"
+msgid "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES"
 msgstr "더 추워졌다. 슬라임은 떨지 않는다. 출렁인다."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1971,7 +1971,7 @@ msgstr "더 추워졌다. 슬라임은 떨지 않는다. 출렁인다."
 #, fuzzy
 #| msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE."
 msgctxt "story.level_8"
-msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE"
+msgid "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE"
 msgstr "잊힌 자들의 감방. 너는 잊을 수 없는 존재다."
 
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
@@ -1989,7 +1989,7 @@ msgstr "엄청 반짝인다. 햇빛이 가까운 게 분명하다."
 #, fuzzy
 #| msgid "HOT. THE WAY OUT IS THE CRATER. RUN."
 msgctxt "story.level_10"
-msgid "HOT. THE WAY OUT IS THE CRATER, RUN"
+msgid "HOT  THE WAY OUT IS THE CRATER, RUN"
 msgstr "뜨겁다. 출구는 분화구다. 달려."
 
 #. toast, max 296px, 2 lines
@@ -2024,7 +2024,7 @@ msgstr ""
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast_reward"
-msgid "ACHIEVEMENT: {goal}. REWARD: {name}"
+msgid "ACHIEVEMENT: {goal}  REWARD: {name}"
 msgstr ""
 
 #. unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
@@ -2323,7 +2323,7 @@ msgstr ""
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.empty"
-msgid "YOUR BEST TIMES LIVE HERE. PLAY DAILY TO START"
+msgid "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"
 msgstr ""
 
 #. boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
@@ -3980,13 +3980,13 @@ msgstr "반짝임 {now} -> {next}"
 #. Shown inside the game canvas when the browser has no canvas support. In a browser font, mixed case, not the pixel font.
 #: tools/web_shell.html
 msgctxt "web.canvas"
-msgid "Your browser does not support the canvas tag."
+msgid "Your browser does not support the canvas tag"
 msgstr "브라우저가 canvas 태그를 지원하지 않아요."
 
 #. Bar at the top of the page. In a browser font, mixed case. SETTINGS and SAVE CODE are the game's own menu names: write them exactly as in this language's settings.title and settings.save_code.
 #: tools/web_shell.html
 msgctxt "web.storage"
-msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave. Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE."
+msgid "Your browser is blocking storage for this game, so your progress won't be kept when you leave  Allow cookies and site data for this page, or back up with SETTINGS > SAVE CODE"
 msgstr "브라우저가 이 게임의 저장소를 막고 있어서, 페이지를 나가면 진행 상황이 남지 않아요. 이 페이지의 쿠키와 사이트 데이터를 허용하거나 설정 > 저장 코드로 백업하세요."
 
 #. Button that dismisses the storage bar. In a browser font, mixed case.
@@ -3999,8 +3999,8 @@ msgstr "확인"
 #: tools/web_shell.html
 msgctxt "web.lost"
 msgid ""
-"The graphics stopped working (the browser reset WebGL).\n"
-"Your progress is saved."
+"The graphics stopped working (the browser reset WebGL)\n"
+"Your progress is saved"
 msgstr ""
 "그래픽이 멈췄어요 (브라우저가 WebGL을 초기화했어요).\n"
 "진행 상황은 저장되어 있어요."
@@ -4016,7 +4016,7 @@ msgstr "새로고침"
 #, fuzzy
 #| msgid "Slime Time can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
 msgctxt "web.unsupported"
-msgid "Dry Trying can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
+msgid "Dry Trying can't run in this browser  Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)"
 msgstr "Slime Time은 이 브라우저에서 실행할 수 없어요. 최신 Chrome, Firefox, Edge, Safari를 써 보세요 (iPhone/iPad: iOS 15 이상)."
 
 #. Shown when WebGL 2 or another feature is missing; followed by web.details and the list of missing features. In a browser font, mixed case.
@@ -4025,8 +4025,8 @@ msgstr "Slime Time은 이 브라우저에서 실행할 수 없어요. 최신 Chr
 #| msgid "Slime Time can't run in this browser.\nIt needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
 msgctxt "web.no_webgl"
 msgid ""
-"Dry Trying can't run in this browser.\n"
-"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
+"Dry Trying can't run in this browser\n"
+"It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on"
 msgstr ""
 "Slime Time은 이 브라우저에서 실행할 수 없어요.\n"
 "WebGL 2가 필요해요. 최신 Chrome, Firefox, Edge, Safari를 써 보고 (iPhone/iPad: iOS 15 이상), 하드웨어 가속이 켜져 있는지 확인하세요."
@@ -4048,13 +4048,13 @@ msgstr "웹에서 Godot 프로젝트를 실행하는 데 필요한 다음 기능
 #, fuzzy
 #| msgid "Slime Time couldn't start. Reloading the page usually helps."
 msgctxt "web.start_failed"
-msgid "Dry Trying couldn't start. Reloading the page usually helps."
+msgid "Dry Trying couldn't start  Reloading the page usually helps"
 msgstr "Slime Time을 시작하지 못했어요. 페이지를 새로고침하면 대개 해결돼요."
 
 #. Shown when the engine fails without any message. In a browser font, mixed case.
 #: tools/web_shell.html
 msgctxt "web.unknown_error"
-msgid "An unknown error occurred."
+msgid "An unknown error occurred"
 msgstr "알 수 없는 오류가 발생했어요."
 
 #. Big button on phones before the game starts (goes full screen, turns sideways). In a browser font, caps, short: about 12 characters.
@@ -4072,7 +4072,7 @@ msgstr ""
 #. Small hint inside the TikTok / Instagram / Facebook / YouTube built-in browser. In a browser font, mixed case. Keep Chrome and Safari in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.in_app"
-msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser."
+msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser"
 msgstr ""
 
 #~ msgctxt "wheel.need_to_spin"

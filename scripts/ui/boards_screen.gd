@@ -63,7 +63,7 @@ func _ready() -> void:
 	if p.board_for("daily", today).is_empty() and p.board_for("weekly", week).is_empty():
 		var row_y := top + UIKit.line_h() + HEADER_GAP + 2 * ROW_H + 2
 		# i18n: boards page when no time is kept yet, max 296px, 1 line
-		empty_note = UIKit.add_label(self, Loc.t("boards.empty", "YOUR BEST TIMES LIVE HERE. PLAY DAILY TO START"), Rect2(0, row_y, UIKit.SCREEN.x, UIKit.line_h()), UIKit.FONT, UIKit.TEXT_DIM)
+		empty_note = UIKit.add_label(self, Loc.t("boards.empty", "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"), Rect2(0, row_y, UIKit.SCREEN.x, UIKit.line_h()), UIKit.FONT, UIKit.TEXT_DIM)
 		# i18n: boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
 		UIKit.add_label(self, Loc.t("boards.resets", "RESETS 00:00 UTC"), Rect2(0, row_y + UIKit.line_h() + 2, UIKit.SCREEN.x, UIKit.line_h()), UIKit.FONT, UIKit.TEXT_DIM)
 	var best_y := top + UIKit.line_h() + HEADER_GAP + Economy.BOARD_TOP * ROW_H + UIKit.GAP_L
