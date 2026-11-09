@@ -111,6 +111,20 @@ msgctxt "touch.jump"
 msgid "JUMP"
 msgstr "점프"
 
+#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 1
+#: scripts/ability_coach.gd
+msgctxt "coach.aim_touch_way"
+msgid "STICK {way}, THEN PRESS {jump}"
+msgstr ""
+
+#. ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 1
+#: scripts/ability_coach.gd
+msgctxt "coach.aim_way"
+msgid "AIM {way}, THEN {key} TO FIRE"
+msgstr ""
+
 #. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
 #. budget: max 192px, lines 1
 #: scripts/ability_coach.gd
@@ -123,6 +137,34 @@ msgstr ""
 #: scripts/ability_coach.gd
 msgctxt "coach.aim"
 msgid "AIM, THEN {key} TO FIRE"
+msgstr ""
+
+#. a direction in the ability tutorial's aim line, max 30px
+#. budget: max 30px
+#: scripts/ability_coach.gd
+msgctxt "coach.way.up"
+msgid "UP"
+msgstr ""
+
+#. a direction in the ability tutorial's aim line, max 30px
+#. budget: max 30px
+#: scripts/ability_coach.gd
+msgctxt "coach.way.down"
+msgid "DOWN"
+msgstr ""
+
+#. a direction in the ability tutorial's aim line, max 30px
+#. budget: max 30px
+#: scripts/ability_coach.gd
+msgctxt "coach.way.left"
+msgid "LEFT"
+msgstr ""
+
+#. a direction in the ability tutorial's aim line, max 30px
+#. budget: max 30px
+#: scripts/ability_coach.gd
+msgctxt "coach.way.right"
+msgid "RIGHT"
 msgstr ""
 
 #. ability tutorial's last line, max 192px, 1 line
@@ -2218,6 +2260,27 @@ msgstr ""
 #: scripts/training.gd
 msgctxt "training.chalice"
 msgid "FIND THE CHALICE TO GET OUT!"
+msgstr ""
+
+#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
+#. budget: max 184px, lines 1
+#: scripts/training.gd
+msgctxt "training.after_rifle"
+msgid "THE COIN IS UP THERE, GRAB IT"
+msgstr ""
+
+#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
+#. budget: max 184px, lines 1
+#: scripts/training.gd
+msgctxt "training.after_splat"
+msgid "DEAD END DOWN THERE, GO UP"
+msgstr ""
+
+#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
+#. budget: max 184px, lines 1
+#: scripts/training.gd
+msgctxt "training.chalice_near"
+msgid "THE CHALICE IS CLOSE, GO GET IT"
 msgstr ""
 
 #. tutorial keycap on touch screens, max 27px (a 29 px drawn key), grows to 60px (the key widens), 1 line

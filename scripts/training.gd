@@ -1,60 +1,70 @@
 class_name Training
 extends RefCounted
 
-## SPLASHDOWN, the first-session training maze (Economy.TUTORIAL_TEST; docs/tutorial/design.md sections 3
-## and 14). Hand-made, not generated: the layout below in the MazeGenerator format (cell (cx, cy) = tile
+## SPLASHDOWN, the first-session training maze (Economy.TUTORIAL_TEST; docs/tutorial/design.md sections 3,
+## 14 and 17). Hand-made, not generated: the layout below in the MazeGenerator format (cell (cx, cy) = tile
 ## (2cx+1, 2cy+1), 1-tile corridors), so the game's fog, trail, coins, chalice and HUD run unchanged.
 ## game.gd plays it in Progress.MODE_TRAINING (its `training` branch); this file holds the layout, the
 ## meter numbers, the beat tiles and the state that carries across a RESTART (the scene reloads).
 ##
-## Beats (design section 3): B1 glide out of a dead-end pocket (S), B2 the 12-tile leap straight (a full
-## 8-tile leap from its west end lands 4 tiles short of the wall), B3 the fork with the practice coin two
-## cells up a dead end (C, a forced glimmer), B4 the low first meter dries up just after the coin, B5
-## RESTART only (coin kept, full meter), B6 the long leg round to the chalice (G), B7 HUB only.
+## Beats (owner playtest rework, 2026-11-09, design section 17): B1 glide out of a dead-end pocket (S), B2 the
+## 12-tile leap straight, B3 the fork with the practice coin up a dead end (C, a forced glimmer; the playtest
+## build's SLIME SNIPER lesson: shoot up, the shot shows the coin), B4 the split (GOO GRENADE: lob it down, it
+## shows a dead end), B5 the long dark corridor (SLIMAKAZE: the splat lights up the chalice; then SLIME SENSE),
+## B6 the chalice (G), HUB only. The meter starts full: no staged dry-up (a real one still gets the RESTART row).
+## TrainingArrow points the way to the coin, then the chalice, whenever the player stalls or heads away.
 
 ## The maze, one string per tile row: '#' wall, '.' floor, '-' floor of the leap straight (drawn as
-## floor), 'S' start, 'C' the practice coin, 'G' the golden chalice. 25 x 13 tiles (12 x 6 cells).
+## floor), 'S' start, 'C' the practice coin, 'G' the golden chalice. 37 x 13 tiles (18 x 6 cells).
 const LAYOUT: Array[String] = [
-	"#########################",
-	"#################C###G..#",
-	"#################.#####.#",
-	"#################.#####.#",
-	"#################.#####.#",
-	"#####..-----------#####.#",
-	"#####.###########.#####.#",
-	"#####.###########.#####.#",
-	"#####.###########.#####.#",
-	"#S....###########.#####.#",
-	"#################.#####.#",
-	"#################.......#",
-	"#########################",
+	"#####################################",
+	"#################C###.......#####G..#",
+	"#################.###.#####.#######.#",
+	"#################.###.#####.#######.#",
+	"#################.###.#####.#######.#",
+	"#####..-----------###.#####.........#",
+	"#####.###########.###.###############",
+	"#####.###########.###.###############",
+	"#####.###########.###.###############",
+	"#S....###########.....###############",
+	"#####################.###############",
+	"#####################.....###########",
+	"#####################################",
 ]
 
 ## The tile seed for MazeTiles (wall / floor variants and the border's rubble; any fixed number).
 const SEED := 20261018
-## The meter, in tiles of gliding: full (attempt 2 on), and the first attempt's low start (the splat
-## from the intro left goo all over the walls). Gliding start -> coin is about 23.4 tiles (the coin is
-## grabbed from Coin.REACH px), so a glide-only first attempt picks up the coin and dries up about 4
-## tiles later, back at the fork; one leap on the straight saves ~6 tiles and dries up on the south
-## leg; reaching the chalice on attempt 1 needs the coin skipped and every straight leapt (experts).
-const FULL_METER_TILES := 90.0
-const FIRST_METER_TILES := 28.0
+## The meter, in tiles of gliding (owner, 2026-11-09: full from the start, no staged dry-up). The route with the
+## coin is 68 tiles (49%); the playtest build's four lessons cost about 22% more, which still leaves about 40 tiles
+## of wandering before a real dry-up.
+const FULL_METER_TILES := 140.0
 ## The leap straight: tiles (STRAIGHT_FROM.x .. FORK.x - 1) on row STRAIGHT_FROM.y; entering it is
 ## the "straight" beat. The fork tile ("fork" beat, forced glimmer over the coin).
 const STRAIGHT_FROM := Vector2i(5, 5)
 const FORK := Vector2i(17, 5)
-## Seconds the meter takes to fill up visibly at the start of attempt 2 on (design B5).
-const FILL_TIME := 0.6
+## The split ("split" beat): up goes on, down is a short dead end. The corner where the long dark corridor to the
+## chalice starts ("corridor" beat).
+const SPLIT := Vector2i(21, 9)
+const CORRIDOR := Vector2i(27, 5)
+## The playtest build's ability lessons (AbilityCoach in training): the beat each one waits for and the way the slime
+## faces when its line comes up (an aimed ability's aim starts there, so firing straight away does the useful thing).
+const LESSONS := {
+	rifle = {beat = "fork", face = Vector2.UP},
+	splat = {beat = "split", face = Vector2.DOWN},
+	kaze = {beat = "corridor", face = Vector2.RIGHT},
+	sense = {beat = "corridor", face = Vector2.ZERO},  # (a peek has no way)
+}
 ## Seconds between the two forced glimmers at the fork (one twinkle is easy to miss).
 const GLIMMER_REPEAT := 1.2
 ## The direction line (HUD.show_training_line; owner playtest 2026-10-19): seconds "what coins buy" holds after
-## the practice coin is picked up, and the longest the chalice line holds after a dry-up's RESTART (it goes
-## sooner at the chalice).
+## the practice coin is picked up, the longest the chalice line holds (after the coin, or after a dry-up's
+## RESTART; it goes sooner at the chalice), and how long the line after a lesson holds.
 const COIN_INFO_TIME := 5.0
 const CHALICE_LINE_TIME := 15.0
+const LESSON_LINE_TIME := 6.0
 
 ## The run in progress, kept across the scene reloads of RESTART (game.gd retry): which attempt this is
-## (1 = the low first meter) and whether the practice coin was picked up (it stays found, never saved).
+## (2 on = after a dry-up's RESTART) and whether the practice coin was picked up (it stays found, never saved).
 ## `_restart_pending` is set by game.gd right before it reloads for a RESTART; any other way into the
 ## maze (the intro hand-off, PLAY, the SETTINGS replay) starts a fresh run at attempt 1.
 static var attempt := 1
@@ -76,8 +86,10 @@ static func banner_line() -> String:
 
 
 ## The direction lines (game.gd's _training_line; one at a time, bottom centre or under the top pods).
-## `which`: "coin_ahead" (attempt 1's start while the coin waits), "coin_up" (at the fork), "coin_use" (the coin
-## was picked up: what coins are for; D12: no upgrade is named), "chalice" (after a dry-up: the way out).
+## `which`: "coin_ahead" (the start while the coin waits), "coin_up" (at the fork), "coin_use" (the coin was picked
+## up: what coins are for; D12: no upgrade is named), "chalice" (the way out: after the coin, or after a dry-up), and
+## the lines after the playtest build's lessons: "after_rifle" (the shot showed the coin), "after_splat" (the bomb
+## showed a dead end), "chalice_near" (the splat showed the chalice).
 static func line(which: String) -> String:
 	match which:
 		"coin_ahead":
@@ -92,6 +104,15 @@ static func line(which: String) -> String:
 		"chalice":
 			# i18n: training line after drying up once, max 184px (its pod: 192), 1 line; the golden chalice is the maze's exit
 			return Loc.t("training.chalice", "FIND THE CHALICE TO GET OUT!")
+		"after_rifle":
+			# i18n: training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
+			return Loc.t("training.after_rifle", "THE COIN IS UP THERE, GRAB IT")
+		"after_splat":
+			# i18n: training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
+			return Loc.t("training.after_splat", "DEAD END DOWN THERE, GO UP")
+		"chalice_near":
+			# i18n: training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
+			return Loc.t("training.chalice_near", "THE CHALICE IS CLOSE, GO GET IT")
 	return ""
 
 
@@ -129,9 +150,20 @@ static func build_maze() -> Dictionary:
 	return maze
 
 
-## The meter's start (percent of the full meter) for attempt `n`.
-static func start_percent(n: int) -> float:
-	return (FIRST_METER_TILES if n <= 1 else FULL_METER_TILES) / FULL_METER_TILES * 100.0
+## The meter's start (percent of the full meter) for attempt `n`: full on every attempt (owner, 2026-11-09: no
+## staged dry-up).
+static func start_percent(_n: int) -> float:
+	return 100.0
+
+
+## The beat the lesson of ability `id` waits for in the maze ("" = none: it comes at once).
+static func lesson_beat(id: String) -> String:
+	return String(LESSONS.get(id, {}).get("beat", ""))
+
+
+## The way the slime faces when the lesson of ability `id` comes up (ZERO = leave it).
+static func lesson_face(id: String) -> Vector2:
+	return LESSONS.get(id, {}).get("face", Vector2.ZERO)
 
 
 ## game.gd, right before reloading the scene for a RESTART: the next run is the next attempt

@@ -1,10 +1,11 @@
 extends "res://tests/suite_base.gd"
 
 ## SPLASHDOWN, the training maze (chunk B of docs/tutorial/design.md; gate Economy.TUTORIAL_TEST, forced
-## on here with Economy.tutorial_force): the hand-made layout parses (25x13, start, chalice, the practice
-## coin two cells up a dead end, routes 44 / 52 tiles), a full leap from the straight's west end lands
-## clear of the wall (a second one splats), a glide-only autopilot run on the low first meter picks up
-## the coin and dries up after it, the dry-up row is RESTART only, RESTART is attempt 2 with a full meter
+## on here with Economy.tutorial_force): the hand-made layout parses (37x13, start, chalice, the practice
+## coin two cells up a dead end, the split with its dead end, the corridor whose SLIMAKAZE splat reaches the
+## chalice, routes 60 / 68 tiles), a full leap from the straight's west end lands clear of the wall (a second
+## one splats), the meter starts full (owner, 2026-11-09: no staged dry-up), an autopilot run picks up the coin
+## and, drained at the split, dries up; the dry-up row is RESTART only, RESTART is attempt 2 with a full meter
 ## and the coin kept, the chalice row is HUB only, the beats come once each in order, the R prompt has no
 ## UPGRADES, SKIP TRAINING ends it on a SETTINGS replay (the first run's SKIP TUTORIAL asks twice, then skips the tour too), and nothing is saved (coins, records, medals, maps, dry-ups, tickets,
 ## skin; a replay writes no bit). Gate off: a story level plays exactly as before (no training branch).
@@ -54,26 +55,38 @@ func _initialize() -> void:
 # --- The layout
 func _layout() -> void:
 	var maze := Training.build_maze()
-	_check(maze.size == Vector2i(25, 13) and maze.cells == Vector2i(12, 6), "SPLASHDOWN is 25x13 tiles, 12x6 cells")
-	_check(maze.start == Vector2i(0, 4) and maze.goal == Vector2i(10, 0) and maze.coin == Vector2i(8, 0), "start, chalice and coin cells")
+	_check(maze.size == Vector2i(37, 13) and maze.cells == Vector2i(18, 6), "SPLASHDOWN is 37x13 tiles, 18x6 cells")
+	_check(maze.start == Vector2i(0, 4) and maze.goal == Vector2i(16, 0) and maze.coin == Vector2i(8, 0), "start, chalice and coin cells")
 	var direct := MazeGenerator.shortest_path(maze, maze.start, maze.goal)
 	var to_coin := MazeGenerator.shortest_path(maze, maze.start, maze.coin)
 	var coin_to_goal := MazeGenerator.shortest_path(maze, maze.coin, maze.goal)
 	_check(not direct.is_empty() and not to_coin.is_empty(), "the chalice and the coin are reachable (solvable)")
-	_check((direct.size() - 1) * 2 == 44, "direct route 44 tiles (%d)" % ((direct.size() - 1) * 2))
-	_check((to_coin.size() - 1 + coin_to_goal.size() - 1) * 2 == 52, "route with the coin 52 tiles")
-	_check(maze.goal_steps == 22, "goal_steps 22 cells")
+	_check((direct.size() - 1) * 2 == 60, "direct route 60 tiles (%d)" % ((direct.size() - 1) * 2))
+	var with_coin := (to_coin.size() - 1 + coin_to_goal.size() - 1) * 2
+	_check(with_coin == 68, "route with the coin 68 tiles (%d)" % with_coin)
+	_check(maze.goal_steps == 30, "goal_steps 30 cells (%d)" % maze.goal_steps)
+	_check(with_coin / Training.FULL_METER_TILES < 0.55, "the route with the coin takes about half the full meter (%.0f%%): room to wander and for the playtest build's lessons" % (100.0 * with_coin / Training.FULL_METER_TILES))
 	_check(MazeGenerator.open_neighbors(maze, maze.coin).size() == 1 and MazeGenerator.open_neighbors(maze, maze.start).size() == 1,
 		"the coin sits at a dead end; the start is a pocket with one way out")
 	var fork_cell := Vector2i(Training.FORK.x >> 1, Training.FORK.y >> 1)
 	_check(MazeGenerator.shortest_path(maze, fork_cell, maze.coin).size() - 1 == 2 and MazeGenerator.open_neighbors(maze, fork_cell).size() == 3,
-		"the coin is 2 cells up from the fork (the only fork)")
+		"the coin is 2 cells up from the fork")
+	var split_cell := Vector2i(Training.SPLIT.x >> 1, Training.SPLIT.y >> 1)
+	var down := split_cell + Vector2i.DOWN
+	_check(MazeGenerator.open_neighbors(maze, split_cell).size() == 3 and not MazeGenerator.is_wall(maze, Training.SPLIT + Vector2i.DOWN)
+		and MazeGenerator.shortest_path(maze, down, maze.goal).size() > MazeGenerator.shortest_path(maze, split_cell, maze.goal).size(),
+		"the split: up goes on, down is a dead end")
+	var corridor_cell := Vector2i(Training.CORRIDOR.x >> 1, Training.CORRIDOR.y >> 1)
+	var dash := Abilities.dash_tile(maze, Training.CORRIDOR, Vector2i(Training.lesson_face("kaze")))
+	_check(dash.x - Training.CORRIDOR.x >= 6 and Vector2(dash - (maze.goal * 2 + Vector2i.ONE)).length() <= Abilities.kaze_radius(1),
+		"the corridor: SLIMAKAZE dashes %d tiles and its splat reaches the chalice" % (dash.x - Training.CORRIDOR.x))
+	_check(MazeGenerator.shortest_path(maze, maze.start, maze.goal).has(corridor_cell), "the corridor is on the way")
 	var forks := 0
 	for y in maze.cells.y:
 		for x in maze.cells.x:
 			if not MazeGenerator.is_wall(maze, Vector2i(x * 2 + 1, y * 2 + 1)) and MazeGenerator.open_neighbors(maze, Vector2i(x, y)).size() > 2:
 				forks += 1
-	_check(forks == 1, "exactly one fork")
+	_check(forks == 2, "two forks: the coin's and the split (%d)" % forks)
 	var straight := 0
 	for x in range(Training.STRAIGHT_FROM.x, Training.FORK.x + 1):
 		if not MazeGenerator.is_wall(maze, Vector2i(x, Training.STRAIGHT_FROM.y)):
@@ -83,7 +96,7 @@ func _layout() -> void:
 	var from := MazeGenerator.cell_center(Vector2i(Training.STRAIGHT_FROM.x >> 1, Training.STRAIGHT_FROM.y >> 1), 16).x
 	var room := (Training.FORK.x + 1) * 16 - Slime.RADIUS - from
 	_check(Slime.jump_distance_for(100.0) <= room - 32.0, "a full leap (%d px) lands at least 2 tiles short of the wall (%d px of room)" % [Slime.jump_distance_for(100.0), room])
-	_check(Training.start_percent(1) < 35.0 and Training.start_percent(2) == 100.0, "attempt 1 starts low (%.0f%%), attempt 2 full" % Training.start_percent(1))
+	_check(Training.start_percent(1) == 100.0 and Training.start_percent(2) == 100.0, "every attempt starts full (no staged dry-up)")
 
 
 # --- Gate off: no training anywhere, a story level as before
@@ -146,7 +159,7 @@ func _full_run() -> void:
 	_check(game.hud.level_label.text == "SPLASHDOWN", "the level pod says SPLASHDOWN")
 	_check(not (game.hud.time_label.get_parent().get_parent() as Control).visible, "no timer pod")
 	_check(game.coins_here == 1 and game.coins.size() == 1, "one practice coin waits")
-	_check(absf(game.slime_remaining - Training.start_percent(1)) < 0.01, "the meter starts low (%.1f%%)" % game.slime_remaining)
+	_check(absf(game.slime_remaining - 100.0) < 0.01, "the meter starts full (%.1f%%)" % game.slime_remaining)
 	_check(progress.selected_skin == Skins.DEFAULT and progress.skin_override == "", "no first-run skin (the default Lime)")
 	var maze: Dictionary = game.maze
 	var route := MazeGenerator.shortest_path(maze, maze.start, maze.coin)
@@ -156,7 +169,7 @@ func _full_run() -> void:
 		"attempt 1 start: the coin line shows (%s)" % game.hud.training_line_text())
 	_line_layout(game, "coin_ahead")
 	var pilot := _pilot(game, route)
-	var seen := {coin = -1, lines = [game.training_line], at_coin = ""}  # (a lambda can't assign the function's locals)
+	var seen := {coin = -1, lines = [game.training_line], at_coin = "", drained = false}  # (a lambda can't assign the function's locals)
 	await _until(func() -> bool:
 		if seen.coin < 0 and Training.coin_taken:
 			seen.coin = frame
@@ -165,16 +178,17 @@ func _full_run() -> void:
 			seen.lines.append(game.training_line)
 		if game.hud.training_line.visible and not game.finished:
 			_line_layout(game, game.training_line, true)
+		if seen.coin > 0 and game._beats.has("split") and not seen.drained:
+			seen.drained = true
+			game.slime_remaining = 0.2  # (a real dry-up: a player who wandered; nothing stages one any more)
 		return game.finished, 60 * 60)
 	var coin_frame: int = seen.coin
 	pilot.queue_free()
 	var dry_frame := frame
-	_check(game.finished and not game.won, "attempt 1 (glide-only autopilot): dries up")
+	_check(game.finished and not game.won, "attempt 1: dries up (drained at the split)")
 	_check(Training.coin_taken and coin_frame > 0, "...after picking up the coin")
 	_check(seen.lines.slice(0, 3) == ["coin_ahead", "coin_up", "coin_use"], "lines: coin ahead, UP at the fork, what coins buy: %s" % [seen.lines])
 	_check(seen.at_coin == "COINS BUY UPGRADES IN THE HUB", "...the coin line goes as the coin is picked up (%s)" % seen.at_coin)
-	var dry_tile := Vector2i((game.slime.position / 16).floor())
-	_check(dry_tile.x == Training.FORK.x and dry_tile.y >= 1 and dry_tile.y <= 7, "...just after it, around the fork (tile %s)" % dry_tile)
 	await _until(func() -> bool: return _shown_buttons(game).size() > 0, 120)
 	_check(_labels(game) == ["RESTART"], "the dry-up row is RESTART only: %s" % [_labels(game)])
 	_check(not game.hud.choice_buttons.is_empty() and game.hud.choice_buttons[0].has_focus(), "...focused")
@@ -185,7 +199,7 @@ func _full_run() -> void:
 	if game.hud.training_line.visible:
 		_line_layout(game, game.training_line)
 	_check(game.training_line != "chalice", "...no chalice line yet (it comes with the next attempt)")
-	_check(_names() == ["start", "first_drain", "straight", "fork", "dry"], "attempt 1 beats in order, once each: %s" % [_names()])
+	_check(_names() == ["start", "first_drain", "straight", "fork", "split", "dry"], "attempt 1 beats in order, once each: %s" % [_names()])
 	_check(progress.dry_ups.is_empty(), "no dry-up counted")
 	_check(progress.coins() == 0 and progress.coins_found.is_empty() and progress.coins_earned() == 0, "the practice coin is not saved")
 	_check(game.hud.coin_label.text == "1", "...but the HUD shows it (%s)" % game.hud.coin_label.text)
@@ -297,7 +311,7 @@ func _full_run() -> void:
 	_check(_labels(game2) == ["HUB"], "the win row is HUB only: %s" % [_labels(game2)])
 	_check(not game2.hud.rewards_row.visible, "no medal / reward row")
 	# (once per name per attempt: the straight / fork / first drain come again on attempt 2)
-	_check(_names() == ["start", "restart", "first_drain", "straight", "fork", "chalice"], "attempt 2 beats, once each: %s" % [_names()])
+	_check(_names() == ["start", "restart", "first_drain", "straight", "fork", "split", "corridor", "chalice"], "attempt 2 beats, once each: %s" % [_names()])
 	_check(progress.best_times.is_empty() and progress.medals.is_empty() and progress.maps.is_empty() and progress.levels_cleared == 0 \
 		and progress.tickets == 0, "no record, medal, map survey, clear or ticket")
 	print("  timing (autopilot, glide only; 60 ticks/s): attempt 1 start->coin %.1f s, ->dry-up %.1f s, ->RESTART row %.1f s; attempt 2 start->chalice %.1f s; RESTART press->attempt 2 %.1f s; maze total %.1f s" % [
@@ -316,7 +330,7 @@ func _full_run() -> void:
 
 
 # --- R mid-run: RESTART / CANCEL (no UPGRADES); RESTART from it is the same attempt again (attempt 1
-# keeps its low meter: the staged dry-up isn't skipped; attempt 2 stays full)
+# and attempt 2 both start full)
 func _restart_prompt() -> void:
 	progress.reset_progress()
 	progress.collect_coin(1, Levels.story_coin_cells(1)[0])  # (a coin in hand: the story prompt would offer UPGRADES)
@@ -331,7 +345,7 @@ func _restart_prompt() -> void:
 	prompt.buttons[0].pressed.emit()
 	var game2: Node2D = await _until_scene_not(old_id, UIKit.GAME_SCENE)
 	_check(game2 != null and game2.training_attempt == 1 and absf(game2.slime_remaining - Training.start_percent(1)) < 0.01,
-		"...its RESTART on attempt 1: attempt 1 again, the low meter (%s)" % (game2.training_attempt if game2 else -1))
+		"...its RESTART on attempt 1: attempt 1 again, the full meter (%s)" % (game2.training_attempt if game2 else -1))
 	game2.pause_menu.open()
 	old_id = game2.get_instance_id()
 	game2.pause_menu.restart_button.pressed.emit()

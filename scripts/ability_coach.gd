@@ -10,6 +10,9 @@ extends Node
 ## others don't fire and show dimmed, also between lines); all of them once it ends. SKIP (a pod under the top right
 ## pods: the use key F / pad X, or a tap or click) ends the whole tutorial. A line used or skipped is marked seen. Built by game.gd next to the AbilityRunner; it waits while
 ## the preview's card is up and stops when the run ends.
+## In the SPLASHDOWN training maze (the playtest build; owner, 2026-11-09) each line waits for its own spot instead
+## (Training.LESSONS: the beat it waits for, the way the slime is turned to face so the aim starts on the useful way),
+## nothing is held or shown in between, and after each one game.gd's lesson_done shows where to go next.
 
 ## Each ability's Progress.tutorial_seen bit: its coach line was shown (1-8 are the tutorial's own bits).
 const BITS := {rifle = 16, splat = 32, kaze = 64, sense = 128}
@@ -34,6 +37,9 @@ var _wait := START_DELAY
 var _aim_text := ""
 var _done_left := -1.0
 var _restart_left := -1.0
+## The training maze: each line waits for its beat (Training.lesson_beat); `beats` = beats seen this attempt.
+var gated := false
+var beats := {}
 var _layer: CanvasLayer
 var skip_pod: PanelContainer
 var skip_key: Label
@@ -58,6 +64,9 @@ static func create(owner_game: Node) -> AbilityCoach:
 	coach.game = owner_game
 	coach.runner = runner_node
 	coach.steps = todo
+	coach.gated = owner_game.get("training") == true
+	if coach.gated and owner_game.has_signal("training_cue"):
+		owner_game.connect("training_cue", coach._on_cue)
 	owner_game.hud.ensure_training_line()
 	owner_game.add_child(coach)
 	runner_node.set_locked("")  # (none works until its line comes up)
@@ -119,13 +128,31 @@ static func jump_word() -> String:
 	return Loc.t("touch.jump", "JUMP")  # i18n: touch jump button, inside a 38 px circle, max 34px, grows to 48px (the circle grows)
 
 
-## The line while an aimed ability's aim is up: how to fire it.
-static func aim_line() -> String:
+## The line while an aimed ability's aim is up: how to fire it. `way` (the training maze's lessons): the way to aim.
+static func aim_line(way := Vector2i.ZERO) -> String:
+	if way != Vector2i.ZERO and on_touch():
+		# i18n: ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+		return Loc.t("coach.aim_touch_way", "STICK {way}, THEN PRESS {jump}", {way = way_word(way), jump = jump_word()})
+	if way != Vector2i.ZERO:
+		# i18n: ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+		return Loc.t("coach.aim_way", "AIM {way}, THEN {key} TO FIRE", {way = way_word(way), key = key_text("jump")})
 	if on_touch():
 		# i18n: ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
 		return Loc.t("coach.aim_touch", "AIM WITH THE STICK, THEN PRESS {jump}", {jump = jump_word()})
 	# i18n: ability tutorial line (aim mode is up), max 192px, 1 line; {key} = the leap key (SPACE, A)
 	return Loc.t("coach.aim", "AIM, THEN {key} TO FIRE", {key = key_text("jump")})
+
+
+## A grid direction as a word (the training maze's aim lines).
+static func way_word(way: Vector2i) -> String:
+	match way:
+		Vector2i.UP:
+			return Loc.t("coach.way.up", "UP")  # i18n: a direction in the ability tutorial's aim line, max 30px
+		Vector2i.DOWN:
+			return Loc.t("coach.way.down", "DOWN")  # i18n: a direction in the ability tutorial's aim line, max 30px
+		Vector2i.LEFT:
+			return Loc.t("coach.way.left", "LEFT")  # i18n: a direction in the ability tutorial's aim line, max 30px
+	return Loc.t("coach.way.right", "RIGHT")  # i18n: a direction in the ability tutorial's aim line, max 30px
 
 
 ## The closing line.
@@ -136,6 +163,26 @@ static func done_line() -> String:
 
 func _ready() -> void:
 	_build_skip()
+
+
+## The training maze's beats (game.gd training_cue).
+func _on_cue(beat: String) -> void:
+	beats[beat] = true
+
+
+## True while a line is up (it holds the slime and owns the training line pod).
+func showing() -> bool:
+	return is_physics_processing() and (current != "" or _done_left >= 0.0 or _restart_left >= 0.0)
+
+
+## True when ability `id` still has its line to come.
+func has_step(id: String) -> bool:
+	return is_physics_processing() and (current == id or steps.has(id))
+
+
+## The training maze: the next line may come up (its spot was reached); always true elsewhere.
+func _gate_open() -> bool:
+	return not gated or steps.is_empty() or beats.has(Training.lesson_beat(steps[0]))
 
 
 func _physics_process(delta: float) -> void:
@@ -164,7 +211,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if current == "":
 		_wait -= delta
-		if _wait <= 0.0:
+		if _wait <= 0.0 and _gate_open():
 			_next()
 		return
 	game.touch_controls.step_coach(delta)
@@ -175,8 +222,13 @@ func _physics_process(delta: float) -> void:
 		_finish_step()
 		return
 	var want := ""
+	var way := _lesson_way()
+	if runner.aiming == current and _aim_text == "" and way != Vector2i.ZERO:
+		runner.aim_dir = way  # (the training maze: the aim starts on the way that shows something)
+		game.slime.facing = Vector2(way)
+		runner.queue_redraw()
 	if runner.aiming == current:
-		want = cancel_line() if game.touch_controls.cancel_shown() else aim_line()
+		want = cancel_line() if game.touch_controls.cancel_shown() else aim_line(way)
 	if want != _aim_text:
 		_aim_text = want
 		game.hud.show_training_line(want if want != "" else line(current))  # ("": the aim was cancelled, back to the ability's line)
@@ -193,6 +245,8 @@ func _next() -> void:
 			_stop()
 		return
 	current = steps.pop_front()
+	if gated and Training.lesson_face(current) != Vector2.ZERO:
+		game.slime.facing = Training.lesson_face(current)  # (the aim starts on the way that shows something)
 	runner.set_locked(current)
 	_charges_at = int(runner.charges.get(current, 0))
 	_aim_text = ""
@@ -202,15 +256,26 @@ func _next() -> void:
 
 
 func _finish_step() -> void:
+	var done := current
 	game.progress.mark_tutorial_seen(bit(current))
 	current = ""
-	if game.get("training") == true:  # (the playtest build: a lesson's cost never leaves the low training meter too dry for the next)
-		game.refill_for_lesson()
 	runner.set_locked("")  # (between lines: none)
 	_wait = GAP
 	game.slime.hold = false
 	game.touch_controls.set_coach("")
 	game.hud.hide_training_line()
+	if gated:
+		game.lesson_done(done, _next_waits_here())
+
+
+## The training maze: the way the current lesson is about (ZERO elsewhere, or for a lesson without one).
+func _lesson_way() -> Vector2i:
+	return Vector2i(Training.lesson_face(current)) if gated else Vector2i.ZERO
+
+
+## The training maze: the next line comes at this same spot (SLIME SENSE right after SLIMAKAZE).
+func _next_waits_here() -> bool:
+	return not steps.is_empty() and _gate_open()
 
 
 ## SKIP: the rest of the tutorial goes (every line left is marked seen) and the slime is free.

@@ -418,3 +418,35 @@ with the player walked to the station that leads on (the story archway). This re
   before that (MENU, QUIT TO TITLE, closing the game) brings the tour back from the start next time.
 - Tests: `test_hub_tour` (`_full_tour`, `_no_skips`, `_station_ends_it` for both kinds; the replay keeps `_skips`),
   `test_training_maze` (`_skip`), `test_nav_fuzz`'s escape ladder leaves a first training run the way its HUB does.
+
+## 17. Rework after the playtest (owner, 2026-11-09)
+
+Playtesters of the Dry Trying Playtest build (abilities at level 1, taught in this maze) were confused. The owner
+asked for: no forced death, a hint of which way to go, and a map where the abilities are really used. The hub tour
+(section 5 / 16) is unchanged for now; it gets looked at again later.
+
+- **No staged dry-up.** The meter starts full on every attempt (`Training.start_percent` = 100;
+  `FULL_METER_TILES` 140, the route with the coin 68 tiles = 49%). B4 / B5 are gone as staged beats; a real dry-up
+  still gets the RESTART-only row, attempt 2 and the chalice line. The meter's fill-up animation went with it.
+- **New layout, 37 x 13 tiles** (`Training.LAYOUT`): the start pocket and the leap straight as before; the fork with
+  the practice coin up a dead end (`FORK`); the **split** (`SPLIT`, tile 21,9): up goes on, down is a short dead end;
+  the **corridor** (`CORRIDOR`, tile 27,5): a long dark run east, the chalice just above its far end. Direct route
+  60 tiles, with the coin 68. New beats `"split"` and `"corridor"` (game.gd `_training_step`).
+- **One ability lesson per spot** (playtest build; `Training.LESSONS`, AbilityCoach `gated`): each line waits for
+  its beat instead of all four playing back to back in the start pocket. SLIME SNIPER at the fork (the slime is
+  turned to face up, so the aim starts there: the shot lights the coin's dead end), GOO GRENADE at the split (faces
+  down: the bomb shows the dead end), SLIMAKAZE at the corridor (faces east: the dash and its splat light up the
+  chalice), then SLIME SENSE right there. After each, game.gd `lesson_done` shows what it showed and where to go
+  (`training.after_rifle` THE COIN IS UP THERE, GRAB IT / `training.after_splat` DEAD END DOWN THERE, GO UP /
+  `training.chalice_near` THE CHALICE IS CLOSE, GO GET IT) and nudges the arrow. An ability is held back until its
+  lesson; once every lesson is done (or SKIPped) all of them stay usable for the rest of the run (they used to be
+  switched off). No lesson refills the meter any more.
+- **Way-finder arrow** (`scripts/training_arrow.gd`, `TrainingArrow`; this replaces D13's "no arrow" in this maze
+  only): the hub tour's gold arrow, beside the slime, pointing one step along the way to the practice coin, then to
+  the chalice. It shows only when the player seems lost: standing still 1.5 s, or 2 tiles further from the target
+  than their best; and for 2.5 s after a lesson. Hidden before the first move, while the slime is held, an ability
+  aims, a SLIME SENSE peek is up, and once the run ends. Levels 1-2 and every other mode have none.
+- After the coin, the chalice line follows what coins buy (it used to come only after a dry-up).
+- Tests: `test_training_maze` (layout, split / corridor geometry, full meter, a forced dry-up at the split for the
+  RESTART path), `test_playtest` (`_walk_through`: each lesson at its spot, turned the useful way, the line after
+  it, new ground lit, the chalice on the first try with goo to spare), `test_training_arrow` (new).

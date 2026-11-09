@@ -119,47 +119,96 @@ func _in_game() -> void:
 	var training: Node = await _start(func() -> void: pass)
 	_check(training.training and training.coach != null, "the training maze teaches the abilities")
 	var coach: AbilityCoach = training.coach
-	_check(training.training_line == "", "the ability lines go first")
 	for i in 150:
 		await physics_frame
-	_check(coach.current == Abilities.ids()[0], "the first ability is up")
+	_check(coach.current == "" and not training.slime.hold, "no line before its spot: the slime is free")
+	_check(training.training_line == "coin_ahead", "the training's own line shows at the start")
+	_check(training.abilities.locked.size() == Abilities.ids().size(), "each ability waits for its lesson")
+	_check(is_equal_approx(training.slime_remaining, 100.0), "the meter starts full (no staged dry-up)")
 	coach.skip()
 	await physics_frame
 	_check(not coach.is_physics_processing(), "SKIP ends it")
-	_check(training.training_line == "coin_ahead", "the training's own line comes back")
-	_check(training.abilities.locked.size() == Abilities.ids().size(), "abilities held back after the lines")
-	_check(is_equal_approx(training.slime_remaining, Training.start_percent(training.training_attempt)), "the meter is as the attempt set it")
+	_check(training.abilities.locked.is_empty(), "after SKIP every ability works for the rest of the run")
 	training.queue_free()
 	await process_frame
 	await _walk_through()
 
 
-## The whole lesson on a phone: every ability fired from its own line, then the training maze carries on.
+## The whole lesson on a phone (owner, 2026-11-09): the autopilot walks the training maze; each ability's line comes up
+## at its own spot (the fork, the split, the corridor), the slime is turned the useful way, firing straight away shows
+## what the spot is about, the line after it says where to go, and the run reaches the chalice with the full meter.
 func _walk_through() -> void:
 	progress.tutorial_seen = 0
 	progress.mode = progress.MODE_TRAINING
+	Training.coin_taken = false
 	var game: Node = await _start(func() -> void: pass)
 	var coach: AbilityCoach = game.coach
+	var maze: Dictionary = game.maze
+	var route := MazeGenerator.shortest_path(maze, maze.start, maze.coin)
+	route.append_array(MazeGenerator.shortest_path(maze, maze.coin, maze.goal).slice(1))
+	var pilot := RoutePilot.new()
+	pilot.cells = route
+	game.add_child(pilot)
 	var seen: Array[String] = []
-	for i in 2400:
+	var spots := {}
+	var after := {}
+	var revealed := {}
+	for i in 60 * 120:
 		await physics_frame
-		if not coach.is_physics_processing():
+		if game.finished:
 			break
 		if game.random_map_view != null:
 			game.toggle_run_map()
-		if coach.current != "" and game.abilities.aiming == "" and i % 20 == 0:
-			if not seen.has(coach.current):
-				seen.append(coach.current)
+		if coach.current != "" and game.abilities.aiming == "" and not seen.has(coach.current):
 			var id: String = coach.current
-			game.abilities.use(id)
+			seen.append(id)
+			spots[id] = Vector2i((game.slime.position / 16.0).floor())
+			_check(game.slime.hold, id + ": the slime is held for its line")
+			if Training.lesson_face(id) != Vector2.ZERO:
+				_check(Abilities.aim(game.slime.facing) == Vector2i(Training.lesson_face(id)), id + ": turned the useful way")
+			pilot.set_physics_process(false)  # (hands off the stick while the line is read)
+			for a in ["move_left", "move_right", "move_up", "move_down"]:
+				Input.action_release(a)
+			for k in 10:
+				await physics_frame
+			var lit_before := _lit(game)
+			game.abilities.use(id) if not id in AbilityRunner.AIMED else game.abilities.start_aim(id)
+			await physics_frame
 			await physics_frame
 			if game.abilities.aiming == id:
+				var way := Vector2i(Training.lesson_face(id))
+				_check(game.abilities.aim_dir == way and game.hud.training_line_text() == AbilityCoach.aim_line(way),
+					"%s: the aim starts the useful way and the line names it (%s)" % [id, game.hud.training_line_text()])
 				game.abilities.fire_aim()
+			for k in 3:
+				await physics_frame
+			after[id] = game.training_line
+			for k in 40:
+				await physics_frame
+			revealed[id] = _lit(game) - lit_before
+			pilot.set_physics_process(true)
+	pilot.queue_free()
 	_check(seen == Abilities.ids(), "every ability got its line: %s" % [seen])
-	_check(not coach.is_physics_processing() and not game.finished, "the lesson ends and the run goes on")
-	_check(not game.slime.hold, "the slime is free")
-	_check(game.training_line == "coin_ahead", "the training line follows")
+	_check(spots.get("rifle") == Training.FORK, "SLIME SNIPER at the fork (%s)" % spots.get("rifle"))
+	_check(spots.get("splat") == Training.SPLIT, "GOO GRENADE at the split (%s)" % spots.get("splat"))
+	_check(spots.get("kaze") == Training.CORRIDOR and spots.get("sense") != null, "SLIMAKAZE, then SLIME SENSE, at the corridor (%s)" % spots.get("kaze"))
+	_check(after.get("rifle") == "after_rifle" and after.get("splat") == "after_splat" and after.get("sense") == "chalice_near",
+		"the line after each lesson says where to go: %s" % [after])
+	_check(revealed.get("rifle", 0) > 4 and revealed.get("splat", 0) > 4 and revealed.get("kaze", 0) > 4,
+		"each shot / bomb / splat lit up new ground: %s" % [revealed])
+	_check(game.finished and game.won, "the run reaches the chalice on the first try")
+	_check(game.slime_remaining > 10.0, "with goo to spare (%.0f%%)" % game.slime_remaining)
 	for id in Abilities.ids():
 		_check(progress.has_seen_tutorial(AbilityCoach.bit(id)), id + " marked seen")
 	game.queue_free()
 	await process_frame
+
+
+## Tiles the game has revealed so far (floor in the survey, plus walls), a count.
+func _lit(game: Node) -> int:
+	var count: int = game.revealed_walls.size()
+	for v in game.survey_tiles:
+		count += 1 if v != 0 else 0
+	return count
+
+

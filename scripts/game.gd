@@ -147,9 +147,9 @@ var descent := false
 ## HUB-only win row. `training_attempt` = Training.attempt for this run; `_beats` = beats emitted on it.
 var training := false
 var training_attempt := 0
+## The training maze's way-finder (TrainingArrow; null elsewhere).
+var training_arrow: TrainingArrow
 var _beats := {}
-## Seconds left of the meter's visible fill at the start of attempt 2 on (Training.FILL_TIME).
-var _meter_fill := 0.0
 ## The practice coin's cell (the maze's `coin`), and the fork's forced glimmers still to come.
 var _practice_coin := Vector2i(-1, -1)
 var _fork_glimmers := 0
@@ -592,8 +592,6 @@ func _ready() -> void:
 	_put_on_hat()
 	abilities = AbilityRunner.create(self)
 	coach = AbilityCoach.create(self) if abilities and (not training or Playtest.on()) else null
-	if training and abilities and coach == null:  # (the playtest build, after the ability lines: training stays scripted)
-		abilities.set_locked("")
 	if progress and not is_random() and not descent and not hard_mode and level <= TutorialCues.MAX_LEVEL \
 			and level > progress.levels_cleared and progress.randoms_won == 0:
 		var cues := TutorialCues.new()
@@ -684,7 +682,7 @@ func _physics_process(delta: float) -> void:
 		_spawn_at = Vector2.INF
 		hud.release_player_rect()  # (the intro texts' slime room was for the spawn spot only)
 	_relight(pos)
-	if training and not (coach != null and coach.is_physics_processing()):
+	if training and not (coach != null and coach.showing()):
 		_training_lines_step(delta)
 	if finished or preview_card_up or slime.hold:
 		return  # (the preview's card, the ability tutorial's hold: no clock, no drain)
@@ -738,11 +736,7 @@ func _physics_process(delta: float) -> void:
 		_bladder_left -= add
 		if _bladder_left <= 0.001:
 			_bladder_left = 0.0
-	if _meter_fill > 0.0:  # training, attempt 2 on: the full meter fills up visibly first
-		_meter_fill = maxf(_meter_fill - delta, 0.0)
-		hud.set_slime(lerpf(slime_remaining, Training.start_percent(1), _meter_fill / Training.FILL_TIME))
-	else:
-		hud.set_slime(slime_remaining)
+	hud.set_slime(slime_remaining)
 	_low_slime_warning(delta)
 	if Economy.orchestra_on():
 		_orchestra_frame(delta)
@@ -1770,14 +1764,12 @@ func _second_wind() -> void:
 
 # ---------------------------------------------------------------- SPLASHDOWN (training maze)
 
-## The training run's own setup (from _ready, after the coin is placed): the attempt's meter (low on
-## attempt 1, full and visibly filling from attempt 2 on), no timer pod (no par, medals or records here),
-## the training cues (chunk C's scripts/training_cues.gd, when present) and the "start" beat.
+## The training run's own setup (from _ready, after the coin is placed): the meter (full on every attempt; owner,
+## 2026-11-09: no staged dry-up), no timer pod (no par, medals or records here), the training cues (chunk C's
+## scripts/training_cues.gd, when present), the way-finder arrow (TrainingArrow) and the "start" beat.
 func _setup_training() -> void:
 	slime_remaining = Training.start_percent(training_attempt)
-	if training_attempt > 1 and motion_scale() > 0.0:
-		_meter_fill = Training.FILL_TIME
-	hud.set_slime(Training.start_percent(1) if _meter_fill > 0.0 else slime_remaining)
+	hud.set_slime(slime_remaining)
 	var timer_pod := hud.time_label.get_parent().get_parent() as Control
 	timer_pod.visible = false
 	if ResourceLoader.exists(TRAINING_CUES_SCRIPT):
@@ -1785,6 +1777,9 @@ func _setup_training() -> void:
 		if cues.has_method("setup"):
 			cues.call("setup", self, slime, progress)
 		slime.add_child(cues)
+	training_arrow = TrainingArrow.new()
+	training_arrow.setup(self)
+	add_child(training_arrow)
 	_begin_training_beats.call_deferred()
 
 
@@ -1792,22 +1787,28 @@ func _setup_training() -> void:
 const TRAINING_CUES_SCRIPT := "res://scripts/training_cues.gd"
 
 
-## Between the playtest build's ability lines in the training maze: the attempt's meter again.
-func refill_for_lesson() -> void:
-	slime_remaining = Training.start_percent(training_attempt)
-	hud.set_slime(slime_remaining)
-
-
-## The playtest build's ability lines in the training maze are done: back to the scripted run (abilities held back,
-## the attempt's meter restored, the first training line).
-func ability_lines_done() -> void:
-	abilities.set_locked("")
-	if finished:
+## The playtest build's lesson of ability `id` in the training maze is done (AbilityCoach, gated on its spot): the
+## line that says what it showed and where to go now, and the way-finder arrow for a moment. `more_here`: another
+## lesson comes up at this same spot (SLIME SENSE after SLIMAKAZE), so that one says it instead.
+func lesson_done(id: String, more_here := false) -> void:
+	if finished or more_here:
 		return
-	slime_remaining = Training.start_percent(training_attempt)
-	hud.set_slime(slime_remaining)
-	if training_attempt == 1 and not Training.coin_taken:
-		_training_line("coin_ahead")
+	match id:
+		"rifle":
+			if not Training.coin_taken:
+				_training_line("after_rifle")
+		"splat":
+			_training_line("after_splat", Training.LESSON_LINE_TIME)
+		"kaze", "sense":
+			_training_line("chalice_near", Training.LESSON_LINE_TIME)
+	if training_arrow != null:
+		training_arrow.nudge()
+
+
+## The playtest build's ability lessons in the training maze are all done or SKIPped (AbilityCoach._stop): every
+## ability stays usable for the rest of the run (owner, 2026-11-09).
+func ability_lines_done() -> void:
+	abilities.set_locked("", true)
 
 
 func _begin_training_beats() -> void:
@@ -1818,7 +1819,7 @@ func _begin_training_beats() -> void:
 		training_beat("restart")
 		_chalice_left = Training.CHALICE_LINE_TIME
 		_training_line("chalice")
-	elif not Training.coin_taken and coach == null:  # (the playtest build's ability lines go first)
+	elif not Training.coin_taken:
 		_training_line("coin_ahead")
 
 
@@ -1842,8 +1843,8 @@ func _training_step(pos: Vector2, delta: float) -> void:
 		training_beat("fork")
 		_fork_glimmers = 2 if not coins.is_empty() else 0
 		_fork_glimmer_at = 0.0
-		if not Training.coin_taken and training_line != "chalice":
-			_training_line("coin_up")
+		if not Training.coin_taken and training_line != "chalice" and not (coach != null and coach.has_step("rifle")):
+			_training_line("coin_up")  # (the playtest build's SLIME SNIPER lesson shows the coin instead)
 	if _fork_glimmers > 0:
 		_fork_glimmer_at -= delta
 		if _fork_glimmer_at <= 0.0:
@@ -1851,6 +1852,10 @@ func _training_step(pos: Vector2, delta: float) -> void:
 			_fork_glimmer_at = Training.GLIMMER_REPEAT
 			if not coins.is_empty() and is_instance_valid(coins[0]):
 				_glimmer_at(coins[0])
+	if tile == Training.SPLIT:
+		training_beat("split")
+	if tile == Training.CORRIDOR:
+		training_beat("corridor")
 	if slime_remaining < Training.start_percent(training_attempt) - 0.001:
 		training_beat("first_drain")
 
@@ -1871,7 +1876,7 @@ func _training_lines_step(delta: float) -> void:
 	_chalice_left = maxf(_chalice_left - delta, 0.0)
 	if training_line == "chalice" and (_chalice_left <= 0.0 or won):
 		_training_line("")  # (it goes at the chalice, or after a while)
-	if finished and training_line in ["coin_ahead", "coin_up"]:
+	if finished and training_line in ["coin_ahead", "coin_up", "after_rifle"]:
 		_training_line("")  # (dried up: the next attempt has its own line)
 	if training_line != "" and _line_left != INF:
 		_line_left -= delta
@@ -1902,6 +1907,7 @@ func _place_practice_coin() -> void:
 ## The practice coin is picked up: the same show as a real coin (catch, or the fly-in), never saved.
 func _take_practice_coin(coin: Coin) -> void:
 	Training.coin_taken = true
+	_chalice_left = Training.COIN_INFO_TIME + Training.CHALICE_LINE_TIME  # (the way out, once what coins buy has had its say)
 	_training_line("coin_use", Training.COIN_INFO_TIME)
 	if Economy.coin_catch_on():
 		_catch_coin(coin)
