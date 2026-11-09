@@ -1809,6 +1809,17 @@ func lesson_done(id: String, more_here := false) -> void:
 ## ability stays usable for the rest of the run (owner, 2026-11-09).
 func ability_lines_done() -> void:
 	abilities.set_locked("", true)
+	if finished or coach == null or not coach.skipped:
+		return
+	# SKIP took the lesson's line off the pod: the direction line comes back (at the fork it is the coin's own,
+	# which the SLIME SNIPER lesson stood in for).
+	var tile := Vector2i((slime.position / TILE).floor())
+	if training_line in ["coin_ahead", ""] and _beats.has("fork") and not Training.coin_taken and tile.x >= Training.FORK.x - Training.LESSON_SNAP_TILES and tile.y == Training.FORK.y:
+		_training_line("coin_up")
+	elif training_line != "":
+		hud.show_training_line(Training.line(training_line))
+	if training_arrow != null:
+		training_arrow.nudge()
 
 
 func _begin_training_beats() -> void:

@@ -488,7 +488,10 @@ function slimeTimeLocale() {
 const SLIME_LOCALE = LANGUAGES_ENABLED ? slimeTimeLocale() : 'en';
 function T(key) {
 	const table = I18N_TABLE[SLIME_LOCALE];
-	return (LANGUAGES_ENABLED && table && table[key]) ? table[key] : I18N_EN[key];
+	const text = (LANGUAGES_ENABLED && table && table[key]) ? table[key] : I18N_EN[key];
+	// English has no sentence periods: two spaces are the break between sentences, and a page folds two spaces
+	// into one, so the first becomes a no-break space (it stays two wide and can still wrap after it).
+	return text.replace(/  /g, '\u00a0 ');
 }
 if (LANGUAGES_ENABLED && SLIME_LOCALE !== 'en') {
 	const root = document.documentElement;

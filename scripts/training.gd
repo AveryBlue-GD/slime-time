@@ -48,12 +48,18 @@ const SPLIT := Vector2i(21, 9)
 const CORRIDOR := Vector2i(27, 5)
 ## The playtest build's ability lessons (AbilityCoach in training): the beat each one waits for and the way the slime
 ## faces when its line comes up (an aimed ability's aim starts there, so firing straight away does the useful thing).
+## `spot`: the tile the lesson is taught on. A leap into the spot splats on the wall behind it and bounces the slime
+## back a tile or two, so the line waits for the landing and the slime is set back on the spot (AbilityCoach._next):
+## fired from beside it the shot showed nothing while the next line said it had.
 const LESSONS := {
-	rifle = {beat = "fork", face = Vector2.UP},
-	splat = {beat = "split", face = Vector2.DOWN},
-	kaze = {beat = "corridor", face = Vector2.RIGHT},
-	sense = {beat = "corridor", face = Vector2.ZERO},  # (a peek has no way)
+	rifle = {beat = "fork", face = Vector2.UP, spot = FORK},
+	splat = {beat = "split", face = Vector2.DOWN, spot = SPLIT},
+	kaze = {beat = "corridor", face = Vector2.RIGHT, spot = CORRIDOR},
+	sense = {beat = "corridor", face = Vector2.ZERO, spot = CORRIDOR},  # (a peek has no way)
 }
+## The farthest (tiles, each axis) the slime is set back onto a lesson's spot from; farther off the lesson waits
+## until the slime is back on its spot.
+const LESSON_SNAP_TILES := 3
 ## Seconds between the two forced glimmers at the fork (one twinkle is easy to miss).
 const GLIMMER_REPEAT := 1.2
 ## The direction line (HUD.show_training_line; owner playtest 2026-10-19): seconds "what coins buy" holds after
@@ -159,6 +165,11 @@ static func start_percent(_n: int) -> float:
 ## The beat the lesson of ability `id` waits for in the maze ("" = none: it comes at once).
 static func lesson_beat(id: String) -> String:
 	return String(LESSONS.get(id, {}).get("beat", ""))
+
+
+## The tile the lesson of ability `id` is taught on ((-1, -1) = anywhere).
+static func lesson_spot(id: String) -> Vector2i:
+	return LESSONS.get(id, {}).get("spot", Vector2i(-1, -1))
 
 
 ## The way the slime faces when the lesson of ability `id` comes up (ZERO = leave it).

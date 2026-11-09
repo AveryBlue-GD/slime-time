@@ -326,6 +326,9 @@ func station_line(id: String) -> String:
 				return Loc.t("hub.tour.random_locked_demo", "LOCKED: BEAT {count} LEVELS FIRST", {count = Demo.levels()})
 			return Loc.t("hub.tour.random_locked", "LOCKED: BEAT ALL {count} LEVELS FIRST", {count = Levels.COUNT})  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {count} = 10
 		"settings":
+			if Platform.is_touch_device():
+				# i18n: hub tour line on phones / tablets (SETTINGS has no key rebinding there) in the hub prompt box (the use key follows), max 192px, 1 line
+				return Loc.t("hub.tour.settings_touch", "SOUND AND FOG  THE BORING SIGN")
 			return Loc.t("hub.tour.settings", "SOUND, KEYS, FOG  THE BORING SIGN")  # i18n: hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 		"wheel":
 			if not Demo.hat_wheel_open():

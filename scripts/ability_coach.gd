@@ -132,7 +132,7 @@ static func jump_word() -> String:
 static func aim_line(way := Vector2i.ZERO) -> String:
 	if way != Vector2i.ZERO and on_touch():
 		# i18n: ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
-		return Loc.t("coach.aim_touch_way", "STICK {way}, THEN PRESS {jump}", {way = way_word(way), jump = jump_word()})
+		return Loc.t("coach.aim_touch_way", "AIM {way}, THEN PRESS {jump}", {way = way_word(way), jump = jump_word()})
 	if way != Vector2i.ZERO:
 		# i18n: ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
 		return Loc.t("coach.aim_way", "AIM {way}, THEN {key} TO FIRE", {way = way_word(way), key = key_text("jump")})
@@ -182,7 +182,24 @@ func has_step(id: String) -> bool:
 
 ## The training maze: the next line may come up (its spot was reached); always true elsewhere.
 func _gate_open() -> bool:
-	return not gated or steps.is_empty() or beats.has(Training.lesson_beat(steps[0]))
+	if not gated or steps.is_empty():
+		return true
+	if not beats.has(Training.lesson_beat(steps[0])):
+		return false
+	return _on_spot(steps[0])
+
+
+## The training maze: the slime has landed (not mid-leap, bouncing or stunned) on the lesson's spot or within
+## Training.LESSON_SNAP_TILES of it (a leap into the spot bounces off the wall behind it; _next sets it back).
+func _on_spot(id: String) -> bool:
+	var slime: Slime = game.slime
+	if slime.state != Slime.State.GLIDE or slime.knocked_back:
+		return false
+	var spot := Training.lesson_spot(id)
+	if spot.x < 0:
+		return true
+	var off := Vector2i((slime.position / Slime.TILE).floor()) - spot
+	return maxi(absi(off.x), absi(off.y)) <= Training.LESSON_SNAP_TILES
 
 
 func _physics_process(delta: float) -> void:
@@ -245,6 +262,10 @@ func _next() -> void:
 			_stop()
 		return
 	current = steps.pop_front()
+	if gated and Training.lesson_spot(current).x >= 0:
+		# (back onto the lesson's tile after a bounce: the shot, lob or dash from beside it shows nothing)
+		game.slime.position = (Vector2(Training.lesson_spot(current)) + Vector2(0.5, 0.5)) * Slime.TILE
+		game.slime.velocity = Vector2.ZERO
 	if gated and Training.lesson_face(current) != Vector2.ZERO:
 		game.slime.facing = Training.lesson_face(current)  # (the aim starts on the way that shows something)
 	runner.set_locked(current)
