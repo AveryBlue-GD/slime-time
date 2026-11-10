@@ -88,3 +88,32 @@ Kept names: `INKKY`, `CHAMELEON`, `SLIMAKAZE` letter for letter. Units: `S`, `PX
   `TIẾP TỤC` on the 56 px RESUME button; heat modifier names in 84 px toggles.
 - `MẤT LƯỚT MIỄN PHÍ` (brittle: "no free slide"): unsure what "free slide" refers to in game.
 - Fix pass F4: `skins.wearing` is (ĐANG DÙNG), not (ĐANG ĐỘI, "on the head"): the key is shared by hats and trails.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | VÒNG QUAY THƯỞNG | `hub.station.wheel` |
+| SLIME SNIPER | SLIME BẮN TỈA | `ability.rifle.name` |
+| GOO GRENADE | LỰU ĐẠN NHỚT | `ability.splat.name` |
+| SLIME SENSE | GIÁC QUAN SLIME | `ability.sense.name` |
+| WALL DASH | LAO VÀO TƯỜNG | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | LƯỢT THƯỞNG {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | KẺ RÌNH: BẬT | `settings.lurkers.on` |
+| RELAXED: ON | THƯ THẢ: BẬT | `settings.relaxed.on` |
+| STREAK SAVED | ĐÃ CỨU CHUỖI | `hub.prompt.daily_saved` |
+| DAILY MAZE | MÊ CUNG NGÀY | `hub.station.daily` |
+| WEEKLY MAZE | MÊ CUNG TUẦN | `hub.station.weekly` |
+| BOARDS | BẢNG KỶ LỤC | `hub.station.boards` |
+| SHOW GHOST | CÓ BÓNG MA | `boards.ghost_on` |
+| ACHIEVEMENTS | THÀNH TỰU | `hub.menu.achievements` |
+| FULL GAME | BẢN ĐỦ | `demo.full_game` |
+| FULL GAME PREVIEW | XEM TRƯỚC BẢN ĐẦY ĐỦ | `hud.area.preview` |
+| COSMETICS | TRANG ĐIỂM | `hub.station.wardrobe` |
+| DYES | NHUỘM | `wheel.section.dyes` |
+| SPLASHDOWN | TÕM XUỐNG | `training.name` |
+| TRAINING | HUẤN LUYỆN | `settings.training` |
+| PAR {time} | CHUẨN {time} | `hud.pod.par` |

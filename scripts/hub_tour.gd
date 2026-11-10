@@ -345,5 +345,5 @@ func station_line(id: String) -> String:
 
 func _left_name() -> String:
 	if hub._touch() or Platform.using_pad():
-		return Loc.t("hub.tour.left", "LEFT")  # i18n: the stick / joystick held left, max 30px
+		return Loc.t("hub.tour.left", "LEFT")  # i18n: the stick / joystick held left, max 54px (the whole line must still fit 192px)
 	return Progress.key_name(Progress.bindings.move_left)

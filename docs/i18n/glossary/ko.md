@@ -90,3 +90,32 @@ Abilities: 슬라임 라이플, 슬라임 폭탄 (SLIME SPLAT), 슬라이마카�
 - `randomizer` -> `랜덤마이저` (gamer loanword); a kid-friendlier alternative would be `랜덤 포털`.
 - Pending: the new key `language.title` (LANGUAGE, from the uncommitted language screen) is not in messages.pot yet;
   suggested `언어`.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | 경품 룰렛 | `hub.station.wheel` |
+| SLIME SNIPER | 슬라임 저격수 | `ability.rifle.name` |
+| GOO GRENADE | 점액 수류탄 | `ability.splat.name` |
+| SLIME SENSE | 슬라임 감각 | `ability.sense.name` |
+| WALL DASH | 벽 돌진 | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | 보상 도전 {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | 잠복자: 켬 | `settings.lurkers.on` |
+| RELAXED: ON | 느긋: 켬 | `settings.relaxed.on` |
+| STREAK SAVED | 연속 기록 유지 | `hub.prompt.daily_saved` |
+| DAILY MAZE | 일일 미로 | `hub.station.daily` |
+| WEEKLY MAZE | 주간 미로 | `hub.station.weekly` |
+| BOARDS | 기록판 | `hub.station.boards` |
+| SHOW GHOST | 유령 켬 | `boards.ghost_on` |
+| ACHIEVEMENTS | 업적 | `hub.menu.achievements` |
+| FULL GAME | 정식판 | `demo.full_game` |
+| FULL GAME PREVIEW | 정식판 미리보기 | `hud.area.preview` |
+| COSMETICS | 꾸미기 | `hub.station.wardrobe` |
+| DYES | 염료 | `wheel.section.dyes` |
+| SPLASHDOWN | 풍덩 | `training.name` |
+| TRAINING | 연습 | `settings.training` |
+| PAR {time} | 기준 {time} | `hud.pod.par` |

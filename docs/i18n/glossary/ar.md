@@ -136,3 +136,32 @@ arrow mirrored (`<-`, from now on the right to next on the left), and space-sepa
 - Gender of the hidden `{name}`: status lines avoid agreement (`(قيد الارتداء)`, `(مختار)`, `اضغط للبس`).
 - Fix pass F4 wording: `تذكرة/طابق` drops the explicit "+1" (a ticket per floor, extra implied by the boon), and
   `خزان أقل 10%` / `خزان أكبر 15%` are UI shorthand for "a tank 10% smaller / 15% bigger"; `علو الصوت` for VOLUME.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | عجلة الجوائز | `hub.station.wheel` |
+| SLIME SNIPER | قناص السلايم | `ability.rifle.name` |
+| GOO GRENADE | قنبلة الدبق | `ability.splat.name` |
+| SLIME SENSE | حاسة السلايم | `ability.sense.name` |
+| WALL DASH | اندفاع نحو الجدار | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | جولات بجائزة {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | المتربصون: مفعل | `settings.lurkers.on` |
+| RELAXED: ON | استرخاء: مفعل | `settings.relaxed.on` |
+| STREAK SAVED | السلسلة بأمان | `hub.prompt.daily_saved` |
+| DAILY MAZE | المتاهة اليومية | `hub.station.daily` |
+| WEEKLY MAZE | المتاهة الأسبوعية | `hub.station.weekly` |
+| BOARDS | لوحة الأرقام | `hub.station.boards` |
+| SHOW GHOST | الشبح مفعل | `boards.ghost_on` |
+| ACHIEVEMENTS | الإنجازات | `hub.menu.achievements` |
+| FULL GAME | الكاملة | `demo.full_game` |
+| FULL GAME PREVIEW | معاينة اللعبة الكاملة | `hud.area.preview` |
+| COSMETICS | الإطلالات | `hub.station.wardrobe` |
+| DYES | أصباغ | `wheel.section.dyes` |
+| SPLASHDOWN | طرطشة | `training.name` |
+| TRAINING | التدريب | `settings.training` |
+| PAR {time} | المعيار {time} | `hud.pod.par` |

@@ -87,3 +87,32 @@ has no Thai dictionary breaker). Normal spaces only where English has a phrase /
 - Widths were estimated from Noto Sans Thai advances at 11 px, not measured in-engine.
 - The font subset (`tools/i18n_subset_fonts.py`) needs a rerun to pick up the characters used, for
   example ั ็ ์ ๋ and the U+200B.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | วงล้อ​รางวัล | `hub.station.wheel` |
+| SLIME SNIPER | สไลม์​สไนเปอร์ | `ability.rifle.name` |
+| GOO GRENADE | ระเบิด​เมือก | `ability.splat.name` |
+| SLIME SENSE | สัมผัส​สไลม์ | `ability.sense.name` |
+| WALL DASH | พุ่ง​ชน​กำแพง | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | รอบ​ได้​ตั๋ว {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | ตัว​ซุ่ม: เปิด | `settings.lurkers.on` |
+| RELAXED: ON | ชิล: เปิด | `settings.relaxed.on` |
+| STREAK SAVED | รักษา​สตรีค​ไว้​ได้ | `hub.prompt.daily_saved` |
+| DAILY MAZE | เขาวงกต​ราย​วัน | `hub.station.daily` |
+| WEEKLY MAZE | เขาวงกต​ราย​สัปดาห์ | `hub.station.weekly` |
+| BOARDS | กระดาน​สถิติ | `hub.station.boards` |
+| SHOW GHOST | ผี เปิด | `boards.ghost_on` |
+| ACHIEVEMENTS | ความ​สำเร็จ | `hub.menu.achievements` |
+| FULL GAME | เกม​เต็ม | `demo.full_game` |
+| FULL GAME PREVIEW | พรีวิว​เกม​เต็ม | `hud.area.preview` |
+| COSMETICS | แต่ง​ตัว | `hub.station.wardrobe` |
+| DYES | สี​ย้อม | `wheel.section.dyes` |
+| SPLASHDOWN | จ๋อม | `training.name` |
+| TRAINING | ซ้อม | `settings.training` |
+| PAR {time} | พาร์ {time} | `hud.pod.par` |

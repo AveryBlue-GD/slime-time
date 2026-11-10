@@ -96,3 +96,32 @@ BOMBA DE SLIME, SLIMAKAZE.
 - Story lines: 1 (PLOFT as the splat sound), 5 (UM SLIME NO MEIO DO SLIME), 7 (SLIME NÃO TREME.
   ELE BALANÇA.).
 - `theme.volcanic` CÂMARA VULCÂNICA and `theme.dungeon` CALABOUÇO SOMBRIO lose the English alliteration.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | ROLETA DE PRÊMIOS | `hub.station.wheel` |
+| SLIME SNIPER | SLIME ATIRADOR | `ability.rifle.name` |
+| GOO GRENADE | GRANADA DE GOSMA | `ability.splat.name` |
+| SLIME SENSE | SENTIDO SLIME | `ability.sense.name` |
+| WALL DASH | INVESTIDA | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | PARTIDAS COM PRÊMIO {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | ESPREITADORES: SIM | `settings.lurkers.on` |
+| RELAXED: ON | RELAX: SIM | `settings.relaxed.on` |
+| STREAK SAVED | SEQ. SALVA | `hub.prompt.daily_saved` |
+| DAILY MAZE | LABIRINTO DIÁRIO | `hub.station.daily` |
+| WEEKLY MAZE | LAB. SEMANAL | `hub.station.weekly` |
+| BOARDS | PLACARES | `hub.station.boards` |
+| SHOW GHOST | FANTASMA | `boards.ghost_on` |
+| ACHIEVEMENTS | CONQUISTAS | `hub.menu.achievements` |
+| FULL GAME | COMPLETO | `demo.full_game` |
+| FULL GAME PREVIEW | PRÉVIA DO JOGO COMPLETO | `hud.area.preview` |
+| COSMETICS | COSMÉTICOS | `hub.station.wardrobe` |
+| DYES | TINTAS | `wheel.section.dyes` |
+| SPLASHDOWN | MERGULHO | `training.name` |
+| TRAINING | TREINO | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

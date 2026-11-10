@@ -99,25 +99,25 @@ static func banner_line() -> String:
 static func line(which: String) -> String:
 	match which:
 		"coin_ahead":
-			# i18n: training direction line (HUD pod, bottom centre), max 184px (its pod: 192), 1 line; the coin is up the maze from the start
+			# i18n: training direction line (HUD pod, bottom centre), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the coin is up the maze from the start
 			return Loc.t("training.coin_ahead", "A COIN IS UP AHEAD, GRAB IT!")
 		"coin_up":
-			# i18n: training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), 1 line; UP = the up direction
+			# i18n: training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
 			return Loc.t("training.coin_up", "GO UP AND GRAB THE COIN!")
 		"coin_use":
-			# i18n: training line after the first coin, max 184px (its pod: 192), 1 line; the hub = the round room the player goes to next
+			# i18n: training line after the first coin, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the hub = the round room the player goes to next
 			return Loc.t("training.coin_use", "COINS BUY UPGRADES IN THE HUB")
 		"chalice":
-			# i18n: training line after drying up once, max 184px (its pod: 192), 1 line; the golden chalice is the maze's exit
+			# i18n: training line after drying up once, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the golden chalice is the maze's exit
 			return Loc.t("training.chalice", "FIND THE CHALICE TO GET OUT!")
 		"after_rifle":
-			# i18n: training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
+			# i18n: training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
 			return Loc.t("training.after_rifle", "THE COIN IS UP THERE, GRAB IT")
 		"after_splat":
-			# i18n: training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
+			# i18n: training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
 			return Loc.t("training.after_splat", "DEAD END DOWN THERE, GO UP")
 		"chalice_near":
-			# i18n: training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
+			# i18n: training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
 			return Loc.t("training.chalice_near", "THE CHALICE IS CLOSE, GO GET IT")
 	return ""
 

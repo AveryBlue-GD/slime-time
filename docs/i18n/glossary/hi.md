@@ -83,3 +83,32 @@ no string over its budget.
 - `wheel.won` written as `जीत लिया: {name}!` to avoid gender agreement with the hat name.
 - `pot` = `पॉट` everywhere (loanword) only because `गुल्लक` overflowed the 80 px HUD pod.
 - hi: `skins.wearing` (पहनी है) is feminine (a topi) but is also shown for trails; a native should pick a neutral form (fix pass F4 note).
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | इनामी पहिया | `hub.station.wheel` |
+| SLIME SNIPER | स्लाइम स्नाइपर | `ability.rifle.name` |
+| GOO GRENADE | चिपचिप ग्रेनेड | `ability.splat.name` |
+| SLIME SENSE | स्लाइम सेंस | `ability.sense.name` |
+| WALL DASH | दीवार तक झपट्टा | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | इनामी रन {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | घाती: चालू | `settings.lurkers.on` |
+| RELAXED: ON | आराम: चालू | `settings.relaxed.on` |
+| STREAK SAVED | सिलसिला बचा | `hub.prompt.daily_saved` |
+| DAILY MAZE | डेली भूलभुलैया | `hub.station.daily` |
+| WEEKLY MAZE | वीकली भूलभुलैया | `hub.station.weekly` |
+| BOARDS | रिकॉर्ड बोर्ड | `hub.station.boards` |
+| SHOW GHOST | भूत चालू | `boards.ghost_on` |
+| ACHIEVEMENTS | उपलब्धियाँ | `hub.menu.achievements` |
+| FULL GAME | पूरा गेम | `demo.full_game` |
+| FULL GAME PREVIEW | पूरे गेम की झलक | `hud.area.preview` |
+| COSMETICS | सजावट | `hub.station.wardrobe` |
+| DYES | रंग | `wheel.section.dyes` |
+| SPLASHDOWN | छपाक | `training.name` |
+| TRAINING | अभ्यास | `settings.training` |
+| PAR {time} | पार {time} | `hud.pod.par` |

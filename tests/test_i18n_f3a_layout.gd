@@ -92,7 +92,10 @@ func _wardrobe() -> void:
 	for page: String in skins.PAGES:
 		skins.show_page(page)
 		await _frames(2)
-		_check(title.get_theme_font_size("font_size") == UIKit.FONT_BIG, _tag("wardrobe %s: the 16 px title" % page))
+		# (the skins page beside JELLY / PASTEL / the dice on the top row: the 8 px font, or hidden, where the 16 px
+		# title does not fit right of them, SkinsScreen._place_title)
+		var beside: bool = page == "skins" and skins.layout_plan.get("low", false)
+		_check(title.get_theme_font_size("font_size") == UIKit.FONT_BIG or beside, _tag("wardrobe %s: the 16 px title" % page))
 		var grid: Control = skins.grid_for(page)
 		var stage := _rect(skins.showcase) if skins.showcase.visible else Rect2(skins.custom_panel.global_position, Vector2(0, 0))
 		var title_ink := Rect2(160 - UIKit.text_w(title.text, UIKit.FONT_BIG) / 2.0, title.global_position.y, UIKit.text_w(title.text, UIKit.FONT_BIG), 1)

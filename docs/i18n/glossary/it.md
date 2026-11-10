@@ -72,3 +72,32 @@ Kept names: `SLIME TIME`, `INKKY`, `CHAMELEON`, `SLIMAKAZE`; pad / key names (`E
 - Boons / heat mods: `VESCICA DI SCORTA`, `BAVA AVIDA`, `LA NEBBIA MORDE`, `A TERRA`, `GARA`.
 - `GOO NOSE` = `NASO DA BAVA`; `SECOND WIND` = `SECONDO FIATO` (pod `FIATO`); `WALL POWER` = `SFONDAMURI`.
 - `skin.bubblegum` = `CHEWING GUM`; `paper.blueprint` = `CIANOTIPO`.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | RUOTA DEI PREMI | `hub.station.wheel` |
+| SLIME SNIPER | SLIME CECCHINO | `ability.rifle.name` |
+| GOO GRENADE | GRANATA DI BAVA | `ability.splat.name` |
+| SLIME SENSE | SENSO DI SLIME | `ability.sense.name` |
+| WALL DASH | SCATTO AL MURO | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | PARTITE PAGATE {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | CREATURE: SÌ | `settings.lurkers.on` |
+| RELAXED: ON | RELAX: SÌ | `settings.relaxed.on` |
+| STREAK SAVED | SERIE SALVATA | `hub.prompt.daily_saved` |
+| DAILY MAZE | LAB. DEL GIORNO | `hub.station.daily` |
+| WEEKLY MAZE | LAB. SETTIMANALE | `hub.station.weekly` |
+| BOARDS | CLASSIFICHE | `hub.station.boards` |
+| SHOW GHOST | FANTASMA | `boards.ghost_on` |
+| ACHIEVEMENTS | OBIETTIVI | `hub.menu.achievements` |
+| FULL GAME | COMPLETO | `demo.full_game` |
+| FULL GAME PREVIEW | ANTEPRIMA DEL GIOCO COMPLETO | `hud.area.preview` |
+| COSMETICS | COSMETICI | `hub.station.wardrobe` |
+| DYES | TINTE | `wheel.section.dyes` |
+| SPLASHDOWN | SPLASH | `training.name` |
+| TRAINING | ALLENAMENTO | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

@@ -89,3 +89,32 @@ Abilities: СЛИЗЕМЁТ (slime rifle), СЛИЗЕБОМБА (slime splat). L
 - **Width overflows (`# overflow:` in the po)**: `upgrades.tab_coins` МОНЕТЫ and `upgrades.tab_tickets`
   БИЛЕТЫ are 35 px for a 32 px budget (40 px tab). No natural 5-letter word; the tab needs ~4 px more.
 - `keys.jump` ПРЫЖОК (ДЕРЖИ) 77 px and `keys.interact` ДЕЙСТВИЕ (ХАБ) 77 px vs the 76 px note (labels are 84 wide).
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | КОЛЕСО ПРИЗОВ | `hub.station.wheel` |
+| SLIME SNIPER | СЛИЗЬ-СНАЙПЕР | `ability.rifle.name` |
+| GOO GRENADE | СЛИЗЕГРАНАТА | `ability.splat.name` |
+| SLIME SENSE | ЧУТЬЁ СЛИЗИ | `ability.sense.name` |
+| WALL DASH | РЫВОК В СТЕНУ | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | ЗАБЕГИ С НАГРАДОЙ {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | ТВАРИ: ВКЛ | `settings.lurkers.on` |
+| RELAXED: ON | РЕЛАКС: ВКЛ | `settings.relaxed.on` |
+| STREAK SAVED | СЕРИЯ СПАСЕНА | `hub.prompt.daily_saved` |
+| DAILY MAZE | ЛАБИРИНТ ДНЯ | `hub.station.daily` |
+| WEEKLY MAZE | ЛАБИРИНТ НЕДЕЛИ | `hub.station.weekly` |
+| BOARDS | РЕКОРДЫ | `hub.station.boards` |
+| SHOW GHOST | С ПРИЗРАКОМ | `boards.ghost_on` |
+| ACHIEVEMENTS | ДОСТИЖЕНИЯ | `hub.menu.achievements` |
+| FULL GAME | ПОЛНАЯ | `demo.full_game` |
+| FULL GAME PREVIEW | ПРЕВЬЮ ПОЛНОЙ ИГРЫ | `hud.area.preview` |
+| COSMETICS | КОСМЕТИКА | `hub.station.wardrobe` |
+| DYES | КРАСКИ | `wheel.section.dyes` |
+| SPLASHDOWN | БУЛТЫХ | `training.name` |
+| TRAINING | ОБУЧЕНИЕ | `settings.training` |
+| PAR {time} | ПАР {time} | `hud.pod.par` |

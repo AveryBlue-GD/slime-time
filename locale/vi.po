@@ -10,18 +10,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "SLIME RIFLE"
 msgctxt "ability.rifle.name"
 msgid "SLIME SNIPER"
-msgstr "SÚNG SLIME"
+msgstr "SLIME BẮN TỈA"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "SLIME SPLAT"
 msgctxt "ability.splat.name"
 msgid "GOO GRENADE"
-msgstr "BOM SLIME"
+msgstr "LỰU ĐẠN NHỚT"
 
 #. pun on kamikaze + slime; keep a pun if the language can
 #: scripts/abilities.gd
@@ -32,7 +28,7 @@ msgstr "SLIMAKAZE"
 #: scripts/abilities.gd
 msgctxt "ability.sense.name"
 msgid "SLIME SENSE"
-msgstr ""
+msgstr "GIÁC QUAN SLIME"
 
 #: scripts/abilities.gd
 msgctxt "ability.rifle.desc"
@@ -40,69 +36,67 @@ msgid "SHOOTS GOO"
 msgstr "BẮN NHỚT"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "BOMB 3X3"
 msgctxt "ability.splat.desc"
 msgid "BOMB 5X5"
-msgstr "NỔ 3X3"
+msgstr "NỔ 5X5"
 
 #: scripts/abilities.gd
 msgctxt "ability.kaze.desc"
 msgid "WALL DASH"
-msgstr "LAO QUA TƯỜNG"
+msgstr "LAO VÀO TƯỜNG"
 
 #: scripts/abilities.gd
 msgctxt "ability.sense.desc"
 msgid "PEEK AT MAP"
-msgstr ""
+msgstr "LIẾC BẢN ĐỒ"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.rifle"
 msgid "SHOOTS PAST WALLS"
-msgstr ""
+msgstr "BẮN VƯỢT QUA TƯỜNG"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.splat"
 msgid "LOBS GOO OVER WALLS"
-msgstr ""
+msgstr "NÉM NHỚT QUA TƯỜNG"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.kaze"
 msgid "DASHES INTO A WALL"
-msgstr ""
+msgstr "LAO THẲNG VÀO TƯỜNG"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.sense"
 msgid "PEEKS AT THE MAP"
-msgstr ""
+msgstr "LIẾC NHANH BẢN ĐỒ"
 
-#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, 1 line; {name} = ability name
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch_aim"
 msgid "TAP {name}, AIM WITH THE STICK"
-msgstr ""
+msgstr "CHẠM {name}, NGẮM BẰNG CẦN"
 
-#. ability tutorial line (touch: its button blinks), max 192px, 1 line; {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch: its button blinks), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch"
 msgid "TAP {name}: {what}"
-msgstr ""
+msgstr "CHẠM {name}: {what}"
 
-#. ability tutorial line, max 192px, 1 line; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line, max 192px, wraps (HUD.show_training_line), 2 lines; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line"
 msgid "{key} {name}: {what}"
-msgstr ""
+msgstr "{key} {name}: {what}"
 
-#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_cancel"
 msgid "LET GO TO FIRE, DRAG TO X TO CANCEL"
-msgstr ""
+msgstr "THẢ ĐỂ BẮN, KÉO VÀO X ĐỂ HỦY"
 
 #. touch jump button, inside a 38 px circle, max 34px, grows to 48px (the circle grows)
 #. budget: max 34px
@@ -111,211 +105,211 @@ msgctxt "touch.jump"
 msgid "JUMP"
 msgstr "NHẢY"
 
-#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch_way"
-msgid "STICK {way}, THEN PRESS {jump}"
-msgstr ""
+msgid "AIM {way}, THEN PRESS {jump}"
+msgstr "NGẮM {way}, RỒI NHẤN {jump}"
 
-#. ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_way"
 msgid "AIM {way}, THEN {key} TO FIRE"
-msgstr ""
+msgstr "NGẮM {way}, RỒI {key} ĐỂ BẮN"
 
-#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, wraps (HUD.show_training_line), 2 lines; {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch"
 msgid "AIM WITH THE STICK, THEN PRESS {jump}"
-msgstr ""
+msgstr "NGẮM BẰNG CẦN, RỒI NHẤN {jump}"
 
-#. ability tutorial line (aim mode is up), max 192px, 1 line; {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim"
 msgid "AIM, THEN {key} TO FIRE"
-msgstr ""
+msgstr "NGẮM, RỒI {key} ĐỂ BẮN"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.up"
 msgid "UP"
-msgstr ""
+msgstr "LÊN"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.down"
 msgid "DOWN"
-msgstr ""
+msgstr "XUỐNG"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.left"
 msgid "LEFT"
-msgstr ""
+msgstr "TRÁI"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.right"
 msgid "RIGHT"
-msgstr ""
+msgstr "PHẢI"
 
-#. ability tutorial's last line, max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial's last line, max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.done"
 msgid "THAT'S EVERY ABILITY, GOOD LUCK"
-msgstr ""
+msgstr "ĐỦ MỌI KỸ NĂNG RỒI, CHÚC MAY MẮN"
 
-#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.for_real"
 msgid "NOW FOR REAL!"
-msgstr ""
+msgstr "GIỜ CHƠI THẬT NHÉ!"
 
 #. the hub tour's SKIP pod (top right), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ability_coach.gd scripts/hub_tour.gd
 msgctxt "hub.tour.skip"
 msgid "SKIP"
-msgstr ""
+msgstr "BỎ QUA"
 
 #: scripts/achievements.gd
 msgctxt "ach.clear_1"
 msgid "BEAT LEVEL 1"
-msgstr ""
+msgstr "VƯỢT MÀN 1"
 
 #. achievement goal, max 270px, 1 line; {n} = 10
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.clear_story"
 msgid "BEAT THE STORY (ALL {n} LEVELS)"
-msgstr ""
+msgstr "VƯỢT CỐT TRUYỆN (CẢ {n} MÀN)"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hard_1"
 msgid "BEAT LEVEL 1 ON HARD"
-msgstr ""
+msgstr "VƯỢT MÀN 1 Ở CHẾ ĐỘ KHÓ"
 
 #. achievement goal, max 270px, 1 line; {n} = 10
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hard_all"
 msgid "BEAT ALL {n} LEVELS ON HARD"
-msgstr ""
+msgstr "VƯỢT CẢ {n} MÀN Ở CHẾ ĐỘ KHÓ"
 
 #. achievement goal, max 270px, 1 line; {n} = a coin count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.coins"
 msgid "FIND {n} COINS"
-msgstr ""
+msgstr "TÌM {n} XU"
 
 #. achievement goal, max 270px, 1 line; {n} = 165
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.coins_all"
 msgid "FIND ALL {n} COINS"
-msgstr ""
+msgstr "TÌM ĐỦ {n} XU"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.gold_1"
 msgid "WIN YOUR FIRST GOLD MEDAL"
-msgstr ""
+msgstr "GIÀNH HUY CHƯƠNG VÀNG ĐẦU TIÊN"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.gold_n"
 msgid "WIN {n} GOLD MEDALS"
-msgstr ""
+msgstr "GIÀNH {n} HUY CHƯƠNG VÀNG"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.rand_1"
 msgid "WIN A RANDOM MAZE"
-msgstr ""
+msgstr "THẮNG MỘT MÊ CUNG NGẪU NHIÊN"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.rand_n"
 msgid "WIN {n} RANDOM MAZES"
-msgstr ""
+msgstr "THẮNG {n} MÊ CUNG NGẪU NHIÊN"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.daily_1"
 msgid "WIN A DAILY MAZE"
-msgstr ""
+msgstr "THẮNG MỘT MÊ CUNG NGÀY"
 
 #. achievement goal, max 270px, 1 line; {n} = 7
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.daily_7"
 msgid "WIN THE DAILY MAZE {n} DAYS IN A ROW"
-msgstr ""
+msgstr "THẮNG MÊ CUNG NGÀY {n} NGÀY LIỀN"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.weekly_1"
 msgid "WIN A WEEKLY MAZE"
-msgstr ""
+msgstr "THẮNG MỘT MÊ CUNG TUẦN"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.wheel_1"
 msgid "SPIN THE PRIZE WHEEL"
-msgstr ""
+msgstr "QUAY VÒNG QUAY THƯỞNG"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hats_n"
 msgid "OWN {n} HATS"
-msgstr ""
+msgstr "CÓ {n} CHIẾC MŨ"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.jelly"
 msgid "WEAR A JELLY SKIN"
-msgstr ""
+msgstr "MẶC MỘT SKIN THẠCH"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.abilities"
 msgid "USE EACH ABILITY ONCE"
-msgstr ""
+msgstr "DÙNG MỖI KỸ NĂNG MỘT LẦN"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.clean_win"
 msgid "WIN A RANDOM MAZE USING NO ABILITY"
-msgstr ""
+msgstr "THẮNG MÊ CUNG NGẪU NHIÊN KHÔNG DÙNG KỸ NĂNG"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.wheel.unlock"
 msgid "WIN IT ON THE PRIZE WHEEL"
-msgstr ""
+msgstr "TRÚNG Ở VÒNG QUAY THƯỞNG"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.unlock"
@@ -375,42 +369,42 @@ msgstr "GIẤY DÁT VÀNG"
 #: scripts/cosmetics.gd
 msgctxt "paper.cherry"
 msgid "CHERRY PAPER"
-msgstr ""
+msgstr "GIẤY ANH ĐÀO"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.tangerine"
 msgid "TANGERINE PAPER"
-msgstr ""
+msgstr "GIẤY QUÝT"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.butter"
 msgid "BUTTER PAPER"
-msgstr ""
+msgstr "GIẤY BƠ"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.clover"
 msgid "CLOVER PAPER"
-msgstr ""
+msgstr "GIẤY CỎ BA LÁ"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.cobalt"
 msgid "COBALT PAPER"
-msgstr ""
+msgstr "GIẤY COBAN"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.plum"
 msgid "PLUM PAPER"
-msgstr ""
+msgstr "GIẤY MẬN"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.bubblegum"
 msgid "BUBBLEGUM PAPER"
-msgstr ""
+msgstr "GIẤY KẸO CAO SU"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.prism"
 msgid "PRISM PAPER"
-msgstr ""
+msgstr "GIẤY LĂNG KÍNH"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.name"
@@ -460,42 +454,42 @@ msgstr "GIẤY KEM, MỰC VÀNG"
 #: scripts/cosmetics.gd
 msgctxt "paper.cherry.desc"
 msgid "SHEET, WALLS AND ROUTE IN CHERRY"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU ANH ĐÀO"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.tangerine.desc"
 msgid "SHEET, WALLS AND ROUTE IN TANGERINE"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU QUÝT"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.butter.desc"
 msgid "SHEET, WALLS AND ROUTE IN BUTTER"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU BƠ"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.clover.desc"
 msgid "SHEET, WALLS AND ROUTE IN CLOVER"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU CỎ BA LÁ"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.cobalt.desc"
 msgid "SHEET, WALLS AND ROUTE IN COBALT"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU COBAN"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.plum.desc"
 msgid "SHEET, WALLS AND ROUTE IN PLUM"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU MẬN"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.bubblegum.desc"
 msgid "SHEET, WALLS AND ROUTE IN BUBBLEGUM"
-msgstr ""
+msgstr "TỜ GIẤY, TƯỜNG VÀ LỐI ĐI MÀU KẸO CAO SU"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.prism.desc"
 msgid "TURNS THROUGH THE COLORS"
-msgstr ""
+msgstr "ĐỔI DẦN QUA CÁC MÀU"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.desc"
@@ -507,28 +501,28 @@ msgstr "NHỚT TỐI, SAO MỜ"
 #: scripts/demo.gd
 msgctxt "demo.try_full_game"
 msgid "TRY THE FULL GAME"
-msgstr ""
+msgstr "THỬ BẢN ĐẦY ĐỦ"
 
 #. lock label (demo build) on the hub's randomizer portal / hat wheel prompt when they are left out; max 52px, 1 line
 #. budget: max 52px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.full_game"
 msgid "FULL GAME"
-msgstr ""
+msgstr "BẢN ĐỦ"
 
 #. hat wheel status line and hub tour line (demo build: the wheel's hats are used up), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.wheel_full"
 msgid "NO MORE HATS IN THE DEMO"
-msgstr ""
+msgstr "BẢN DEMO HẾT MŨ RỒI"
 
 #. hat wheel status line and hub tour line (demo build: the wheel opens after the last demo level), max 192px, 1 line; {level} = the demo's last level (4)
 #. budget: max 192px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.wheel_closed"
 msgid "SPIN FOR PRIZES AFTER LEVEL {level}"
-msgstr ""
+msgstr "QUAY THƯỞNG SAU MÀN {level}"
 
 #: scripts/descent.gd
 msgctxt "boon.gulp.name"
@@ -708,21 +702,21 @@ msgstr "LẶN SÂU  TẦNG {floor}"
 #: scripts/game.gd
 msgctxt "hud.area.preview"
 msgid "FULL GAME PREVIEW"
-msgstr ""
+msgstr "XEM TRƯỚC BẢN ĐẦY ĐỦ"
 
 #. HUD area line, max 296px, 1 line (today's daily maze)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "hud.area.daily"
 msgid "DAILY MAZE"
-msgstr ""
+msgstr "MÊ CUNG NGÀY"
 
 #. HUD area line, max 296px, 1 line; {n} = the weekly's number (this week's maze, the same for everyone)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "hud.area.weekly"
 msgid "WEEKLY #{n}"
-msgstr ""
+msgstr "TUẦN #{n}"
 
 #: scripts/game.gd
 msgctxt "hud.area.random_hard"
@@ -768,7 +762,7 @@ msgstr "TẦNG {floor}"
 #: scripts/game.gd
 msgctxt "hud.left_last_maze"
 msgid "LEFT LAST MAZE: ATTEMPT {n}"
-msgstr ""
+msgstr "BỎ DỞ MÊ CUNG: LẦN {n}"
 
 #. flash message, max 296px, 1 line; {count} = tickets paid, {floor} = the floor reached
 #. budget: max 296px, lines 1
@@ -796,7 +790,7 @@ msgstr "NUỐT TRỌN CHÉN THÁNH!"
 #: scripts/game.gd
 msgctxt "result.training_won"
 msgid "THE REAL MAZES ARE UP THERE"
-msgstr ""
+msgstr "MÊ CUNG THẬT Ở TRÊN KIA"
 
 #. result title, max 296px, 1 line
 #. budget: max 296px, lines 1
@@ -832,56 +826,56 @@ msgstr "SEED {code}"
 #: scripts/game.gd
 msgctxt "result.lurker_hits"
 msgid "LURKER HITS {n}"
-msgstr ""
+msgstr "BỊ KẺ RÌNH ĐÁNH {n}"
 
 #. result title (the demo's preview maze won; nothing is paid), max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.preview_cleared"
 msgid "PREVIEW CLEARED!"
-msgstr ""
+msgstr "ĐÃ QUA BẢN XEM TRƯỚC!"
 
 #. result line, max 296px, 1 line; {n} = the daily's number, {time} = the day's best M:SS.cc, {streak} = days in a row; the spaces are spacing, not words
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily"
 msgid "DAILY #{n}  {time}  STREAK {streak}"
-msgstr ""
+msgstr "NGÀY #{n}  {time}  CHUỖI {streak}"
 
 #. result line, max 296px, 1 line; {n} = the daily's number, {time} = this run M:SS.cc, {best} = the day's best M:SS.cc
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_best"
 msgid "DAILY #{n}  {time}  BEST {best}"
-msgstr ""
+msgstr "NGÀY #{n}  {time}  KỶ LỤC {best}"
 
 #. the line COPY puts on the clipboard to paste to friends, 1 line; keep the game's name; {n} = the daily's number, {time} = M:SS.cc, {streak} = days in a row
 #. budget: lines 1
 #: scripts/game.gd
 msgctxt "result.daily_share"
 msgid "Dry Trying DAILY #{n} {time} streak {streak}"
-msgstr ""
+msgstr "DRY TRYING NGÀY #{n} {time} CHUỖI {streak}"
 
 #. toast, max 296px, 1 line (the week's one free streak saver covered a missed day)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_saved"
 msgid "STREAK SAVED"
-msgstr ""
+msgstr "ĐÃ CỨU CHUỖI"
 
 #. result line, max 296px, 1 line; {n} = tickets, {days} = the streak
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_bonus"
 msgid "{days} DAY STREAK: +{n} TICKETS"
-msgstr ""
+msgstr "CHUỖI {days} NGÀY: +{n} VÉ"
 
 #. result line, max 296px, 1 line; {name} = a skin name (its pastel version just unlocked)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.new_pastel_skin"
 msgid "NEW PASTEL SKIN: {name}"
-msgstr ""
+msgstr "SKIN PASTEL MỚI: {name}"
 
 #. result line, max 296px, 1 line; {n} = randomizer wins until the next pastel skin or win goal
 #. budget: max 296px, lines 1
@@ -889,7 +883,7 @@ msgstr ""
 msgctxt "result.next_unlock"
 msgid "NEXT UNLOCK IN {n} WIN"
 msgid_plural "NEXT UNLOCK IN {n} WINS"
-msgstr[0] ""
+msgstr[0] "CÒN {n} TRẬN THẮNG NỮA LÀ MỞ KHÓA"
 
 #: scripts/game.gd
 msgctxt "result.level_cleared"
@@ -951,14 +945,14 @@ msgstr "ĐỦ HUY CHƯƠNG! SKIN MỚI: {name}"
 #: scripts/game.gd
 msgctxt "result.time_ghost"
 msgid "TIME {time}  {split} VS GHOST"
-msgstr ""
+msgstr "THỜI GIAN {time}  {split} SO VỚI BÓNG MA"
 
 #. result line, max 296px, 1 line; {split} = the time against your ghost, e.g. +1.2s (slower) or -0.8s (faster)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.ghost_split"
 msgid "VS GHOST {split}"
-msgstr ""
+msgstr "SO VỚI BÓNG MA {split}"
 
 #. flash message, max 296px, 1 line each; {name} = a skin name
 #. budget: max 296px, lines 1
@@ -1011,21 +1005,21 @@ msgstr "NÂNG CẤP"
 #: scripts/game.gd
 msgctxt "result.choice.map"
 msgid "MAP"
-msgstr ""
+msgstr "BẢN ĐỒ"
 
 #. result choice buttons, max 62px each, 1 line (YES / NO answer the RELAXED question above them)
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.yes"
 msgid "YES"
-msgstr ""
+msgstr "CÓ"
 
 #. result choice buttons, max 62px each, 1 line (YES / NO answer the RELAXED question above them)
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.no"
 msgid "NO"
-msgstr ""
+msgstr "KHÔNG"
 
 #. result choice buttons, max 62px each, 1 line (four share the row: 72 px buttons)
 #. budget: max 62px, lines 1
@@ -1038,41 +1032,41 @@ msgstr "HỖ TRỢ"
 #: scripts/game.gd
 msgctxt "result.share_board"
 msgid "BOARD #{place}"
-msgstr ""
+msgstr "BẢNG #{place}"
 
 #. result line, max 296px, 1 line; {place} = 1..5, your place on today's / this week's board of your own times
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.board_place"
 msgid "BOARD PLACE {place}"
-msgstr ""
+msgstr "HẠNG {place} TRÊN BẢNG"
 
 #. part of the share line COPY puts on the clipboard, plain ASCII; {split} = the time against your ghost, e.g. -0.8s
 #: scripts/game.gd
 msgctxt "result.share_ghost"
 msgid "vs ghost {split}"
-msgstr ""
+msgstr "SO VỚI BÓNG MA {split}"
 
 #. result line, max 296px, 1 line; {n} = the weekly's number, {time} = this run's M:SS.cc
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.weekly"
 msgid "WEEKLY #{n}  {time}"
-msgstr ""
+msgstr "TUẦN #{n}  {time}"
 
 #. the line COPY puts on the clipboard to paste to friends, 1 line; keep the game's name; {n} = the weekly's number, {time} = M:SS.cc
 #. budget: lines 1
 #: scripts/game.gd
 msgctxt "result.weekly_share"
 msgid "Dry Trying WEEKLY #{n} {time}"
-msgstr ""
+msgstr "DRY TRYING TUẦN #{n} {time}"
 
 #. result choice button after COPY was pressed, max 62px, 1 line
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.copied"
 msgid "COPIED"
-msgstr ""
+msgstr "ĐÃ CHÉP"
 
 #: scripts/game.gd
 msgctxt "result.choice.hub"
@@ -1084,7 +1078,7 @@ msgstr "SẢNH"
 #: scripts/game.gd
 msgctxt "result.choice.copy"
 msgid "COPY"
-msgstr ""
+msgstr "SAO CHÉP"
 
 #. result choice buttons, max 62px each, 1 line (four share the row: 72 px buttons)
 #. budget: max 62px, lines 1
@@ -1098,7 +1092,7 @@ msgstr "CHƠI LẠI"
 #: scripts/game.gd
 msgctxt "result.choice.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "BẢNG"
 
 #. result choice buttons, max 76px each, grows to 88px (tab_widths: the three alike), 1 line
 #. budget: max 76px, lines 1
@@ -1117,93 +1111,93 @@ msgstr "MÀN TIẾP"
 #: scripts/game.gd
 msgctxt "preview.title"
 msgid "FULL GAME PREVIEW"
-msgstr ""
+msgstr "XEM TRƯỚC BẢN ĐẦY ĐỦ"
 
 #: scripts/game.gd
 msgctxt "preview.abilities"
 msgid "EVERY ABILITY UNLOCKED"
-msgstr ""
+msgstr "MỞ KHÓA MỌI KỸ NĂNG"
 
 #: scripts/game.gd
 msgctxt "preview.look"
 msgid "A RANDOM LOOK FROM THE FULL GAME"
-msgstr ""
+msgstr "MỘT DIỆN MẠO NGẪU NHIÊN TỪ BẢN ĐẦY ĐỦ"
 
 #. button, max 76px
 #. budget: max 76px
 #: scripts/game.gd
 msgctxt "preview.play"
 msgid "PLAY"
-msgstr ""
+msgstr "CHƠI"
 
 #. toast, max 296px, 1 line; the first time a pale copy of your best run races you in a story level
 #. budget: max 296px, lines 1
 #: scripts/ghost_racer.gd
 msgctxt "ghost.intro"
 msgid "A PALE SLIME RACES YOUR BEST RUN"
-msgstr ""
+msgstr "MỘT SLIME NHỢT NHẠT CHẠY LẠI LƯỢT HAY NHẤT CỦA BẠN"
 
 #: scripts/hats.gd
 msgctxt "dye.cherry"
 msgid "CHERRY"
-msgstr ""
+msgstr "ANH ĐÀO"
 
 #: scripts/hats.gd
 msgctxt "dye.tangerine"
 msgid "TANGERINE"
-msgstr ""
+msgstr "QUÝT"
 
 #: scripts/hats.gd
 msgctxt "dye.butter"
 msgid "BUTTER"
-msgstr ""
+msgstr "BƠ"
 
 #: scripts/hats.gd
 msgctxt "dye.clover"
 msgid "CLOVER"
-msgstr ""
+msgstr "CỎ BA LÁ"
 
 #: scripts/hats.gd
 msgctxt "dye.cobalt"
 msgid "COBALT"
-msgstr ""
+msgstr "COBAN"
 
 #: scripts/hats.gd
 msgctxt "dye.plum"
 msgid "PLUM"
-msgstr ""
+msgstr "MẬN"
 
 #: scripts/hats.gd
 msgctxt "dye.bubblegum"
 msgid "BUBBLEGUM"
-msgstr ""
+msgstr "KẸO CAO SU"
 
 #: scripts/hats.gd
 msgctxt "dye.midnight"
 msgid "MIDNIGHT"
-msgstr ""
+msgstr "NỬA ĐÊM"
 
 #: scripts/hats.gd
 msgctxt "dye.snow"
 msgid "SNOW"
-msgstr ""
+msgstr "TUYẾT"
 
 #: scripts/hats.gd
 msgctxt "dye.prism"
 msgid "PRISM"
-msgstr ""
+msgstr "LĂNG KÍNH"
 
 #: scripts/hats.gd
 msgctxt "dye.rainbow"
 msgid "RAINBOW"
-msgstr ""
+msgstr "CẦU VỒNG"
 
 #. a dyeable hat in its own color (no dye), max 64px, 1 line; the SHOP's DYES tiles
 #. budget: max 64px, lines 1
 #: scripts/hats.gd
 msgctxt "dye.original"
 msgid "ORIGINAL"
-msgstr ""
+msgstr "MÀU GỐC"
 
 #: scripts/hats.gd
 msgctxt "hat.none"
@@ -1268,12 +1262,12 @@ msgstr "MŨ CẦU VỒNG"
 #: scripts/hats.gd
 msgctxt "hat.raincloud"
 msgid "RAINCLOUD"
-msgstr ""
+msgstr "MÂY MƯA"
 
 #: scripts/hats.gd
 msgctxt "hat.raincloud.desc"
 msgid "ITS VERY OWN DRIZZLE"
-msgstr ""
+msgstr "CƠN MƯA PHÙN CỦA RIÊNG NÓ"
 
 #. station names are prompt-box labels, max 110px, grows to 200px (the prompt box widens, centred), 1 line
 #. budget: max 110px, lines 1
@@ -1313,32 +1307,28 @@ msgid "SETTINGS"
 msgstr "CÀI ĐẶT"
 
 #: scripts/hub.gd
-#, fuzzy
-#| msgid "HAT WHEEL"
 msgctxt "hub.station.wheel"
 msgid "PRIZE WHEEL"
-msgstr "VÒNG QUAY MŨ"
+msgstr "VÒNG QUAY THƯỞNG"
 
 #: scripts/hub.gd
-#, fuzzy
-#| msgid "SKINS & HATS"
 msgctxt "hub.station.wardrobe"
 msgid "COSMETICS"
-msgstr "SKIN & MŨ"
+msgstr "TRANG ĐIỂM"
 
 #. station name / prompt label, max 110px, 1 line; the daily maze (the same maze for everyone today)
 #. budget: max 110px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.station.daily"
 msgid "DAILY MAZE"
-msgstr ""
+msgstr "MÊ CUNG NGÀY"
 
 #. small label over the DAILY sign once today's daily is won, max 60px, 1 line; {h} = whole hours until the next one
 #. budget: max 60px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.daily.next"
 msgid "NEW IN {h}H"
-msgstr ""
+msgstr "CÒN {h}G"
 
 #. max 150px each, grows to 280px (the notice widens, centred), 1 line each
 #. budget: max 150px, lines 1
@@ -1385,7 +1375,7 @@ msgstr "VỀ"
 #: scripts/hub.gd
 msgctxt "hub.menu.title"
 msgid "MENU"
-msgstr ""
+msgstr "MENU"
 
 #. hub Esc menu button, max 90px, 1 line; opens the achievements page
 #. settings button (top right corner), max 90px, grows with the text, 1 line; opens the achievements page
@@ -1393,14 +1383,14 @@ msgstr ""
 #: scripts/hub.gd scripts/ui/controls.gd
 msgctxt "hub.menu.achievements"
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "THÀNH TỰU"
 
 #. hub Esc menu button, max 90px, 1 line (a longer one widens all three); goes back to the title screen
 #. budget: max 90px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.menu.quit_title"
 msgid "QUIT TO TITLE"
-msgstr ""
+msgstr "VỀ TIÊU ĐỀ"
 
 #: scripts/hub.gd
 msgctxt "hub.portal.title"
@@ -1474,7 +1464,7 @@ msgstr "BỎ LƯỢT CHỈ GIỮ NỬA HŨ"
 #: scripts/hub.gd scripts/ui/demo_end.gd scripts/ui/pause_menu.gd
 msgctxt "demo.wishlist"
 msgid "WISHLIST"
-msgstr ""
+msgstr "ƯỚC MUỐN"
 
 #. max 200px, grows to 280px (the board widens), 1 line; the spaces are spacing, not words
 #. budget: max 200px, lines 1
@@ -1508,14 +1498,14 @@ msgstr "XOAY"
 #: scripts/hub.gd
 msgctxt "hub.station.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "BẢNG KỶ LỤC"
 
 #. prompt label at the DAILY sign, max 110px, 1 line; this week's maze (the same for everyone, all week)
 #. budget: max 110px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.station.weekly"
 msgid "WEEKLY MAZE"
-msgstr ""
+msgstr "MÊ CUNG TUẦN"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.locked"
@@ -1527,35 +1517,35 @@ msgstr "ĐÃ KHÓA"
 #: scripts/hub.gd
 msgctxt "hub.prompt.weekly_ends_d"
 msgid "#{n}  ENDS IN {d}D"
-msgstr ""
+msgstr "#{n}  CÒN {d} NGÀY"
 
 #. prompt next to the WEEKLY MAZE name, max 130px, 1 line; {n} = this week's weekly number (not played yet), {h} = hours until it ends (1..24)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.weekly_ends_h"
 msgid "#{n}  ENDS IN {h}H"
-msgstr ""
+msgstr "#{n}  CÒN {h}G"
 
 #. prompt next to the DAILY MAZE name, max 80px, 1 line (a missed day is covered: winning today keeps the streak)
 #. budget: max 80px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_saved"
 msgid "STREAK SAVED"
-msgstr ""
+msgstr "ĐÃ CỨU CHUỖI"
 
 #. prompt next to the DAILY MAZE name, max 130px, 1 line; {n} = days in a row with a daily win, {m} = minutes until the streak ends (1..59)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_streak_m"
 msgid "STREAK {n}  ENDS IN {m}M"
-msgstr ""
+msgstr "CHUỖI {n}  CÒN {m}P"
 
 #. prompt next to the DAILY MAZE name, max 130px, 1 line; {n} = days in a row with a daily win, {h} = hours until the streak ends (1..24)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_streak"
 msgid "STREAK {n}  ENDS IN {h}H"
-msgstr ""
+msgstr "CHUỖI {n}  CÒN {h}G"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.best_floor"
@@ -1577,7 +1567,7 @@ msgstr "MIỄN PHÍ"
 #: scripts/hub.gd
 msgctxt "hub.prompt.demo_clear"
 msgid "CLEAR LEVEL {level}"
-msgstr ""
+msgstr "VƯỢT MÀN {level}"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.beat_all"
@@ -1589,124 +1579,131 @@ msgstr "VƯỢT CẢ {count} MÀN"
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.after"
 msgid "AFTER THE TOUR"
-msgstr ""
+msgstr "SAU CHUYẾN THAM QUAN"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {left} = the left key (A), or LEFT on a pad / touch
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.turn_back"
 msgid "HOLD {left} TO TURN IT BACK"
-msgstr ""
+msgstr "GIỮ {left} ĐỂ QUAY NGƯỢC LẠI"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; the two spaces are spacing (owner, 2026-11-01: no stop between the two parts)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.end"
 msgid "THE WAY UP  WALK IN"
-msgstr ""
+msgstr "ĐƯỜNG ĐI LÊN  BƯỚC VÀO"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.story"
 msgid "HOME  IT TURNS, HIT THE WHEEL"
-msgstr ""
+msgstr "NHÀ  NÓ XOAY ĐẤY, ĐẬP VÀO BÁNH XE"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.maps"
 msgid "MAPS OF EVERY LEVEL YOU SMEARED"
-msgstr ""
+msgstr "BẢN ĐỒ MỌI MÀN BẠN ĐÃ BÔI NHỚT"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.upgrades"
 msgid "COINS GO IN, STRONGER GOO COMES OUT"
-msgstr ""
+msgstr "BỎ XU VÀO, NHỚT MẠNH HƠN ĐI RA"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.quit"
 msgid "THE TRAPDOOR, FOR BEDTIME"
-msgstr ""
+msgstr "CỬA SẬP, KHI ĐẾN GIỜ NGỦ"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins"
 msgid "COINS STILL HIDING IN EACH LEVEL"
-msgstr ""
+msgstr "SỐ XU CÒN TRỐN TRONG MỖI MÀN"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line (the training's coin is never saved)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins_practice"
 msgid "THE PRACTICE COIN WAS FAKE  SORRY"
-msgstr ""
+msgstr "ĐỒNG XU TẬP LÀ ĐỒ GIẢ  XIN LỖI"
 
 #. hub tour line (demo build: the portal plays the FULL GAME PREVIEW maze) in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_preview"
 msgid "A TASTE OF THE FULL GAME"
-msgstr ""
+msgstr "NẾM THỬ BẢN ĐẦY ĐỦ"
 
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random"
 msgid "A NEW MAZE EVERY TIME, NO MERCY"
-msgstr ""
+msgstr "MỖI LẦN MỘT MÊ CUNG MỚI, KHÔNG NƯƠNG TAY"
 
 #. hub tour line (demo build) in the hub prompt box (the use key follows), max 192px, 1 line; {count} = the demo's levels (4)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_locked_demo"
 msgid "LOCKED: BEAT {count} LEVELS FIRST"
-msgstr ""
+msgstr "ĐÃ KHÓA: VƯỢT {count} MÀN TRƯỚC"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {count} = 10
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_locked"
 msgid "LOCKED: BEAT ALL {count} LEVELS FIRST"
-msgstr ""
+msgstr "ĐÃ KHÓA: VƯỢT CẢ {count} MÀN TRƯỚC"
+
+#. hub tour line on phones / tablets (SETTINGS has no key rebinding there) in the hub prompt box (the use key follows), max 192px, 1 line
+#. budget: max 192px, lines 1
+#: scripts/hub_tour.gd
+msgctxt "hub.tour.settings_touch"
+msgid "SOUND AND FOG  THE BORING SIGN"
+msgstr "ÂM THANH VÀ SƯƠNG  TẤM BIỂN CHÁN NGẮT"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.settings"
 msgid "SOUND, KEYS, FOG  THE BORING SIGN"
-msgstr ""
+msgstr "ÂM THANH, PHÍM, SƯƠNG  BIỂN CHÁN NGẮT"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wheel_free"
 msgid "SPIN FOR PRIZES, THE FIRST IS FREE"
-msgstr ""
+msgstr "QUAY TRÚNG THƯỞNG, LẦN ĐẦU MIỄN PHÍ"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wheel"
 msgid "SPIN FOR PRIZES, BRING TICKETS"
-msgstr ""
+msgstr "QUAY TRÚNG THƯỞNG, NHỚ MANG VÉ"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wardrobe"
 msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
-msgstr ""
+msgstr "SKIN, MŨ, VỆT  KHÔ CẠN CŨNG PHẢI ĐẸP"
 
-#. the stick / joystick held left, max 30px
-#. budget: max 30px
+#. the stick / joystick held left, max 54px (the whole line must still fit 192px)
+#. budget: max 54px
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.left"
 msgid "LEFT"
-msgstr ""
+msgstr "TRÁI"
 
 #. HUD pod, max 60px, 1 line; {percent} = extra slime, e.g. 25
 #. budget: max 60px, lines 1
@@ -1754,21 +1751,21 @@ msgstr "LẦN {n}"
 #: scripts/hud.gd
 msgctxt "hud.pod.attempt_lurkers"
 msgid "ATTEMPT {n} LURKERS"
-msgstr ""
+msgstr "LẦN {n} KẺ RÌNH"
 
 #. HUD attempt pod, line 1 on a NORMAL maze with lurkers (they pay a premium), max 128px; {n} = which try at this maze, {x} = the pay factor, e.g. 1.25
 #. budget: max 128px, lines 1
 #: scripts/hud.gd
 msgctxt "hud.pod.attempt_lurkers_x"
 msgid "ATTEMPT {n} LURKERS X{x}"
-msgstr ""
+msgstr "LẦN {n} KẺ RÌNH X{x}"
 
 #. HUD attempt pod, line 1 on the weekly maze, max 80px; {time} = the maze's par as M:SS, e.g. 1:20
 #. budget: max 80px, lines 1
 #: scripts/hud.gd
 msgctxt "hud.pod.par"
 msgid "PAR {time}"
-msgstr ""
+msgstr "CHUẨN {time}"
 
 #. HUD pot pod, line 1, max 80px, grows to 128px (the pod widens under the timer row); {count} = tickets in the pot, {gain} = just added
 #. budget: max 80px, lines 1
@@ -1811,21 +1808,21 @@ msgstr "THƯỞNG {slot}/{total}"
 #: scripts/hud.gd
 msgctxt "result.tickets_locked"
 msgid "TICKETS: FULL GAME"
-msgstr ""
+msgstr "VÉ: BẢN ĐẦY ĐỦ"
 
 #. max 296px
 #. budget: max 296px
 #: scripts/hud.gd
 msgctxt "result.relaxed"
 msgid "RELAXED: NO MEDALS, RECORDS OR TICKETS"
-msgstr ""
+msgstr "THƯ THẢ: KHÔNG HUY CHƯƠNG, KỶ LỤC HAY VÉ"
 
 #. result reward line, max 296px; asked on a dry-up, answered by the YES / NO buttons below
 #. budget: max 296px
 #: scripts/hud.gd
 msgctxt "result.calm_offer"
 msgid "RELAXED? MORE SLIME, NO MEDALS OR TICKETS"
-msgstr ""
+msgstr "THƯ THẢ? THÊM SLIME, KHÔNG HUY CHƯƠNG HAY VÉ"
 
 #. result reward line, max 296px; wraps onto 2 lines past that (broken at a space), lines 2; {percent} = extra slime, e.g. 25
 #. budget: max 296px, lines 2
@@ -1839,7 +1836,7 @@ msgstr "HỖ TRỢ: +{percent}% SLIME, KHÔNG HUY CHƯƠNG/VÉ"
 #: scripts/hud.gd
 msgctxt "result.upgrade_hint"
 msgid "+{percent}% SLIME FOR {cost} COINS"
-msgstr ""
+msgstr "+{percent}% SLIME VỚI GIÁ {cost} XU"
 
 #. max 296px
 #. budget: max 296px
@@ -1947,8 +1944,6 @@ msgstr "- {name} -"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_01.gd
-#, fuzzy
-#| msgid "SPLAT. IT IS DAMP. UP IS THAT WAY."
 msgctxt "story.level_1"
 msgid "SPLAT  IT IS DAMP, UP IS THAT WAY"
 msgstr "BẸP. ẨM ƯỚT QUÁ. LỐI LÊN Ở ĐẰNG KIA."
@@ -1956,8 +1951,6 @@ msgstr "BẸP. ẨM ƯỚT QUÁ. LỐI LÊN Ở ĐẰNG KIA."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_02.gd
-#, fuzzy
-#| msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU."
 msgctxt "story.level_2"
 msgid "THE MINERS LEFT IN A HURRY  SO WOULD YOU"
 msgstr "THỢ MỎ ĐÃ CHUỒN VỘI. BẠN CŨNG NÊN THẾ."
@@ -1965,8 +1958,6 @@ msgstr "THỢ MỎ ĐÃ CHUỒN VỘI. BẠN CŨNG NÊN THẾ."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_03.gd
-#, fuzzy
-#| msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY."
 msgctxt "story.level_3"
 msgid "SOMEONE SWEPT THE SAND  NOT RECENTLY"
 msgstr "AI ĐÓ ĐÃ QUÉT CÁT. LÂU LẮM RỒI."
@@ -1974,8 +1965,6 @@ msgstr "AI ĐÓ ĐÃ QUÉT CÁT. LÂU LẮM RỒI."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_04.gd
-#, fuzzy
-#| msgid "NOT TECHNICALLY SWIMMING. STILL NOT DRY."
 msgctxt "story.level_4"
 msgid "NOT TECHNICALLY SWIMMING, STILL NOT DRY"
 msgstr "KHÔNG HẲN LÀ BƠI. NHƯNG VẪN CHƯA KHÔ."
@@ -1983,8 +1972,6 @@ msgstr "KHÔNG HẲN LÀ BƠI. NHƯNG VẪN CHƯA KHÔ."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_05.gd
-#, fuzzy
-#| msgid "A SLIME IN SLIME. NOBODY WILL NOTICE."
 msgctxt "story.level_5"
 msgid "A SLIME IN SLIME, NOBODY WILL NOTICE"
 msgstr "SLIME GIỮA BÃI NHỚT. CHẲNG AI ĐỂ Ý."
@@ -1992,8 +1979,6 @@ msgstr "SLIME GIỮA BÃI NHỚT. CHẲNG AI ĐỂ Ý."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_06.gd
-#, fuzzy
-#| msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY."
 msgctxt "story.level_6"
 msgid "THE RESIDENTS ARE QUIET  SUSPICIOUSLY"
 msgstr "CƯ DÂN Ở ĐÂY RẤT IM LẶNG. ĐÁNG NGỜ."
@@ -2001,8 +1986,6 @@ msgstr "CƯ DÂN Ở ĐÂY RẤT IM LẶNG. ĐÁNG NGỜ."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_07.gd
-#, fuzzy
-#| msgid "COLDER NOW. SLIME DOES NOT SHIVER. IT JIGGLES."
 msgctxt "story.level_7"
 msgid "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES"
 msgstr "LẠNH HƠN RỒI. SLIME KHÔNG RUN. NÓ RUNG RINH."
@@ -2010,8 +1993,6 @@ msgstr "LẠNH HƠN RỒI. SLIME KHÔNG RUN. NÓ RUNG RINH."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_08.gd
-#, fuzzy
-#| msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE."
 msgctxt "story.level_8"
 msgid "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE"
 msgstr "NGỤC CHO KẺ BỊ LÃNG QUÊN. BẠN THÌ KHÓ MÀ QUÊN."
@@ -2019,8 +2000,6 @@ msgstr "NGỤC CHO KẺ BỊ LÃNG QUÊN. BẠN THÌ KHÓ MÀ QUÊN."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_09.gd
-#, fuzzy
-#| msgid "SO SHINY. DAYLIGHT MUST BE CLOSE."
 msgctxt "story.level_9"
 msgid "SO SHINY, DAYLIGHT MUST BE CLOSE"
 msgstr "LẤP LÁNH QUÁ. CHẮC SẮP THẤY TRỜI RỒI."
@@ -2028,8 +2007,6 @@ msgstr "LẤP LÁNH QUÁ. CHẮC SẮP THẤY TRỜI RỒI."
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_10.gd
-#, fuzzy
-#| msgid "HOT. THE WAY OUT IS THE CRATER. RUN."
 msgctxt "story.level_10"
 msgid "HOT  THE WAY OUT IS THE CRATER, RUN"
 msgstr "NÓNG. LỐI RA LÀ MIỆNG NÚI LỬA. CHẠY ĐI."
@@ -2040,6 +2017,8 @@ msgstr "NÓNG. LỐI RA LÀ MIỆNG NÚI LỬA. CHẠY ĐI."
 msgctxt "notice.save_newer"
 msgid "NEWER SAVE KEPT: PROGRESS NOT SAVED"
 msgstr ""
+"GIỮ BẢN LƯU MỚI HƠN:\n"
+"TIẾN TRÌNH KHÔNG ĐƯỢC LƯU"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
@@ -2047,13 +2026,15 @@ msgstr ""
 msgctxt "notice.save_damaged"
 msgid "SAVE WAS DAMAGED: A BACKUP WAS KEPT"
 msgstr ""
+"BẢN LƯU BỊ HỎNG:\n"
+"ĐÃ GIỮ LẠI MỘT BẢN SAO"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "notice.demo_unsaved"
 msgid "DEMO: PROGRESS NOT SAVED"
-msgstr ""
+msgstr "DEMO: TIẾN TRÌNH KHÔNG ĐƯỢC LƯU"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
@@ -2061,48 +2042,50 @@ msgstr ""
 msgctxt "notice.save_failed"
 msgid "SAVE FAILED: COPY YOUR SAVE CODE IN SETTINGS"
 msgstr ""
+"LƯU THẤT BẠI:\n"
+"HÃY SAO CHÉP MÃ LƯU TRONG CÀI ĐẶT"
 
 #. unlock toast with a reward, max 296px, 2 lines; {goal} = the goal text, {name} = the cosmetic won (e.g. NIGHT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast_reward"
 msgid "ACHIEVEMENT: {goal}  REWARD: {name}"
-msgstr ""
+msgstr "THÀNH TỰU: {goal}  THƯỞNG: {name}"
 
 #. unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast"
 msgid "ACHIEVEMENT: {goal}"
-msgstr ""
+msgstr "THÀNH TỰU: {goal}"
 
 #. toast, max 296px, 2 lines; {name} = the cosmetic a goal already met just granted (e.g. NIGHT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.reward_late"
 msgid "NEW REWARD: {name}"
-msgstr ""
+msgstr "PHẦN THƯỞNG MỚI: {name}"
 
 #. toast, max 296px, 2 lines; {medals} = the medal count reached, {n} = tickets (one wheel spin)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.medal_reward"
 msgid "{medals} MEDALS: +{n} TICKETS"
-msgstr ""
+msgstr "{medals} HUY CHƯƠNG: +{n} VÉ"
 
 #. toast, max 296px, 2 lines; {medals} = the medal count reached, {name} = the cosmetic won (e.g. BLUEPRINT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.medal_cosmetic"
 msgid "{medals} MEDALS: {name}"
-msgstr ""
+msgstr "{medals} HUY CHƯƠNG: {name}"
 
 #. toast, max 296px, 2 lines; {n} = how many goal and medal rewards were granted at once (2 or more)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.reward_late_many"
 msgid "{n} NEW REWARDS FOR YOUR GOALS"
-msgstr ""
+msgstr "{n} PHẦN THƯỞNG MỚI CHO MỤC TIÊU CỦA BẠN"
 
 #: scripts/skins.gd
 msgctxt "skin.custom"
@@ -2225,63 +2208,63 @@ msgstr "NGỤC TỐI TĂM"
 #: scripts/training.gd
 msgctxt "training.name"
 msgid "SPLASHDOWN"
-msgstr ""
+msgstr "TÕM XUỐNG"
 
 #. joke under the training maze's name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/training.gd
 msgctxt "training.line"
 msgid "ROCK BOTTOM, NICE LANDING"
-msgstr ""
+msgstr "CHẠM ĐÁY RỒI. HẠ CÁNH ĐẸP ĐẤY."
 
-#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), 1 line; the coin is up the maze from the start
-#. budget: max 184px, lines 1
+#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the coin is up the maze from the start
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_ahead"
 msgid "A COIN IS UP AHEAD, GRAB IT!"
-msgstr ""
+msgstr "PHÍA TRƯỚC CÓ ĐỒNG XU, LẤY ĐI!"
 
-#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_up"
 msgid "GO UP AND GRAB THE COIN!"
-msgstr ""
+msgstr "ĐI LÊN VÀ LẤY ĐỒNG XU!"
 
-#. training line after the first coin, max 184px (its pod: 192), 1 line; the hub = the round room the player goes to next
-#. budget: max 184px, lines 1
+#. training line after the first coin, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the hub = the round room the player goes to next
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_use"
 msgid "COINS BUY UPGRADES IN THE HUB"
-msgstr ""
+msgstr "XU DÙNG ĐỂ MUA NÂNG CẤP Ở SẢNH"
 
-#. training line after drying up once, max 184px (its pod: 192), 1 line; the golden chalice is the maze's exit
-#. budget: max 184px, lines 1
+#. training line after drying up once, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the golden chalice is the maze's exit
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice"
 msgid "FIND THE CHALICE TO GET OUT!"
-msgstr ""
+msgstr "TÌM CHÉN THÁNH ĐỂ THOÁT RA!"
 
-#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_rifle"
 msgid "THE COIN IS UP THERE, GRAB IT"
-msgstr ""
+msgstr "ĐỒNG XU Ở TRÊN ĐÓ, LẤY ĐI"
 
-#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_splat"
 msgid "DEAD END DOWN THERE, GO UP"
-msgstr ""
+msgstr "PHÍA DƯỚI LÀ NGÕ CỤT, ĐI LÊN"
 
-#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice_near"
 msgid "THE CHALICE IS CLOSE, GO GET IT"
-msgstr ""
+msgstr "CHÉN THÁNH Ở GẦN ĐÂY, ĐẾN LẤY ĐI"
 
 #. tutorial keycap on touch screens, max 27px (a 29 px drawn key), grows to 60px (the key widens), 1 line
 #. budget: max 27px, lines 1
@@ -2295,55 +2278,55 @@ msgstr "NHẢY"
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.header_done"
 msgid "MEDALS {n} / ALL MEDAL REWARDS WON"
-msgstr ""
+msgstr "HUY CHƯƠNG {n} / ĐÃ NHẬN HẾT THƯỞNG HUY CHƯƠNG"
 
 #. ACHIEVEMENTS page header, max 296px, 1 line; {n} = medals earned (any tier, normal + hard), {name} = the next milestone's cosmetic, {next} = its medal count
 #. budget: max 296px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.header_next"
 msgid "MEDALS {n} / NEXT: {name} AT {next}"
-msgstr ""
+msgstr "HUY CHƯƠNG {n} / TIẾP: {name} KHI ĐẠT {next}"
 
 #. page title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.title"
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "THÀNH TỰU"
 
 #. button, max 70px, 1 line; shows the next page of achievements (wraps to the first)
 #. budget: max 70px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.next"
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "TRANG SAU"
 
 #. ACHIEVEMENTS page, the reward road's label (randomizer wins), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.road"
 msgid "WINS"
-msgstr ""
+msgstr "THẮNG"
 
 #. ACHIEVEMENTS page, a goal's reward line, max 200px, 1 line; {name} = the cosmetic it grants (e.g. NIGHT PAPER)
 #. budget: max 200px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.reward"
 msgid "REWARD: {name}"
-msgstr ""
+msgstr "THƯỞNG: {name}"
 
 #. ACHIEVEMENTS page footer, max 150px, 1 line; {page} / {pages} = this page and the page count, {n} / {total} = unlocked and all goals
 #. budget: max 150px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.count"
 msgid "{n}/{total}  PAGE {page}/{pages}"
-msgstr ""
+msgstr "{n}/{total}  TR. {page}/{pages}"
 
 #. boards row, month-day of a time you set; {m} = month 1-12, {d} = day 1-31; 8 chars at most
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.date"
 msgid "{m}-{d}"
-msgstr ""
+msgstr "{d}/{m}"
 
 #. boards button, max 70px, 1 line; SHOW GHOST ON = the ghost of your best run (a translucent slime racing you) is shown
 #. boards button, max 70px, 1 line; the ghost is hidden (your runs are still recorded)
@@ -2351,7 +2334,7 @@ msgstr ""
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.ghost_on"
 msgid "SHOW GHOST"
-msgstr ""
+msgstr "CÓ BÓNG MA"
 
 #. boards button, max 70px, 1 line; SHOW GHOST ON = the ghost of your best run (a translucent slime racing you) is shown
 #. boards button, max 70px, 1 line; the ghost is hidden (your runs are still recorded)
@@ -2359,63 +2342,63 @@ msgstr ""
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.ghost_off"
 msgid "NO GHOST"
-msgstr ""
+msgstr "TẮT BÓNG MA"
 
 #. page title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.title"
 msgid "BOARDS"
-msgstr ""
+msgstr "BẢNG KỶ LỤC"
 
 #. boards column header, max 140px, 1 line; {n} = today's daily number
 #. budget: max 140px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.daily"
 msgid "DAILY #{n}"
-msgstr ""
+msgstr "NGÀY #{n}"
 
 #. boards column header, max 148px, 1 line; {n} = this week's weekly number, {d} = days left in the week incl. today (1..7)
 #. budget: max 148px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.weekly_ends"
 msgid "WEEKLY #{n}  ENDS IN {d}D"
-msgstr ""
+msgstr "TUẦN #{n}  CÒN {d} NGÀY"
 
 #. boards page when no time is kept yet, max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.empty"
 msgid "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"
-msgstr ""
+msgstr "KỶ LỤC CỦA BẠN SẼ Ở ĐÂY  HÃY CHƠI MÊ CUNG NGÀY"
 
 #. boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.resets"
 msgid "RESETS 00:00 UTC"
-msgstr ""
+msgstr "ĐẶT LẠI LÚC 00:00 UTC"
 
 #. boards footer, max 296px, 1 line; {time} = your best daily time ever (M:SS.cc, or a dash)
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.best"
 msgid "BEST DAILY {time}"
-msgstr ""
+msgstr "NGÀY TỐT NHẤT {time}"
 
 #. boards button, max 70px, 1 line; starts today's daily maze
 #. budget: max 70px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.play_daily"
 msgid "PLAY DAILY"
-msgstr ""
+msgstr "CHƠI NGÀY"
 
 #. boards button, max 80px, 1 line; starts this week's weekly maze
 #. budget: max 80px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.play_weekly"
 msgid "PLAY WEEKLY"
-msgstr ""
+msgstr "CHƠI TUẦN"
 
 #. status line in the SAVE CODE panel, max 260px; the panel grows to 296px, then wraps onto 2 lines, lines 2
 #. budget: max 260px, lines 2
@@ -2445,8 +2428,6 @@ msgctxt "settings.title"
 msgid "SETTINGS"
 msgstr "CÀI ĐẶT"
 
-#. column headings, max 120px, 1 line
-#. budget: max 120px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.options"
 msgid "OPTIONS"
@@ -2463,7 +2444,7 @@ msgstr "KHÁC"
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.hint"
 msgid "RELAXED: MORE SLIME, NO MEDALS OR TICKETS"
-msgstr ""
+msgstr "THƯ THẢ: THÊM SLIME, KHÔNG HUY CHƯƠNG HAY VÉ"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.controls"
@@ -2487,26 +2468,26 @@ msgstr "XÓA TIẾN ĐỘ"
 #: scripts/ui/controls.gd
 msgctxt "settings.training"
 msgid "TRAINING"
-msgstr ""
+msgstr "HUẤN LUYỆN"
 
 #. bottom-row button, grows with the text (max 120px), 1 line; the two states are whole strings
 #. budget: max 120px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.level_music.on"
 msgid "LEVEL MUSIC: ON"
-msgstr ""
+msgstr "NHẠC MÀN CHƠI: BẬT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.level_music.off"
 msgid "LEVEL MUSIC: OFF"
-msgstr ""
+msgstr "NHẠC MÀN CHƠI: TẮT"
 
 #. settings button (bottom row, right of BACK), max 56px, grows with the text, 1 line; opens the boards page
 #. budget: max 56px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "BẢNG"
 
 #. panel title, max 270px, 16 px font; grows to 296px, steps down to 8 px past that
 #. budget: max 270px
@@ -2559,11 +2540,9 @@ msgstr "ĐÓNG"
 
 #. browser dialog, mixed case, any width
 #: scripts/ui/controls.gd
-#, fuzzy
-#| msgid "Paste your Slime Time save code:"
 msgctxt "savecode.prompt_paste"
 msgid "Paste your Dry Trying save code:"
-msgstr "Dán mã lưu Slime Time của bạn:"
+msgstr "Dán mã lưu Dry Trying của bạn:"
 
 #: scripts/ui/controls.gd
 msgctxt "savecode.click_box"
@@ -2586,11 +2565,9 @@ msgstr "ĐÃ DÁN - NHẤN TẢI"
 
 #. browser dialog, mixed case, any width
 #: scripts/ui/controls.gd
-#, fuzzy
-#| msgid "Copy your Slime Time save code:"
 msgctxt "savecode.prompt_copy"
 msgid "Copy your Dry Trying save code:"
-msgstr "Chép mã lưu Slime Time của bạn:"
+msgstr "Chép mã lưu Dry Trying của bạn:"
 
 #. status line, max 260px; the panel grows to 296px, then wraps onto 2 lines, lines 2
 #. budget: max 260px, lines 2
@@ -2654,7 +2631,7 @@ msgstr "TOÀN MÀN HÌNH: TẮT"
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.hint"
 msgid "LURKERS IN RANDOM MAZES (HARD: ALWAYS)"
-msgstr ""
+msgstr "KẺ RÌNH TRONG MÊ CUNG NGẪU NHIÊN (KHÓ: LUÔN CÓ)"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.motion.less"
@@ -2669,32 +2646,32 @@ msgstr "CHUYỂN ĐỘNG: ĐỦ"
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.on"
 msgid "RELAXED: ON"
-msgstr ""
+msgstr "THƯ THẢ: BẬT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.off"
 msgid "RELAXED: OFF"
-msgstr ""
+msgstr "THƯ THẢ: TẮT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.on"
 msgid "LURKERS: ON"
-msgstr ""
+msgstr "KẺ RÌNH: BẬT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.off"
 msgid "LURKERS: OFF"
-msgstr ""
+msgstr "KẺ RÌNH: TẮT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.vibration.on"
 msgid "VIBRATION: ON"
-msgstr ""
+msgstr "RUNG: BẬT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.vibration.off"
 msgid "VIBRATION: OFF"
-msgstr ""
+msgstr "RUNG: TẮT"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.fog.dark"
@@ -2726,77 +2703,77 @@ msgstr "ÂM THANH: TẮT"
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.random"
 msgid "THE FULL GAME ADDS ENDLESS MAZES AND THE SHOP"
-msgstr ""
+msgstr "BẢN ĐẦY ĐỦ CÓ MÊ CUNG VÔ TẬN VÀ TIỆM"
 
 #. demo end screen, line under the title (the story's voice: the slime climbs to daylight), max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.line"
 msgid "THE WAY OUT IS STILL UP THERE"
-msgstr ""
+msgstr "LỐI RA VẪN Ở TRÊN KIA"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = story areas past the demo (6, web 7)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.more_areas"
 msgid "{count} MORE AREAS"
-msgstr ""
+msgstr "THÊM {count} KHU VỰC"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = hard levels past the demo (9)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.hard"
 msgid "{count} MORE HARD LEVELS"
-msgstr ""
+msgstr "THÊM {count} MÀN KHÓ"
 
 #. demo end screen teaser card, max 168px, 1 line (the SHOP: hat dyes, goo trails, map papers)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.shop"
 msgid "THE SHOP: TRAILS AND PAPERS"
-msgstr ""
+msgstr "TIỆM: VỆT VÀ GIẤY"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = abilities the demo lacks (2, web 3)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.abilities"
 msgid "{count} MORE ABILITIES"
-msgstr ""
+msgstr "THÊM {count} KỸ NĂNG"
 
 #. demo end screen teaser card, max 168px, 1 line (the last area: the story's voice)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.out"
 msgid "THE WAY OUT, MAYBE"
-msgstr ""
+msgstr "LỐI RA, CÓ LẼ THẾ"
 
 #. demo end screen title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.title"
 msgid "END OF THE DEMO"
-msgstr ""
+msgstr "HẾT BẢN DEMO"
 
 #. demo end screen, under the teaser cards (the demo's random mazes open after its last level; RANDOMIZER = the hub station's name), max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.try_random"
 msgid "NOW TRY THE RANDOMIZER IN THE HUB"
-msgstr ""
+msgstr "GIỜ HÃY THỬ CỔNG NGẪU NHIÊN Ở SẢNH"
 
 #. demo end screen button, back to the hub; max 80px, 1 line
 #. budget: max 80px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.keep_playing"
 msgid "KEEP PLAYING"
-msgstr ""
+msgstr "CHƠI TIẾP"
 
 #. demo end screen teaser card, {level} = a story level number; max 168px, 1 line
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.level"
 msgid "LEVEL {level} - FULL GAME"
-msgstr ""
+msgstr "MÀN {level} - BẢN ĐẦY ĐỦ"
 
 #: scripts/ui/descent_card.gd
 msgctxt "descent.pick_one"
@@ -2943,11 +2920,9 @@ msgid "FLOOR {floor} BONUS +{count}"
 msgstr "THƯỞNG TẦNG {floor} +{count}"
 
 #: scripts/ui/hat_wheel.gd
-#, fuzzy
-#| msgid "HAT WHEEL"
 msgctxt "wheel.title"
 msgid "PRIZE WHEEL"
-msgstr "VÒNG QUAY MŨ"
+msgstr "VÒNG QUAY THƯỞNG"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.tab.wheel"
@@ -2965,11 +2940,9 @@ msgid "SPIN"
 msgstr "QUAY"
 
 #: scripts/ui/hat_wheel.gd
-#, fuzzy
-#| msgid "EVERY HAT WON! NEW LOOKS IN THE SHOP"
 msgctxt "wheel.all_won"
 msgid "EVERY PRIZE WON! NEW LOOKS IN THE SHOP"
-msgstr "ĐÃ TRÚNG ĐỦ MŨ! ĐỒ MỚI Ở TIỆM"
+msgstr "ĐÃ TRÚNG HẾT THƯỞNG! ĐỒ MỚI Ở TIỆM"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.won"
@@ -2986,7 +2959,7 @@ msgstr "VÒNG QUAY ĐANG NGHỈ"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.key_to_spin"
 msgid "{key} TO SPIN"
-msgstr ""
+msgstr "{key} ĐỂ QUAY"
 
 #. the top line of the prize wheel, {count} = prizes still on the wheel; max 200px, 1 line
 #. budget: max 200px, lines 1
@@ -2994,7 +2967,7 @@ msgstr ""
 msgctxt "wheel.prizes_left"
 msgid "{count} PRIZE TO WIN"
 msgid_plural "{count} PRIZES TO WIN"
-msgstr[0] ""
+msgstr[0] "CÒN {count} PHẦN THƯỞNG"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.spin_free"
@@ -3011,57 +2984,57 @@ msgstr "QUAY  {cost}"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.rare"
 msgid "RARE"
-msgstr ""
+msgstr "HIẾM"
 
 #. the odds legend beside the wheel, 3 lines of max 76px: the tier, {chance} = a percent
 #. budget: max 76px, lines 3
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.common"
 msgid "COMMON"
-msgstr ""
+msgstr "THƯỜNG"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.chance"
 msgid "{chance}% EACH"
-msgstr ""
+msgstr "MỖI CÁI {chance}%"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.left"
 msgid "{count} LEFT"
 msgid_plural "{count} LEFT"
-msgstr[0] ""
+msgstr[0] "CÒN {count}"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.count"
 msgid "WON PRIZES LEAVE THE WHEEL"
-msgstr ""
+msgstr "THƯỞNG ĐÃ TRÚNG SẼ RỜI VÒNG QUAY"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.common"
 msgid "GEMS ARE COMMON PRIZES"
-msgstr ""
+msgstr "ĐÁ QUÝ LÀ THƯỞNG THƯỜNG"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.rare"
 msgid "STARS ARE RARE PRIZES"
-msgstr ""
+msgstr "NGÔI SAO LÀ THƯỞNG HIẾM"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.spin"
 msgid "YOUR FIRST SPIN IS FREE"
-msgstr ""
+msgstr "LƯỢT QUAY ĐẦU MIỄN PHÍ"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.pointer"
 msgid "THE POINTER PICKS YOUR PRIZE"
-msgstr ""
+msgstr "KIM CHỈ CHỌN PHẦN THƯỞNG"
 
 #. max 44px, grows to 56px (tab_widths: the three alike), 1 line; hat dyes (colors)
 #. budget: max 44px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.section.dyes"
 msgid "DYES"
-msgstr ""
+msgstr "NHUỘM"
 
 #. max 44px, grows to 56px (tab_widths: the three alike), 1 line
 #. budget: max 44px, lines 1
@@ -3097,35 +3070,35 @@ msgstr "MIỄN PHÍ"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dyes_empty"
 msgid "NO HATS TO DYE YET"
-msgstr ""
+msgstr "CHƯA CÓ MŨ NÀO ĐỂ NHUỘM"
 
 #. SHOP status lines (DYES with no dyeable hat yet), max 240px each, 1 line each
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dyes_win"
 msgid "WIN ONE ON THE WHEEL, THEN DYE IT HERE"
-msgstr ""
+msgstr "TRÚNG MỘT CÁI Ở VÒNG QUAY RỒI NHUỘM Ở ĐÂY"
 
 #. SHOP status line (demo build), max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.demo_shop"
 msgid "THE SHOP OPENS IN THE FULL GAME"
-msgstr ""
+msgstr "TIỆM MỞ TRONG BẢN ĐẦY ĐỦ"
 
 #. SHOP status line (DYES: a hat not won yet), max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dye_locked"
 msgid "WIN IT ON THE PRIZE WHEEL"
-msgstr ""
+msgstr "TRÚNG Ở VÒNG QUAY THƯỞNG"
 
 #. SHOP status line (DYES: a dyeable hat's tile), max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.pick_dye"
 msgid "PRESS TO PICK ITS COLOR"
-msgstr ""
+msgstr "NHẤN ĐỂ CHỌN MÀU"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.wear"
@@ -3158,14 +3131,14 @@ msgstr "NHẤN ĐỂ THÁO RA"
 #: scripts/ui/hat_wheel.gd scripts/ui/skins_screen.gd
 msgctxt "wheel.dye_title"
 msgid "{hat} - {dye}"
-msgstr ""
+msgstr "{hat} - {dye}"
 
 #. the buy confirm's name for a hat dye, e.g. BUY TEAL DYE?; max 120px with BUY ...?
 #. budget: max 120px
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dye_name"
 msgid "{dye} DYE"
-msgstr ""
+msgstr "THUỐC NHUỘM {dye}"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.confirm"
@@ -3208,18 +3181,14 @@ msgid "INTERACT (HUB)"
 msgstr "DÙNG (SẢNH)"
 
 #: scripts/ui/key_controls.gd
-#, fuzzy
-#| msgid "SLIME RIFLE"
 msgctxt "keys.ability_rifle"
 msgid "SLIME SNIPER"
-msgstr "SÚNG SLIME"
+msgstr "SLIME BẮN TỈA"
 
 #: scripts/ui/key_controls.gd
-#, fuzzy
-#| msgid "SLIME SPLAT"
 msgctxt "keys.ability_splat"
 msgid "GOO GRENADE"
-msgstr "BOM SLIME"
+msgstr "LỰU ĐẠN NHỚT"
 
 #: scripts/ui/key_controls.gd
 msgctxt "keys.ability_kaze"
@@ -3229,7 +3198,7 @@ msgstr "SLIMAKAZE"
 #: scripts/ui/key_controls.gd
 msgctxt "keys.ability_sense"
 msgid "SLIME SENSE"
-msgstr ""
+msgstr "GIÁC QUAN SLIME"
 
 #. max 296px, 16 px font
 #. budget: max 296px
@@ -3289,7 +3258,7 @@ msgstr "NGÔN NGỮ"
 #: scripts/ui/level_select.gd
 msgctxt "levels.demo_hard.1"
 msgid "BEAT A LEVEL ON HARD FOR ITS JELLY SKIN"
-msgstr ""
+msgstr "VƯỢT MỘT MÀN Ở CHẾ ĐỘ KHÓ ĐỂ NHẬN SKIN THẠCH"
 
 #: scripts/ui/level_select.gd
 msgctxt "levels.info_normal.1"
@@ -3400,14 +3369,14 @@ msgstr "SEED MỚI"
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_training"
 msgid "SKIP TRAINING"
-msgstr ""
+msgstr "BỎ QUA TẬP"
 
 #. pause menu button, max 92px, 1 line (the first training run: skips the training maze and the hub tour)
 #. budget: max 92px, lines 1
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_tutorial"
 msgid "SKIP TUTORIAL"
-msgstr ""
+msgstr "BỎ HƯỚNG DẪN"
 
 #. max 300px, 1 line, under the panel
 #. budget: max 300px, lines 1
@@ -3435,21 +3404,21 @@ msgstr "SEED {code}"
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_sure"
 msgid "SURE? AGAIN"
-msgstr ""
+msgstr "CHẮC CHỨ? LẦN NỮA"
 
 #. random maze map view title, max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/random_map_view.gd
 msgctxt "random_map.title"
 msgid "THIS MAZE SO FAR"
-msgstr ""
+msgstr "MÊ CUNG NÀY ĐẾN GIỜ"
 
 #. random maze map view line, max 296px, 1 line; {percent} = share of the maze explored
 #. budget: max 296px, lines 1
 #: scripts/ui/random_map_view.gd
 msgctxt "random_map.explored"
 msgid "{percent}% EXPLORED"
-msgstr ""
+msgstr "ĐÃ KHÁM PHÁ {percent}%"
 
 #. title max 150px; buttons max 96px, 1 line each
 #. budget: max 150px, lines 1
@@ -3474,11 +3443,9 @@ msgid "ROTATE YOUR DEVICE"
 msgstr "XOAY NGANG MÁY"
 
 #: scripts/ui/rotate_hint.gd
-#, fuzzy
-#| msgid "SLIME TIME IS PLAYED SIDEWAYS"
 msgctxt "rotate.body"
 msgid "DRY TRYING IS PLAYED SIDEWAYS"
-msgstr "SLIME TIME CHƠI Ở MÀN HÌNH NGANG"
+msgstr "DRY TRYING CHƠI Ở MÀN HÌNH NGANG"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_jelly"
@@ -3491,21 +3458,19 @@ msgid "WIN HATS ON THE PRIZE WHEEL IN THE HUB"
 msgstr "TRÚNG MŨ Ở VÒNG QUAY TRONG SẢNH"
 
 #: scripts/ui/skins_screen.gd
-#, fuzzy
-#| msgid "BUY OR WIN TRAILS AT THE PRIZE WHEEL"
 msgctxt "skins.rule_trails"
 msgid "WIN TRAILS AT THE PRIZE WHEEL"
-msgstr "MUA VỆT Ở TIỆM CỦA VÒNG QUAY"
+msgstr "TRÚNG VỆT Ở VÒNG QUAY THƯỞNG"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_papers"
 msgid "BUY MAP PAPERS IN THE PRIZE WHEEL'S SHOP"
-msgstr ""
+msgstr "MUA GIẤY BẢN ĐỒ Ở TIỆM CỦA VÒNG QUAY THƯỞNG"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_hub"
 msgid "THE HUB TAKES THIS COLOR"
-msgstr ""
+msgstr "SẢNH SẼ MANG MÀU NÀY"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_skins"
@@ -3525,12 +3490,12 @@ msgstr "VỆT"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_papers"
 msgid "PAPERS"
-msgstr ""
+msgstr "GIẤY"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_hub"
 msgid "HUB"
-msgstr ""
+msgstr "SẢNH"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_skins"
@@ -3542,42 +3507,42 @@ msgstr "SKIN"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hat_color"
 msgid "COLOR"
-msgstr ""
+msgstr "MÀU"
 
 #. wardrobe dice toggle on the status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.random_look_on"
 msgid "RANDOM LOOK: ON"
-msgstr ""
+msgstr "DIỆN MẠO NGẪU NHIÊN: BẬT"
 
 #. wardrobe dice toggle on the status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.random_look_off"
 msgid "RANDOM LOOK: OFF"
-msgstr ""
+msgstr "DIỆN MẠO NGẪU NHIÊN: TẮT"
 
 #. wardrobe HUB page tile (the hub follows the worn skin), max 32px, 1 line
 #. budget: max 32px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hub_auto"
 msgid "AUTO"
-msgstr ""
+msgstr "TỰ"
 
 #. wardrobe HUB page status, max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hub_auto_line"
 msgid "AUTO - YOUR SKIN'S COLOR"
-msgstr ""
+msgstr "TỰ ĐỘNG - MÀU SKIN CỦA BẠN"
 
 #. wardrobe HUB page status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.locked_hub"
 msgid "{name} - UNLOCK THIS SKIN FIRST"
-msgstr ""
+msgstr "{name} - MỞ KHÓA SKIN NÀY TRƯỚC"
 
 #. {name} = the hat's, trail's or paper's name; status line, max 300px, 1 line. The two spaces are spacing.
 #. budget: max 300px, lines 1
@@ -3607,14 +3572,14 @@ msgstr[0] "{name} - {price} VÉ Ở TIỆM"
 msgctxt "skins.locked_pastel"
 msgid "PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count})"
 msgid_plural "PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count})"
-msgstr[0] ""
+msgstr[0] "PASTEL BỊ KHÓA - THẮNG {count} MÊ CUNG NGẪU NHIÊN ({have}/{count})"
 
 #. status line (demo build), max 300px, 1 line; {name} = a skin name
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.demo_locked"
 msgid "{name} - IN THE FULL GAME"
-msgstr ""
+msgstr "{name} - CÓ TRONG BẢN ĐẦY ĐỦ"
 
 #. {count} = medals needed (30), {have}/{count} = progress; status line, max 312px (EDGE to EDGE, centred), 1 line
 #. budget: max 312px, lines 1
@@ -3666,14 +3631,14 @@ msgstr "{name}  (ĐANG DÙNG)"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.pastel.on"
 msgid "PASTEL: ON"
-msgstr ""
+msgstr "PASTEL: BẬT"
 
 #. max 72px (the button grows from 64 to fit), 1 line; the two states are whole strings
 #. budget: max 72px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.pastel.off"
 msgid "PASTEL: OFF"
-msgstr ""
+msgstr "PASTEL: TẮT"
 
 #. max 72px (button 80 wide, 4 px margins), 1 line; the two states are whole strings
 #. budget: max 72px, lines 1
@@ -3692,11 +3657,9 @@ msgstr "THẠCH: TẮT"
 #. status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
-#, fuzzy
-#| msgid "LOCKED - WIN IT ON THE HAT WHEEL"
 msgctxt "skins.locked_hat"
 msgid "LOCKED - WIN IT ON THE PRIZE WHEEL"
-msgstr "ĐÃ KHÓA - HÃY TRÚNG Ở VÒNG QUAY MŨ"
+msgstr "ĐÃ KHÓA - HÃY TRÚNG Ở VÒNG QUAY THƯỞNG"
 
 #. max 168px, grows to 224px (the button widens, the slimes move out with its ends), 1 line, 16 px font; the button text is PLAY on a fresh save, else ENTER THE HUB
 #. budget: max 168px, lines 1
@@ -3727,32 +3690,30 @@ msgstr "THOÁT KHỎI SƯƠNG MÙ"
 #. tagline, two lines (\n) of the 16 px font, max 300px each; the game is called DRY TRYING (drying up = losing), keep it short
 #. budget: max 300px
 #: scripts/ui/title.gd
-#, fuzzy
-#| msgid "OR DRY TRYING"
 msgctxt "title.tagline.2"
 msgid "BEFORE YOU DRY UP"
-msgstr "HAY LÀ CHẾT KHÔ"
+msgstr "TRƯỚC KHI KHÔ CẠN"
 
 #. toast, max 150px, 1 line; {n} = how many achievements unlocked at once (2 or more)
 #. budget: max 150px, lines 1
 #: scripts/ui/transition.gd
 msgctxt "ach.toast_many"
 msgid "+{n} ACHIEVEMENTS"
-msgstr ""
+msgstr "+{n} THÀNH TỰU"
 
 #. toast action line, max 150px, 1 line; touch screens (tap the toast)
 #. budget: max 150px, lines 1
 #: scripts/ui/transition.gd
 msgctxt "notice.wear_touch"
 msgid "TAP: WEAR IT"
-msgstr ""
+msgstr "CHẠM: DÙNG NGAY"
 
 #. toast action line, max 150px, 1 line; {key} = the use key's name (e.g. F) or the pad button
 #. budget: max 150px, lines 1
 #: scripts/ui/transition.gd
 msgctxt "notice.wear_key"
 msgid "PRESS {key}: WEAR IT"
-msgstr ""
+msgstr "NHẤN {key}: DÙNG NGAY"
 
 #. max 40px (button 48 wide, 4 px margins), grows to 60px (both buttons alike, the panel with them), 1 line
 #. budget: max 40px, lines 1
@@ -3766,14 +3727,14 @@ msgstr "MUA"
 #: scripts/ui/ui_kit.gd
 msgctxt "settings.volume_music"
 msgid "MUSIC"
-msgstr ""
+msgstr "NHẠC"
 
 #. sound-effects volume slider label, max 60px, 1 line (the slider shrinks to fit)
 #. budget: max 60px, lines 1
 #: scripts/ui/ui_kit.gd
 msgctxt "settings.volume_sfx"
 msgid "SFX"
-msgstr ""
+msgstr "HIỆU ỨNG"
 
 #. title max 200px, 16 px font
 #. budget: max 200px
@@ -3834,7 +3795,7 @@ msgstr "XU NẰM Ở NGÕ CỤT TRONG MÊ CUNG TRUYỆN"
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.demo_caps"
 msgid "MORE UPGRADE LEVELS IN THE FULL GAME"
-msgstr ""
+msgstr "THÊM CẤP NÂNG CẤP TRONG BẢN ĐẦY ĐỦ"
 
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.hint_coins.2"
@@ -3853,7 +3814,7 @@ msgstr "VÉ TỪ CỔNG NGẪU NHIÊN - TẮT Ở MỨC KHÓ"
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.hint_tickets_full_game"
 msgid "TICKETS AND ABILITY UPGRADES: FULL GAME"
-msgstr ""
+msgstr "VÉ VÀ NÂNG CẤP KỸ NĂNG: BẢN ĐẦY ĐỦ"
 
 #. bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
@@ -3865,11 +3826,9 @@ msgstr "HÃY KIẾM VÉ Ở CỔNG NGẪU NHIÊN TRƯỚC"
 #. {a} {b} {c} {d} = four pad button names (LB, Y, RB, LS...), not translated; bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/upgrades_screen.gd
-#, fuzzy
-#| msgid "PAD {a} {b} {c} - RANDOM MAZES"
 msgctxt "upgrades.hint_pad"
 msgid "PAD {a} {b} {c} {d} - RANDOM MAZES"
-msgstr "TAY CẦM {a} {b} {c} - MÊ CUNG NGẪU NHIÊN"
+msgstr "TAY CẦM {a} {b} {c} {d} - MÊ CUNG NGẪU NHIÊN"
 
 #. bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
@@ -3881,18 +3840,16 @@ msgstr "CHẠM NÚT CỦA CHÚNG - MÊ CUNG NGẪU NHIÊN"
 #. {a} {b} {c} {d} = four key names (1, 2, 3, M ...), not translated; bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/upgrades_screen.gd
-#, fuzzy
-#| msgid "KEYS {a} {b} {c} - RANDOM MAZES"
 msgctxt "upgrades.hint_keys"
 msgid "KEYS {a} {b} {c} {d} - RANDOM MAZES"
-msgstr "PHÍM {a} {b} {c} - MÊ CUNG NGẪU NHIÊN"
+msgstr "PHÍM {a} {b} {c} {d} - MÊ CUNG NGẪU NHIÊN"
 
 #. upgrade row cost column (demo build), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.demo_full"
 msgid "FULL"
-msgstr ""
+msgstr "ĐỦ"
 
 #. max 296px, 16 px font
 #. budget: max 296px
@@ -4076,22 +4033,18 @@ msgstr "TẢI LẠI"
 
 #. Shown when the browser cannot even read the engine script. In a browser font, mixed case. Keep DRY TRYING (the game's name) and the browser names in Latin letters.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
 msgctxt "web.unsupported"
 msgid "Dry Trying can't run in this browser  Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)"
-msgstr "Slime Time không chạy được trên trình duyệt này. Hãy thử Chrome, Firefox, Edge hoặc Safari bản mới nhất (iPhone/iPad: iOS 15 trở lên)."
+msgstr "Dry Trying không chạy được trên trình duyệt này. Hãy thử Chrome, Firefox, Edge hoặc Safari bản mới nhất (iPhone/iPad: iOS 15 trở lên)."
 
 #. Shown when WebGL 2 or another feature is missing; followed by web.details and the list of missing features. In a browser font, mixed case.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time can't run in this browser.\nIt needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
 msgctxt "web.no_webgl"
 msgid ""
 "Dry Trying can't run in this browser\n"
 "It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on"
 msgstr ""
-"Slime Time không chạy được trên trình duyệt này.\n"
+"Dry Trying không chạy được trên trình duyệt này.\n"
 "Cần có WebGL 2: hãy thử Chrome, Firefox, Edge hoặc Safari bản mới nhất (iPhone/iPad: iOS 15 trở lên) và kiểm tra xem tăng tốc phần cứng đã được bật chưa."
 
 #. Heading above the technical details (English engine messages). In a browser font, mixed case.
@@ -4108,11 +4061,9 @@ msgstr "Thiếu các tính năng sau, cần để chạy dự án Godot trên we
 
 #. First line of the start-failure notice, followed by a blank line and the engine's English error text. In a browser font, mixed case.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time couldn't start. Reloading the page usually helps."
 msgctxt "web.start_failed"
 msgid "Dry Trying couldn't start  Reloading the page usually helps"
-msgstr "Slime Time không khởi động được. Tải lại trang thường sẽ giải quyết được."
+msgstr "Dry Trying không khởi động được. Tải lại trang thường sẽ giải quyết được."
 
 #. Shown when the engine fails without any message. In a browser font, mixed case.
 #: tools/web_shell.html
@@ -4124,19 +4075,19 @@ msgstr "Đã xảy ra lỗi không xác định."
 #: tools/web_shell.html
 msgctxt "web.tap_play"
 msgid "TAP TO PLAY"
-msgstr ""
+msgstr "CHẠM ĐỂ CHƠI"
 
 #. Cover on a phone held upright, under a rotate icon. In a browser font, caps, large: keep it short (2 short lines at most).
 #: tools/web_shell.html
 msgctxt "web.rotate"
 msgid "TURN YOUR PHONE SIDEWAYS"
-msgstr ""
+msgstr "XOAY NGANG ĐIỆN THOẠI"
 
 #. Small hint inside the TikTok / Instagram / Facebook / YouTube built-in browser. In a browser font, mixed case. Keep Chrome and Safari in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.in_app"
 msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser"
-msgstr ""
+msgstr "Chơi tốt nhất trên Chrome hoặc Safari: chạm vào menu (... hoặc biểu tượng chia sẻ) rồi chọn Mở trong trình duyệt"
 
 #~ msgctxt "wheel.need_to_spin"
 #~ msgid "NEED {count} TICKET TO SPIN"

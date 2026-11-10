@@ -85,3 +85,32 @@ Kept names: `INKKY`, `CHAMELEON`, `SLIMAKAZE` letter for letter. Units: `S`, `PX
   or accept the English `JUMP` there.
 - `RUN HADIAH {slot}/{total}` HUD pod fits 80 px only with 1-digit values (real values are 1-3).
 - `SULIT: LABIRIN BARU, TANPA UPGRADE, KABUT KEMBALI` drops "MODE" to fit the 268 px checkbox.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | RODA HADIAH | `hub.station.wheel` |
+| SLIME SNIPER | SLIME PENEMBAK JITU | `ability.rifle.name` |
+| GOO GRENADE | GRANAT LENDIR | `ability.splat.name` |
+| SLIME SENSE | INDRA SLIME | `ability.sense.name` |
+| WALL DASH | TERJANG DINDING | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | RUN HADIAH {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | PENGINTAI: NYALA | `settings.lurkers.on` |
+| RELAXED: ON | SANTAI: NYALA | `settings.relaxed.on` |
+| STREAK SAVED | RUNTUN SELAMAT | `hub.prompt.daily_saved` |
+| DAILY MAZE | LABIRIN HARIAN | `hub.station.daily` |
+| WEEKLY MAZE | LABIRIN MINGGUAN | `hub.station.weekly` |
+| BOARDS | PAPAN REKOR | `hub.station.boards` |
+| SHOW GHOST | HANTU NYALA | `boards.ghost_on` |
+| ACHIEVEMENTS | PENCAPAIAN | `hub.menu.achievements` |
+| FULL GAME | PENUH | `demo.full_game` |
+| FULL GAME PREVIEW | PRATINJAU GAME PENUH | `hud.area.preview` |
+| COSMETICS | KOSMETIK | `hub.station.wardrobe` |
+| DYES | WARNA | `wheel.section.dyes` |
+| SPLASHDOWN | BYUR | `training.name` |
+| TRAINING | LATIHAN | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

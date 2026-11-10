@@ -553,6 +553,51 @@ func _pastel_open() -> bool:
 	return not Demo.on()
 
 
+## The title's own place (font, size, rows) as _layout left it, for _place_title.
+var _title_home := {}
+
+
+## Keeps the title clear of the switches when they share the top row with it (a locale whose plan moves JELLY to the
+## top-left corner: PASTEL and the dice came later and reach under a centred title). On the skins page the title is
+## then centred in the room right of the dice (left of the page button when that is up there too), in the 8 px font
+## when the 16 px one does not fit there, and hidden when neither does (the page button and the tiles say what the
+## page is). Every other page, and a layout with the switches on the bottom row, keeps the centred title.
+func _place_title() -> void:
+	if _title == null or dice_button == null:
+		return
+	if _title_home.is_empty():
+		_title_home = {font = _title.get_theme_font("font"), size = _title.get_theme_font_size("font_size"), top = _title.offset_top, bottom = _title.offset_bottom}
+	_title.visible = true
+	_title.offset_left = 0
+	_title.offset_right = 0
+	_title.offset_top = _title_home.top
+	_title.offset_bottom = _title_home.bottom
+	_title.add_theme_font_override("font", _title_home.font)
+	_title.add_theme_font_size_override("font_size", _title_home.size)
+	if page != "skins" or not layout_plan.get("low", false):
+		return
+	var left := dice_button.position.x + dice_button.size.x + UIKit.GAP_M
+	var right := UIKit.SCREEN.x - UIKit.EDGE
+	if page_button.position.y == jelly_button.position.y:
+		right = page_button.position.x - UIKit.GAP_M
+	var font: Font = _title_home.font
+	var w := font.get_string_size(_title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _title_home.size).x
+	if UIKit.center_x(w) >= left and UIKit.center_x(w) + w <= right:
+		return  # (already clear of them)
+	if w > right - left:
+		font = UIKit.font_for(UIKit.FONT)
+		w = font.get_string_size(_title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UIKit.FONT).x
+		if w > right - left:
+			_title.visible = false
+			return
+		_title.add_theme_font_override("font", font)
+		_title.add_theme_font_size_override("font_size", UIKit.FONT)
+		_title.offset_top = jelly_button.position.y + UIKit.button_v_margins().x
+		_title.offset_bottom = _title.offset_top + UIKit.line_h()
+	_title.offset_left = left
+	_title.offset_right = right - UIKit.SCREEN.x
+
+
 func _exit_tree() -> void:
 	Skins.pastel = Progress.pastel  # (the version on view was only for this screen)
 
@@ -626,6 +671,7 @@ func show_page(which: String) -> void:
 	color_button.visible = hats
 	_title.text = page_title(page)
 	page_button.text = page_title(PAGES[(PAGES.find(page) + 1) % PAGES.size()])
+	_place_title()
 	if hats:
 		_rule.text = rule_text("hats")
 		custom_panel.visible = false

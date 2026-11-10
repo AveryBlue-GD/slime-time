@@ -178,6 +178,8 @@ const ACCEPT_PULSE := Color(1.35, 1.35, 1.35)
 ## Made by _hook_training, so no other mode has it. Lines fit TRAINING_LINE_W (the hub tour line's budget).
 var training_line: PanelContainer
 var training_line_label: Label
+## The widest the training line's text is on one line (px); wider text wraps (show_training_line).
+const TRAINING_LINE_MAX_W := 192
 var training_line_on := false
 ## True while the line sits up top (the slime near the bottom, or the dry-up row showing).
 var training_line_top := false
@@ -454,6 +456,11 @@ func show_training_line(text: String) -> void:
 	if training_line == null:
 		return
 	training_line_label.text = text
+	# A line wider than TRAINING_LINE_MAX_W (a translation: English fits) wraps onto a second line instead of
+	# growing over the corner pods and the touch buttons.
+	var wide := UIKit.text_w(text, UIKit.FONT, training_line_label.get_theme_font("font")) > TRAINING_LINE_MAX_W
+	training_line_label.autowrap_mode = UIKit.autowrap_mode() if wide else TextServer.AUTOWRAP_OFF
+	training_line_label.custom_minimum_size.x = TRAINING_LINE_MAX_W if wide else 0
 	training_line_on = true
 	training_line.reset_size()
 	_place_training_line()
@@ -486,6 +493,12 @@ func _training_line_step(delta: float) -> void:
 ## A joystick held near the top spot keeps the line at the bottom (the two spots are too far apart for one ring).
 func _place_training_line() -> void:
 	var size := training_line.get_combined_minimum_size()
+	if training_line_label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		# (a wrapped line: a wrapping Label's minimum height is one line's, so count its lines; else the pod's second
+		# line hangs under the screen's bottom edge)
+		var lines := maxi(1, training_line_label.get_line_count())
+		var label_h := lines * training_line_label.get_line_height() + (lines - 1) * training_line_label.get_theme_constant("line_spacing")
+		size.y = maxf(size.y, size.y - training_line_label.get_combined_minimum_size().y + label_h)
 	var edge := UIKit.hud_edge()
 	var x := roundf((UIKit.SCREEN.x - size.x) / 2.0)
 	var bottom := Rect2(x, UIKit.SCREEN.y - edge.y - size.y, size.x, size.y)
@@ -500,6 +513,7 @@ func _place_training_line() -> void:
 	training_line_top = blocked and not top_blocked
 	training_line.size = size
 	training_line.position = top.position if training_line_top else bottom.position
+	training_line.position.y = minf(training_line.position.y, bottom.position.y)  # (never under the screen's bottom edge: a tall two-line pod pushed down by the pods)
 
 
 ## The touch ability buttons' row (TouchControls.ability_row_rect, a sibling in the game scene), empty without it.

@@ -103,3 +103,32 @@ DE SLIME, SLIMAKAZE.
 - Story lines: 2 (LOS MINEROS HUYERON. TÚ TAMBIÉN LO HARÍAS.), 5 (UN SLIME ENTRE SLIME), 7
   (NO TIRITA. SE BAMBOLEA.) and 1 (PLAF as the splat sound).
 - `ticket` = BOLETO: Argentina / Chile might prefer TICKET; BOLETO kept as the most neutral.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | RULETA DE PREMIOS | `hub.station.wheel` |
+| SLIME SNIPER | FRANCOTIRADOR | `ability.rifle.name` |
+| GOO GRENADE | GRANADA DE BABA | `ability.splat.name` |
+| SLIME SENSE | SENTIDO SLIME | `ability.sense.name` |
+| WALL DASH | EMBESTIDA | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | PARTIDAS CON PREMIO {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | ACECHADORES: SÍ | `settings.lurkers.on` |
+| RELAXED: ON | RELAJADO: SÍ | `settings.relaxed.on` |
+| STREAK SAVED | RACHA SALVADA | `hub.prompt.daily_saved` |
+| DAILY MAZE | LABERINTO DIARIO | `hub.station.daily` |
+| WEEKLY MAZE | LAB. SEMANAL | `hub.station.weekly` |
+| BOARDS | TABLAS | `hub.station.boards` |
+| SHOW GHOST | FANTASMA | `boards.ghost_on` |
+| ACHIEVEMENTS | LOGROS | `hub.menu.achievements` |
+| FULL GAME | COMPLETO | `demo.full_game` |
+| FULL GAME PREVIEW | AVANCE DEL JUEGO COMPLETO | `hud.area.preview` |
+| COSMETICS | COSMÉTICOS | `hub.station.wardrobe` |
+| DYES | TINTES | `wheel.section.dyes` |
+| SPLASHDOWN | CHAPUZÓN | `training.name` |
+| TRAINING | ENTRENAMIENTO | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

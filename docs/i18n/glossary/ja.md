@@ -88,3 +88,32 @@ Abilities: スライムライフル, スライムボム, スライマカゼ. Upg
 - Fix pass F4: `hub.notice.returned` コイン返却 +{count} (space before the sign); `skins.selected` / `skins.wearing`
   keep one space before the full-width bracket (the bracket's own bearing is the second). Not changed: 報酬枠
   (dense at 10 px, review ja.md) is used in 7 strings; a simpler term (チケット枠?) is a glossary decision for a native.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | 景品ルーレット | `hub.station.wheel` |
+| SLIME SNIPER | スライムスナイパー | `ability.rifle.name` |
+| GOO GRENADE | ネバネバグレネード | `ability.splat.name` |
+| SLIME SENSE | スライムセンス | `ability.sense.name` |
+| WALL DASH | 壁へ突進 | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | 報酬枠{left}/{total} | `hub.portal.info` |
+| LURKERS: ON | 潜む影：オン | `settings.lurkers.on` |
+| RELAXED: ON | のんびり：オン | `settings.relaxed.on` |
+| STREAK SAVED | 連続記録キープ | `hub.prompt.daily_saved` |
+| DAILY MAZE | デイリー迷路 | `hub.station.daily` |
+| WEEKLY MAZE | ウィークリー迷路 | `hub.station.weekly` |
+| BOARDS | 記録ボード | `hub.station.boards` |
+| SHOW GHOST | ゴースト オン | `boards.ghost_on` |
+| ACHIEVEMENTS | 実績 | `hub.menu.achievements` |
+| FULL GAME | 製品版 | `demo.full_game` |
+| FULL GAME PREVIEW | 製品版プレビュー | `hud.area.preview` |
+| COSMETICS | 着せかえ | `hub.station.wardrobe` |
+| DYES | 染料 | `wheel.section.dyes` |
+| SPLASHDOWN | ポチャン | `training.name` |
+| TRAINING | 練習 | `settings.training` |
+| PAR {time} | パー {time} | `hud.pod.par` |

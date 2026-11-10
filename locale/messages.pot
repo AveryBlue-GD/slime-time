@@ -69,29 +69,29 @@ msgctxt "coach.sense"
 msgid "PEEKS AT THE MAP"
 msgstr ""
 
-#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, 1 line; {name} = ability name
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch_aim"
 msgid "TAP {name}, AIM WITH THE STICK"
 msgstr ""
 
-#. ability tutorial line (touch: its button blinks), max 192px, 1 line; {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch: its button blinks), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch"
 msgid "TAP {name}: {what}"
 msgstr ""
 
-#. ability tutorial line, max 192px, 1 line; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line, max 192px, wraps (HUD.show_training_line), 2 lines; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line"
 msgid "{key} {name}: {what}"
 msgstr ""
 
-#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_cancel"
 msgid "LET GO TO FIRE, DRAG TO X TO CANCEL"
@@ -104,71 +104,71 @@ msgctxt "touch.jump"
 msgid "JUMP"
 msgstr ""
 
-#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch_way"
-msgid "STICK {way}, THEN PRESS {jump}"
+msgid "AIM {way}, THEN PRESS {jump}"
 msgstr ""
 
-#. ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_way"
 msgid "AIM {way}, THEN {key} TO FIRE"
 msgstr ""
 
-#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, wraps (HUD.show_training_line), 2 lines; {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch"
 msgid "AIM WITH THE STICK, THEN PRESS {jump}"
 msgstr ""
 
-#. ability tutorial line (aim mode is up), max 192px, 1 line; {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim"
 msgid "AIM, THEN {key} TO FIRE"
 msgstr ""
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.up"
 msgid "UP"
 msgstr ""
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.down"
 msgid "DOWN"
 msgstr ""
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.left"
 msgid "LEFT"
 msgstr ""
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.right"
 msgid "RIGHT"
 msgstr ""
 
-#. ability tutorial's last line, max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial's last line, max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.done"
 msgid "THAT'S EVERY ABILITY, GOOD LUCK"
 msgstr ""
 
-#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.for_real"
 msgid "NOW FOR REAL!"
@@ -1666,6 +1666,13 @@ msgctxt "hub.tour.random_locked"
 msgid "LOCKED: BEAT ALL {count} LEVELS FIRST"
 msgstr ""
 
+#. hub tour line on phones / tablets (SETTINGS has no key rebinding there) in the hub prompt box (the use key follows), max 192px, 1 line
+#. budget: max 192px, lines 1
+#: scripts/hub_tour.gd
+msgctxt "hub.tour.settings_touch"
+msgid "SOUND AND FOG  THE BORING SIGN"
+msgstr ""
+
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
@@ -1694,8 +1701,8 @@ msgctxt "hub.tour.wardrobe"
 msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
 msgstr ""
 
-#. the stick / joystick held left, max 30px
-#. budget: max 30px
+#. the stick / joystick held left, max 54px (the whole line must still fit 192px)
+#. budget: max 54px
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.left"
 msgid "LEFT"
@@ -2213,50 +2220,50 @@ msgctxt "training.line"
 msgid "ROCK BOTTOM, NICE LANDING"
 msgstr ""
 
-#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), 1 line; the coin is up the maze from the start
-#. budget: max 184px, lines 1
+#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the coin is up the maze from the start
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_ahead"
 msgid "A COIN IS UP AHEAD, GRAB IT!"
 msgstr ""
 
-#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_up"
 msgid "GO UP AND GRAB THE COIN!"
 msgstr ""
 
-#. training line after the first coin, max 184px (its pod: 192), 1 line; the hub = the round room the player goes to next
-#. budget: max 184px, lines 1
+#. training line after the first coin, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the hub = the round room the player goes to next
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_use"
 msgid "COINS BUY UPGRADES IN THE HUB"
 msgstr ""
 
-#. training line after drying up once, max 184px (its pod: 192), 1 line; the golden chalice is the maze's exit
-#. budget: max 184px, lines 1
+#. training line after drying up once, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the golden chalice is the maze's exit
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice"
 msgid "FIND THE CHALICE TO GET OUT!"
 msgstr ""
 
-#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_rifle"
 msgid "THE COIN IS UP THERE, GRAB IT"
 msgstr ""
 
-#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_splat"
 msgid "DEAD END DOWN THERE, GO UP"
 msgstr ""
 
-#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice_near"
 msgid "THE CHALICE IS CLOSE, GO GET IT"
@@ -2424,8 +2431,6 @@ msgctxt "settings.title"
 msgid "SETTINGS"
 msgstr ""
 
-#. column headings, max 120px, 1 line
-#. budget: max 120px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.options"
 msgid "OPTIONS"

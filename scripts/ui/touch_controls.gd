@@ -130,6 +130,10 @@ func _ready() -> void:
 	pause_rect.position += Vector2(-shift.x, shift.y)
 	# ...and under the two rows of pods as they grow for a taller script (pod_h(): POD_H in English).
 	pause_rect.position.y += 2 * (UIKit.pod_h() - UIKit.POD_H)
+	if UIKit.rtl():
+		# A mirrored HUD (Arabic): the level / coin pods are on the left, so pause goes under them there; on the right it
+		# would sit on the ability pod under the meter.
+		pause_rect.position.x = UIKit.SCREEN.x - pause_rect.end.x
 	_canvas = Control.new()
 	_canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -1,5 +1,5 @@
 slime_cjk_zh_tw.woff2: a subset of Fusion Pixel Font 2026.10.16, 12px proportional TTF (GitHub release)
 Downloaded from https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.10.16/fusion-pixel-font-12px-proportional-ttf-v2026.10.16.zip
 sha256 6dd1c8415c829a94aff70e0d24c9a154037bd9bc42cfea77448eac0a2a81c00f
-Built by tools/i18n_subset_fonts.py (819 characters requested, 803 in the font). Renamed to "SlimeTime CJK TC" (OFL: modified version).
+Built by tools/i18n_subset_fonts.py (914 characters requested, 898 in the font). Renamed to "SlimeTime CJK TC" (OFL: modified version).
 License: see the OFL / LICENSE files in this folder.

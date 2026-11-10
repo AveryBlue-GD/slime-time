@@ -74,3 +74,32 @@ Kept names: `SLIME TIME`, `INKKY`, `CHAMELEON`, `SLIMAKAZE`; pad / key names (`E
 - `GOO NOSE` = `FLAIR GLUANT`; `SECOND WIND` = `REGAIN` (fits the 40 px pod); `WALL POWER` = `CASSE-MURS`.
 - `TIX EN JEU {count}` for "TIX AVAILABLE" (tickets a win pays now).
 - `hud.pod.paid_run` = `PAYÉE {slot}/{total}` (short for "partie payée").
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | ROUE DES LOTS | `hub.station.wheel` |
+| SLIME SNIPER | SLIME SNIPER | `ability.rifle.name` |
+| GOO GRENADE | GRENADE DE BAVE | `ability.splat.name` |
+| SLIME SENSE | SENS DU SLIME | `ability.sense.name` |
+| WALL DASH | FONCE AU MUR | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | PARTIES PAYÉES {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | RÔDEURS : OUI | `settings.lurkers.on` |
+| RELAXED: ON | DÉTENTE : OUI | `settings.relaxed.on` |
+| STREAK SAVED | SÉRIE SAUVÉE | `hub.prompt.daily_saved` |
+| DAILY MAZE | LABY DU JOUR | `hub.station.daily` |
+| WEEKLY MAZE | LABY DE LA SEMAINE | `hub.station.weekly` |
+| BOARDS | TABLEAUX | `hub.station.boards` |
+| SHOW GHOST | FANTÔME | `boards.ghost_on` |
+| ACHIEVEMENTS | SUCCÈS | `hub.menu.achievements` |
+| FULL GAME | COMPLET | `demo.full_game` |
+| FULL GAME PREVIEW | APERÇU DU JEU COMPLET | `hud.area.preview` |
+| COSMETICS | COSMÉTIQUES | `hub.station.wardrobe` |
+| DYES | TEINTES | `wheel.section.dyes` |
+| SPLASHDOWN | PLOUF | `training.name` |
+| TRAINING | ENTRAÎNEMENT | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

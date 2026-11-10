@@ -132,12 +132,17 @@ func _in_game() -> void:
 	training.queue_free()
 	await process_frame
 	await _walk_through()
+	await _walk_through({Vector2i(12, 5): 100.0, Vector2i(18, 9): 100.0})
+	await _skip_keeps_a_line()
 
 
 ## The whole lesson on a phone (owner, 2026-11-09): the autopilot walks the training maze; each ability's line comes up
 ## at its own spot (the fork, the split, the corridor), the slime is turned the useful way, firing straight away shows
 ## what the spot is about, the line after it says where to go, and the run reaches the chalice with the full meter.
-func _walk_through() -> void:
+## `leaps` (tile -> charge %): the slime leaps from those tiles on the way. A full leap into the fork or the split
+## splats on the wall behind it and bounces back a tile or two; the lesson must still come up on its own spot
+## (fired from beside it the shot showed nothing while the next line said the coin was up there).
+func _walk_through(leaps := {}) -> void:
 	progress.tutorial_seen = 0
 	progress.mode = progress.MODE_TRAINING
 	Training.coin_taken = false
@@ -153,10 +158,15 @@ func _walk_through() -> void:
 	var spots := {}
 	var after := {}
 	var revealed := {}
+	var leapt := {}
 	for i in 60 * 120:
 		await physics_frame
 		if game.finished:
 			break
+		var at := Vector2i((game.slime.position / 16.0).floor())
+		if leaps.has(at) and not leapt.has(at) and game.slime.state == Slime.State.GLIDE and not game.slime.hold and Training.coin_taken == (at.y != Training.FORK.y):
+			leapt[at] = true
+			game.slime.launch(leaps[at])
 		if game.random_map_view != null:
 			game.toggle_run_map()
 		if coach.current != "" and game.abilities.aiming == "" and not seen.has(coach.current):
@@ -188,6 +198,7 @@ func _walk_through() -> void:
 			revealed[id] = _lit(game) - lit_before
 			pilot.set_physics_process(true)
 	pilot.queue_free()
+	_check(leapt.size() == leaps.size(), "the leaps happened: %s" % [leapt.keys()])
 	_check(seen == Abilities.ids(), "every ability got its line: %s" % [seen])
 	_check(spots.get("rifle") == Training.FORK, "SLIME SNIPER at the fork (%s)" % spots.get("rifle"))
 	_check(spots.get("splat") == Training.SPLIT, "GOO GRENADE at the split (%s)" % spots.get("splat"))
@@ -200,6 +211,34 @@ func _walk_through() -> void:
 	_check(game.slime_remaining > 10.0, "with goo to spare (%.0f%%)" % game.slime_remaining)
 	for id in Abilities.ids():
 		_check(progress.has_seen_tutorial(AbilityCoach.bit(id)), id + " marked seen")
+	game.queue_free()
+	await process_frame
+
+
+## SKIP during the first lesson (owner QA, 2026-11-09): the lesson's line goes and the direction line comes back
+## (at the fork: the coin is up), so the player is not left with the arrow alone.
+func _skip_keeps_a_line() -> void:
+	progress.tutorial_seen = 0
+	progress.mode = progress.MODE_TRAINING
+	Training.coin_taken = false
+	var game: Node = await _start(func() -> void: pass)
+	var pilot := RoutePilot.new()
+	pilot.cells = MazeGenerator.shortest_path(game.maze, game.maze.start, game.maze.coin)
+	game.add_child(pilot)
+	for i in 60 * 60:
+		await physics_frame
+		if game.coach.current == "rifle":
+			break
+	pilot.queue_free()
+	for a in ["move_left", "move_right", "move_up", "move_down"]:
+		Input.action_release(a)
+	_check(game.coach.current == "rifle", "SKIP: the SLIME SNIPER lesson is up")
+	game.coach.skip()
+	for i in 10:
+		await physics_frame
+	_check(game.training_line == "coin_up" and game.hud.training_line_text() == Training.line("coin_up"),
+		"SKIP: the direction line is back (%s: %s)" % [game.training_line, game.hud.training_line_text()])
+	_check(not game.slime.hold and game.abilities.locked.is_empty(), "SKIP: the slime is free and every ability works")
 	game.queue_free()
 	await process_frame
 

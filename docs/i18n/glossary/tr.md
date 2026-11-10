@@ -79,3 +79,32 @@ AYAZ, SAKIZ, KOR, GÖKKUŞAĞI, KRONOMETRE. Upgrades: DAHA ÇOK BALÇIK, HIZ, PA
 - `heatmod.race.desc` 1.3 X HEDEF SÜREDE BİTİR YA DA KURU: "par" rendered as HEDEF SÜRE (target time).
 - `hud.area.random_code` LABİRENT #{n}  KOD SV{code} (SEN {own}): RASTGELE dropped for width; unclear context.
 - `keys.note.*`: "arrows always move" rendered as OKLAR HEP ÇALIŞIR (arrows always work).
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | ÖDÜL ÇARKI | `hub.station.wheel` |
+| SLIME SNIPER | BALÇIK NİŞANCI | `ability.rifle.name` |
+| GOO GRENADE | BALÇIK BOMBASI | `ability.splat.name` |
+| SLIME SENSE | BALÇIK SEZGİSİ | `ability.sense.name` |
+| WALL DASH | DUVARA DALIŞ | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | ÖDÜLLÜ TUR {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | PUSUCULAR: AÇIK | `settings.lurkers.on` |
+| RELAXED: ON | RAHAT MOD: AÇIK | `settings.relaxed.on` |
+| STREAK SAVED | SERİ KURTULDU | `hub.prompt.daily_saved` |
+| DAILY MAZE | GÜNLÜK LABİRENT | `hub.station.daily` |
+| WEEKLY MAZE | HAFTALIK LABİRENT | `hub.station.weekly` |
+| BOARDS | TABLOLAR | `hub.station.boards` |
+| SHOW GHOST | HAYALET VAR | `boards.ghost_on` |
+| ACHIEVEMENTS | BAŞARIMLAR | `hub.menu.achievements` |
+| FULL GAME | TAM OYUN | `demo.full_game` |
+| FULL GAME PREVIEW | TAM OYUN ÖNİZLEMESİ | `hud.area.preview` |
+| COSMETICS | KOZMETİK | `hub.station.wardrobe` |
+| DYES | BOYA | `wheel.section.dyes` |
+| SPLASHDOWN | CUMBURLOP | `training.name` |
+| TRAINING | EĞİTİM | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

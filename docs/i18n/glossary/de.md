@@ -86,3 +86,32 @@ Widths measured with `assets/fonts/pixel.fnt` (sum of advances, `{x}` = 888, big
 - `language.title` (SPRACHE) is filled for the new key that the working-tree code has but the committed
   messages.pot does not yet.
 - Fix pass F4: `skins.wearing` is (AKTIV), not (AUFGESETZT): the key is shared by hats and trails.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | GLÜCKSRAD | `hub.station.wheel` |
+| SLIME SNIPER | SCHLEIM-SNIPER | `ability.rifle.name` |
+| GOO GRENADE | GLIBBERGRANATE | `ability.splat.name` |
+| SLIME SENSE | SCHLEIMSINN | `ability.sense.name` |
+| WALL DASH | BIS ZUR WAND | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | TICKETLÄUFE {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | LAUERER: AN | `settings.lurkers.on` |
+| RELAXED: ON | ENTSPANNT: AN | `settings.relaxed.on` |
+| STREAK SAVED | SERIE GERETTET | `hub.prompt.daily_saved` |
+| DAILY MAZE | TAGESLABYRINTH | `hub.station.daily` |
+| WEEKLY MAZE | WOCHENLABYRINTH | `hub.station.weekly` |
+| BOARDS | BESTENLISTEN | `hub.station.boards` |
+| SHOW GHOST | MIT GEIST | `boards.ghost_on` |
+| ACHIEVEMENTS | ERFOLGE | `hub.menu.achievements` |
+| FULL GAME | VOLLVERS. | `demo.full_game` |
+| FULL GAME PREVIEW | VORSCHAU AUF DIE VOLLVERSION | `hud.area.preview` |
+| COSMETICS | KOSMETIK | `hub.station.wardrobe` |
+| DYES | FARBEN | `wheel.section.dyes` |
+| SPLASHDOWN | PLATSCH | `training.name` |
+| TRAINING | TRAINING | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

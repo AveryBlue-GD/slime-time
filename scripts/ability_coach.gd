@@ -108,18 +108,18 @@ static func what(id: String) -> String:
 ## The coach line for ability `id`: its key (TAP on touch), its name and what it does.
 static func line(id: String) -> String:
 	if on_touch() and id in AbilityRunner.AIMED:
-		# i18n: ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, 1 line; {name} = ability name
+		# i18n: ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name
 		return Loc.t("coach.line_touch_aim", "TAP {name}, AIM WITH THE STICK", {name = Abilities.display_name(id)})
 	if on_touch():
-		# i18n: ability tutorial line (touch: its button blinks), max 192px, 1 line; {name} = ability name, {what} = coach.*
+		# i18n: ability tutorial line (touch: its button blinks), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name, {what} = coach.*
 		return Loc.t("coach.line_touch", "TAP {name}: {what}", {name = Abilities.display_name(id), what = what(id)})
-	# i18n: ability tutorial line, max 192px, 1 line; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
+	# i18n: ability tutorial line, max 192px, wraps (HUD.show_training_line), 2 lines; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
 	return Loc.t("coach.line", "{key} {name}: {what}", {key = key_text(Abilities.action(id)), name = Abilities.display_name(id), what = what(id)})
 
 
 ## The line while JUMP is held on touch with the aim up (its X shows): let go fires, on the X cancels.
 static func cancel_line() -> String:
-	# i18n: ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, 1 line
+	# i18n: ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, wraps (HUD.show_training_line), 2 lines
 	return Loc.t("coach.aim_cancel", "LET GO TO FIRE, DRAG TO X TO CANCEL")
 
 
@@ -131,15 +131,15 @@ static func jump_word() -> String:
 ## The line while an aimed ability's aim is up: how to fire it. `way` (the training maze's lessons): the way to aim.
 static func aim_line(way := Vector2i.ZERO) -> String:
 	if way != Vector2i.ZERO and on_touch():
-		# i18n: ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+		# i18n: ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
 		return Loc.t("coach.aim_touch_way", "AIM {way}, THEN PRESS {jump}", {way = way_word(way), jump = jump_word()})
 	if way != Vector2i.ZERO:
-		# i18n: ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+		# i18n: ability tutorial line (training maze, aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {key} = the leap key (SPACE, A)
 		return Loc.t("coach.aim_way", "AIM {way}, THEN {key} TO FIRE", {way = way_word(way), key = key_text("jump")})
 	if on_touch():
-		# i18n: ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
+		# i18n: ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, wraps (HUD.show_training_line), 2 lines; {jump} = the JUMP button's word (touch.jump)
 		return Loc.t("coach.aim_touch", "AIM WITH THE STICK, THEN PRESS {jump}", {jump = jump_word()})
-	# i18n: ability tutorial line (aim mode is up), max 192px, 1 line; {key} = the leap key (SPACE, A)
+	# i18n: ability tutorial line (aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = the leap key (SPACE, A)
 	return Loc.t("coach.aim", "AIM, THEN {key} TO FIRE", {key = key_text("jump")})
 
 
@@ -147,17 +147,17 @@ static func aim_line(way := Vector2i.ZERO) -> String:
 static func way_word(way: Vector2i) -> String:
 	match way:
 		Vector2i.UP:
-			return Loc.t("coach.way.up", "UP")  # i18n: a direction in the ability tutorial's aim line, max 30px
+			return Loc.t("coach.way.up", "UP")  # i18n: a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
 		Vector2i.DOWN:
-			return Loc.t("coach.way.down", "DOWN")  # i18n: a direction in the ability tutorial's aim line, max 30px
+			return Loc.t("coach.way.down", "DOWN")  # i18n: a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
 		Vector2i.LEFT:
-			return Loc.t("coach.way.left", "LEFT")  # i18n: a direction in the ability tutorial's aim line, max 30px
-	return Loc.t("coach.way.right", "RIGHT")  # i18n: a direction in the ability tutorial's aim line, max 30px
+			return Loc.t("coach.way.left", "LEFT")  # i18n: a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+	return Loc.t("coach.way.right", "RIGHT")  # i18n: a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
 
 
 ## The closing line.
 static func done_line() -> String:
-	# i18n: ability tutorial's last line, max 192px, 1 line
+	# i18n: ability tutorial's last line, max 192px, wraps (HUD.show_training_line), 2 lines
 	return Loc.t("coach.done", "THAT'S EVERY ABILITY, GOOD LUCK")
 
 
@@ -333,7 +333,7 @@ func _begin_restart() -> void:
 
 ## The line before the preview starts over after its tutorial.
 static func restart_line() -> String:
-	# i18n: ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, 1 line
+	# i18n: ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, wraps (HUD.show_training_line), 2 lines
 	return Loc.t("coach.for_real", "NOW FOR REAL!")
 
 

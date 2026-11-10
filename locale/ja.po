@@ -10,18 +10,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "SLIME RIFLE"
 msgctxt "ability.rifle.name"
 msgid "SLIME SNIPER"
-msgstr "スライムライフル"
+msgstr "スライムスナイパー"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "SLIME SPLAT"
 msgctxt "ability.splat.name"
 msgid "GOO GRENADE"
-msgstr "スライムボム"
+msgstr "ネバネバグレネード"
 
 #. pun on kamikaze + slime; keep a pun if the language can
 #: scripts/abilities.gd
@@ -32,7 +28,7 @@ msgstr "スライマカゼ"
 #: scripts/abilities.gd
 msgctxt "ability.sense.name"
 msgid "SLIME SENSE"
-msgstr ""
+msgstr "スライムセンス"
 
 #: scripts/abilities.gd
 msgctxt "ability.rifle.desc"
@@ -40,11 +36,9 @@ msgid "SHOOTS GOO"
 msgstr "ネバネバを撃つ"
 
 #: scripts/abilities.gd
-#, fuzzy
-#| msgid "BOMB 3X3"
 msgctxt "ability.splat.desc"
 msgid "BOMB 5X5"
-msgstr "3X3を爆破"
+msgstr "5X5を爆破"
 
 #: scripts/abilities.gd
 msgctxt "ability.kaze.desc"
@@ -54,55 +48,55 @@ msgstr "壁へ突進"
 #: scripts/abilities.gd
 msgctxt "ability.sense.desc"
 msgid "PEEK AT MAP"
-msgstr ""
+msgstr "地図をチラ見"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.rifle"
 msgid "SHOOTS PAST WALLS"
-msgstr ""
+msgstr "壁ごしに撃つ"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.splat"
 msgid "LOBS GOO OVER WALLS"
-msgstr ""
+msgstr "壁ごしにネバネバを投げる"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.kaze"
 msgid "DASHES INTO A WALL"
-msgstr ""
+msgstr "壁にぶつかるまで突進"
 
 #: scripts/ability_coach.gd
 msgctxt "coach.sense"
 msgid "PEEKS AT THE MAP"
-msgstr ""
+msgstr "地図をチラ見する"
 
-#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, 1 line; {name} = ability name
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, an aimed ability: tap its button, then the joystick aims), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch_aim"
 msgid "TAP {name}, AIM WITH THE STICK"
-msgstr ""
+msgstr "{name}をタップ、スティックで狙う"
 
-#. ability tutorial line (touch: its button blinks), max 192px, 1 line; {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch: its button blinks), max 192px, wraps (HUD.show_training_line), 2 lines; {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line_touch"
 msgid "TAP {name}: {what}"
-msgstr ""
+msgstr "{name}をタップ：{what}"
 
-#. ability tutorial line, max 192px, 1 line; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
-#. budget: max 192px, lines 1
+#. ability tutorial line, max 192px, wraps (HUD.show_training_line), 2 lines; {key} = its key (1, 2, 3, M, a pad button), {name} = ability name, {what} = coach.*
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.line"
 msgid "{key} {name}: {what}"
-msgstr ""
+msgstr "{key} {name}：{what}"
 
-#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, JUMP held while aiming: letting go fires, letting go on the small X beside JUMP cancels), max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_cancel"
 msgid "LET GO TO FIRE, DRAG TO X TO CANCEL"
-msgstr ""
+msgstr "離して発射、Xへドラッグで取消"
 
 #. touch jump button, inside a 38 px circle, max 34px, grows to 48px (the circle grows)
 #. budget: max 34px
@@ -111,211 +105,211 @@ msgctxt "touch.jump"
 msgid "JUMP"
 msgstr "跳ぶ"
 
-#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, 1 line; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, touch, the aim is up: push the joystick that way, then JUMP fires), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch_way"
-msgid "STICK {way}, THEN PRESS {jump}"
-msgstr ""
+msgid "AIM {way}, THEN PRESS {jump}"
+msgstr "{way}に狙って{jump}を押す"
 
-#. ability tutorial line (training maze, aim mode is up), max 192px, 1 line; {way} = coach.way.*, {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (training maze, aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*, {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_way"
 msgid "AIM {way}, THEN {key} TO FIRE"
-msgstr ""
+msgstr "{way}に狙って{key}で発射"
 
-#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, 1 line; {jump} = the JUMP button's word (touch.jump)
-#. budget: max 192px, lines 1
+#. ability tutorial line (touch, the aim is up: the joystick aims, JUMP blinks gold and fires it), max 192px, wraps (HUD.show_training_line), 2 lines; {jump} = the JUMP button's word (touch.jump)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim_touch"
 msgid "AIM WITH THE STICK, THEN PRESS {jump}"
-msgstr ""
+msgstr "スティックで狙って{jump}を押す"
 
-#. ability tutorial line (aim mode is up), max 192px, 1 line; {key} = the leap key (SPACE, A)
-#. budget: max 192px, lines 1
+#. ability tutorial line (aim mode is up), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = the leap key (SPACE, A)
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.aim"
 msgid "AIM, THEN {key} TO FIRE"
-msgstr ""
+msgstr "狙って{key}で発射"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.up"
 msgid "UP"
-msgstr ""
+msgstr "上"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.down"
 msgid "DOWN"
-msgstr ""
+msgstr "下"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.left"
 msgid "LEFT"
-msgstr ""
+msgstr "左"
 
-#. a direction in the ability tutorial's aim line, max 30px
-#. budget: max 30px
+#. a direction in the ability tutorial's aim line, max 54px (the whole aim line must still fit 192px)
+#. budget: max 54px
 #: scripts/ability_coach.gd
 msgctxt "coach.way.right"
 msgid "RIGHT"
-msgstr ""
+msgstr "右"
 
-#. ability tutorial's last line, max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial's last line, max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.done"
 msgid "THAT'S EVERY ABILITY, GOOD LUCK"
-msgstr ""
+msgstr "能力はこれで全部。幸運を"
 
-#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, 1 line
-#. budget: max 192px, lines 1
+#. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
 #: scripts/ability_coach.gd
 msgctxt "coach.for_real"
 msgid "NOW FOR REAL!"
-msgstr ""
+msgstr "さあ、本番だ！"
 
 #. the hub tour's SKIP pod (top right), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ability_coach.gd scripts/hub_tour.gd
 msgctxt "hub.tour.skip"
 msgid "SKIP"
-msgstr ""
+msgstr "スキップ"
 
 #: scripts/achievements.gd
 msgctxt "ach.clear_1"
 msgid "BEAT LEVEL 1"
-msgstr ""
+msgstr "レベル1をクリア"
 
 #. achievement goal, max 270px, 1 line; {n} = 10
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.clear_story"
 msgid "BEAT THE STORY (ALL {n} LEVELS)"
-msgstr ""
+msgstr "ストーリーをクリア（全{n}レベル）"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hard_1"
 msgid "BEAT LEVEL 1 ON HARD"
-msgstr ""
+msgstr "ハードでレベル1をクリア"
 
 #. achievement goal, max 270px, 1 line; {n} = 10
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hard_all"
 msgid "BEAT ALL {n} LEVELS ON HARD"
-msgstr ""
+msgstr "ハードで全{n}レベルをクリア"
 
 #. achievement goal, max 270px, 1 line; {n} = a coin count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.coins"
 msgid "FIND {n} COINS"
-msgstr ""
+msgstr "コインを{n}枚見つける"
 
 #. achievement goal, max 270px, 1 line; {n} = 165
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.coins_all"
 msgid "FIND ALL {n} COINS"
-msgstr ""
+msgstr "コインを全{n}枚見つける"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.gold_1"
 msgid "WIN YOUR FIRST GOLD MEDAL"
-msgstr ""
+msgstr "初めての金メダルを取る"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.gold_n"
 msgid "WIN {n} GOLD MEDALS"
-msgstr ""
+msgstr "金メダルを{n}個取る"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.rand_1"
 msgid "WIN A RANDOM MAZE"
-msgstr ""
+msgstr "ランダム迷路で1回勝つ"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.rand_n"
 msgid "WIN {n} RANDOM MAZES"
-msgstr ""
+msgstr "ランダム迷路で{n}回勝つ"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.daily_1"
 msgid "WIN A DAILY MAZE"
-msgstr ""
+msgstr "デイリー迷路で1回勝つ"
 
 #. achievement goal, max 270px, 1 line; {n} = 7
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.daily_7"
 msgid "WIN THE DAILY MAZE {n} DAYS IN A ROW"
-msgstr ""
+msgstr "デイリー迷路で{n}日連続で勝つ"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.weekly_1"
 msgid "WIN A WEEKLY MAZE"
-msgstr ""
+msgstr "ウィークリー迷路で1回勝つ"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.wheel_1"
 msgid "SPIN THE PRIZE WHEEL"
-msgstr ""
+msgstr "景品ルーレットを回す"
 
 #. achievement goal, max 270px, 1 line; {n} = a count
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.hats_n"
 msgid "OWN {n} HATS"
-msgstr ""
+msgstr "帽子を{n}個手に入れる"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.jelly"
 msgid "WEAR A JELLY SKIN"
-msgstr ""
+msgstr "ゼリースキンを装備する"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.abilities"
 msgid "USE EACH ABILITY ONCE"
-msgstr ""
+msgstr "全部の能力を1回ずつ使う"
 
 #. achievement goal, max 270px, 1 line
 #. budget: max 270px, lines 1
 #: scripts/achievements.gd
 msgctxt "ach.clean_win"
 msgid "WIN A RANDOM MAZE USING NO ABILITY"
-msgstr ""
+msgstr "能力なしでランダム迷路に勝つ"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.wheel.unlock"
 msgid "WIN IT ON THE PRIZE WHEEL"
-msgstr ""
+msgstr "景品ルーレットで当てる"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.unlock"
@@ -375,42 +369,42 @@ msgstr "金箔の紙"
 #: scripts/cosmetics.gd
 msgctxt "paper.cherry"
 msgid "CHERRY PAPER"
-msgstr ""
+msgstr "チェリーの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.tangerine"
 msgid "TANGERINE PAPER"
-msgstr ""
+msgstr "みかんの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.butter"
 msgid "BUTTER PAPER"
-msgstr ""
+msgstr "バターの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.clover"
 msgid "CLOVER PAPER"
-msgstr ""
+msgstr "クローバーの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.cobalt"
 msgid "COBALT PAPER"
-msgstr ""
+msgstr "コバルトの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.plum"
 msgid "PLUM PAPER"
-msgstr ""
+msgstr "プラムの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.bubblegum"
 msgid "BUBBLEGUM PAPER"
-msgstr ""
+msgstr "風船ガムの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.prism"
 msgid "PRISM PAPER"
-msgstr ""
+msgstr "プリズムの紙"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.name"
@@ -460,42 +454,42 @@ msgstr "クリーム色の紙に金のインク"
 #: scripts/cosmetics.gd
 msgctxt "paper.cherry.desc"
 msgid "SHEET, WALLS AND ROUTE IN CHERRY"
-msgstr ""
+msgstr "紙も壁も道もチェリー色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.tangerine.desc"
 msgid "SHEET, WALLS AND ROUTE IN TANGERINE"
-msgstr ""
+msgstr "紙も壁も道もみかん色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.butter.desc"
 msgid "SHEET, WALLS AND ROUTE IN BUTTER"
-msgstr ""
+msgstr "紙も壁も道もバター色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.clover.desc"
 msgid "SHEET, WALLS AND ROUTE IN CLOVER"
-msgstr ""
+msgstr "紙も壁も道もクローバー色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.cobalt.desc"
 msgid "SHEET, WALLS AND ROUTE IN COBALT"
-msgstr ""
+msgstr "紙も壁も道もコバルト色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.plum.desc"
 msgid "SHEET, WALLS AND ROUTE IN PLUM"
-msgstr ""
+msgstr "紙も壁も道もプラム色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.bubblegum.desc"
 msgid "SHEET, WALLS AND ROUTE IN BUBBLEGUM"
-msgstr ""
+msgstr "紙も壁も道も風船ガム色"
 
 #: scripts/cosmetics.gd
 msgctxt "paper.prism.desc"
 msgid "TURNS THROUGH THE COLORS"
-msgstr ""
+msgstr "色が次々に変わる"
 
 #: scripts/cosmetics.gd
 msgctxt "trail.abyss.desc"
@@ -507,28 +501,28 @@ msgstr "暗いネバネバ、かすかな星"
 #: scripts/demo.gd
 msgctxt "demo.try_full_game"
 msgid "TRY THE FULL GAME"
-msgstr ""
+msgstr "製品版を遊ぶ"
 
 #. lock label (demo build) on the hub's randomizer portal / hat wheel prompt when they are left out; max 52px, 1 line
 #. budget: max 52px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.full_game"
 msgid "FULL GAME"
-msgstr ""
+msgstr "製品版"
 
 #. hat wheel status line and hub tour line (demo build: the wheel's hats are used up), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.wheel_full"
 msgid "NO MORE HATS IN THE DEMO"
-msgstr ""
+msgstr "体験版の帽子は全部当てた"
 
 #. hat wheel status line and hub tour line (demo build: the wheel opens after the last demo level), max 192px, 1 line; {level} = the demo's last level (4)
 #. budget: max 192px, lines 1
 #: scripts/demo.gd
 msgctxt "demo.wheel_closed"
 msgid "SPIN FOR PRIZES AFTER LEVEL {level}"
-msgstr ""
+msgstr "レベル{level}の後に景品"
 
 #: scripts/descent.gd
 msgctxt "boon.gulp.name"
@@ -708,21 +702,21 @@ msgstr "降下  地下{floor}階"
 #: scripts/game.gd
 msgctxt "hud.area.preview"
 msgid "FULL GAME PREVIEW"
-msgstr ""
+msgstr "製品版プレビュー"
 
 #. HUD area line, max 296px, 1 line (today's daily maze)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "hud.area.daily"
 msgid "DAILY MAZE"
-msgstr ""
+msgstr "デイリー迷路"
 
 #. HUD area line, max 296px, 1 line; {n} = the weekly's number (this week's maze, the same for everyone)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "hud.area.weekly"
 msgid "WEEKLY #{n}"
-msgstr ""
+msgstr "ウィークリー#{n}"
 
 #: scripts/game.gd
 msgctxt "hud.area.random_hard"
@@ -768,7 +762,7 @@ msgstr "地下{floor}階"
 #: scripts/game.gd
 msgctxt "hud.left_last_maze"
 msgid "LEFT LAST MAZE: ATTEMPT {n}"
-msgstr ""
+msgstr "中断：{n}回目"
 
 #. flash message, max 296px, 1 line; {count} = tickets paid, {floor} = the floor reached
 #. budget: max 296px, lines 1
@@ -796,7 +790,7 @@ msgstr "聖杯を飲みこんだ！"
 #: scripts/game.gd
 msgctxt "result.training_won"
 msgid "THE REAL MAZES ARE UP THERE"
-msgstr ""
+msgstr "本物の迷路はこの上だ"
 
 #. result title, max 296px, 1 line
 #. budget: max 296px, lines 1
@@ -832,56 +826,56 @@ msgstr "シード {code}"
 #: scripts/game.gd
 msgctxt "result.lurker_hits"
 msgid "LURKER HITS {n}"
-msgstr ""
+msgstr "潜む影の攻撃 {n}"
 
 #. result title (the demo's preview maze won; nothing is paid), max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.preview_cleared"
 msgid "PREVIEW CLEARED!"
-msgstr ""
+msgstr "プレビュークリア！"
 
 #. result line, max 296px, 1 line; {n} = the daily's number, {time} = the day's best M:SS.cc, {streak} = days in a row; the spaces are spacing, not words
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily"
 msgid "DAILY #{n}  {time}  STREAK {streak}"
-msgstr ""
+msgstr "デイリー#{n}  {time}  連続{streak}"
 
 #. result line, max 296px, 1 line; {n} = the daily's number, {time} = this run M:SS.cc, {best} = the day's best M:SS.cc
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_best"
 msgid "DAILY #{n}  {time}  BEST {best}"
-msgstr ""
+msgstr "デイリー#{n}  {time}  ベスト {best}"
 
 #. the line COPY puts on the clipboard to paste to friends, 1 line; keep the game's name; {n} = the daily's number, {time} = M:SS.cc, {streak} = days in a row
 #. budget: lines 1
 #: scripts/game.gd
 msgctxt "result.daily_share"
 msgid "Dry Trying DAILY #{n} {time} streak {streak}"
-msgstr ""
+msgstr "DRY TRYING デイリー#{n} {time} 連続{streak}"
 
 #. toast, max 296px, 1 line (the week's one free streak saver covered a missed day)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_saved"
 msgid "STREAK SAVED"
-msgstr ""
+msgstr "連続記録キープ"
 
 #. result line, max 296px, 1 line; {n} = tickets, {days} = the streak
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.daily_bonus"
 msgid "{days} DAY STREAK: +{n} TICKETS"
-msgstr ""
+msgstr "{days}日連続：チケット+{n}"
 
 #. result line, max 296px, 1 line; {name} = a skin name (its pastel version just unlocked)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.new_pastel_skin"
 msgid "NEW PASTEL SKIN: {name}"
-msgstr ""
+msgstr "新パステルスキン：{name}"
 
 #. result line, max 296px, 1 line; {n} = randomizer wins until the next pastel skin or win goal
 #. budget: max 296px, lines 1
@@ -889,7 +883,7 @@ msgstr ""
 msgctxt "result.next_unlock"
 msgid "NEXT UNLOCK IN {n} WIN"
 msgid_plural "NEXT UNLOCK IN {n} WINS"
-msgstr[0] ""
+msgstr[0] "次の景品まであと{n}勝"
 
 #: scripts/game.gd
 msgctxt "result.level_cleared"
@@ -951,14 +945,14 @@ msgstr "メダルコンプ！新スキン：{name}"
 #: scripts/game.gd
 msgctxt "result.time_ghost"
 msgid "TIME {time}  {split} VS GHOST"
-msgstr ""
+msgstr "タイム {time}  ゴースト比 {split}"
 
 #. result line, max 296px, 1 line; {split} = the time against your ghost, e.g. +1.2s (slower) or -0.8s (faster)
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.ghost_split"
 msgid "VS GHOST {split}"
-msgstr ""
+msgstr "ゴースト比 {split}"
 
 #. flash message, max 296px, 1 line each; {name} = a skin name
 #. budget: max 296px, lines 1
@@ -1011,21 +1005,21 @@ msgstr "強化"
 #: scripts/game.gd
 msgctxt "result.choice.map"
 msgid "MAP"
-msgstr ""
+msgstr "地図"
 
 #. result choice buttons, max 62px each, 1 line (YES / NO answer the RELAXED question above them)
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.yes"
 msgid "YES"
-msgstr ""
+msgstr "はい"
 
 #. result choice buttons, max 62px each, 1 line (YES / NO answer the RELAXED question above them)
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.no"
 msgid "NO"
-msgstr ""
+msgstr "いいえ"
 
 #. result choice buttons, max 62px each, 1 line (four share the row: 72 px buttons)
 #. budget: max 62px, lines 1
@@ -1038,41 +1032,41 @@ msgstr "アシスト"
 #: scripts/game.gd
 msgctxt "result.share_board"
 msgid "BOARD #{place}"
-msgstr ""
+msgstr "ボード#{place}"
 
 #. result line, max 296px, 1 line; {place} = 1..5, your place on today's / this week's board of your own times
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.board_place"
 msgid "BOARD PLACE {place}"
-msgstr ""
+msgstr "ボード{place}位"
 
 #. part of the share line COPY puts on the clipboard, plain ASCII; {split} = the time against your ghost, e.g. -0.8s
 #: scripts/game.gd
 msgctxt "result.share_ghost"
 msgid "vs ghost {split}"
-msgstr ""
+msgstr "ゴースト比 {split}"
 
 #. result line, max 296px, 1 line; {n} = the weekly's number, {time} = this run's M:SS.cc
 #. budget: max 296px, lines 1
 #: scripts/game.gd
 msgctxt "result.weekly"
 msgid "WEEKLY #{n}  {time}"
-msgstr ""
+msgstr "ウィークリー#{n}  {time}"
 
 #. the line COPY puts on the clipboard to paste to friends, 1 line; keep the game's name; {n} = the weekly's number, {time} = M:SS.cc
 #. budget: lines 1
 #: scripts/game.gd
 msgctxt "result.weekly_share"
 msgid "Dry Trying WEEKLY #{n} {time}"
-msgstr ""
+msgstr "DRY TRYING ウィークリー#{n} {time}"
 
 #. result choice button after COPY was pressed, max 62px, 1 line
 #. budget: max 62px, lines 1
 #: scripts/game.gd
 msgctxt "result.choice.copied"
 msgid "COPIED"
-msgstr ""
+msgstr "コピーした"
 
 #: scripts/game.gd
 msgctxt "result.choice.hub"
@@ -1084,7 +1078,7 @@ msgstr "拠点へ"
 #: scripts/game.gd
 msgctxt "result.choice.copy"
 msgid "COPY"
-msgstr ""
+msgstr "コピー"
 
 #. result choice buttons, max 62px each, 1 line (four share the row: 72 px buttons)
 #. budget: max 62px, lines 1
@@ -1098,7 +1092,7 @@ msgstr "もう一度"
 #: scripts/game.gd
 msgctxt "result.choice.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "ボード"
 
 #. result choice buttons, max 76px each, grows to 88px (tab_widths: the three alike), 1 line
 #. budget: max 76px, lines 1
@@ -1117,93 +1111,93 @@ msgstr "次のレベル"
 #: scripts/game.gd
 msgctxt "preview.title"
 msgid "FULL GAME PREVIEW"
-msgstr ""
+msgstr "製品版プレビュー"
 
 #: scripts/game.gd
 msgctxt "preview.abilities"
 msgid "EVERY ABILITY UNLOCKED"
-msgstr ""
+msgstr "全能力を解放"
 
 #: scripts/game.gd
 msgctxt "preview.look"
 msgid "A RANDOM LOOK FROM THE FULL GAME"
-msgstr ""
+msgstr "製品版のランダムな見た目"
 
 #. button, max 76px
 #. budget: max 76px
 #: scripts/game.gd
 msgctxt "preview.play"
 msgid "PLAY"
-msgstr ""
+msgstr "プレイ"
 
 #. toast, max 296px, 1 line; the first time a pale copy of your best run races you in a story level
 #. budget: max 296px, lines 1
 #: scripts/ghost_racer.gd
 msgctxt "ghost.intro"
 msgid "A PALE SLIME RACES YOUR BEST RUN"
-msgstr ""
+msgstr "白いスライムが君のベストを再現する"
 
 #: scripts/hats.gd
 msgctxt "dye.cherry"
 msgid "CHERRY"
-msgstr ""
+msgstr "チェリー"
 
 #: scripts/hats.gd
 msgctxt "dye.tangerine"
 msgid "TANGERINE"
-msgstr ""
+msgstr "みかん"
 
 #: scripts/hats.gd
 msgctxt "dye.butter"
 msgid "BUTTER"
-msgstr ""
+msgstr "バター"
 
 #: scripts/hats.gd
 msgctxt "dye.clover"
 msgid "CLOVER"
-msgstr ""
+msgstr "クローバー"
 
 #: scripts/hats.gd
 msgctxt "dye.cobalt"
 msgid "COBALT"
-msgstr ""
+msgstr "コバルト"
 
 #: scripts/hats.gd
 msgctxt "dye.plum"
 msgid "PLUM"
-msgstr ""
+msgstr "プラム"
 
 #: scripts/hats.gd
 msgctxt "dye.bubblegum"
 msgid "BUBBLEGUM"
-msgstr ""
+msgstr "風船ガム"
 
 #: scripts/hats.gd
 msgctxt "dye.midnight"
 msgid "MIDNIGHT"
-msgstr ""
+msgstr "真夜中"
 
 #: scripts/hats.gd
 msgctxt "dye.snow"
 msgid "SNOW"
-msgstr ""
+msgstr "雪"
 
 #: scripts/hats.gd
 msgctxt "dye.prism"
 msgid "PRISM"
-msgstr ""
+msgstr "プリズム"
 
 #: scripts/hats.gd
 msgctxt "dye.rainbow"
 msgid "RAINBOW"
-msgstr ""
+msgstr "虹"
 
 #. a dyeable hat in its own color (no dye), max 64px, 1 line; the SHOP's DYES tiles
 #. budget: max 64px, lines 1
 #: scripts/hats.gd
 msgctxt "dye.original"
 msgid "ORIGINAL"
-msgstr ""
+msgstr "もとの色"
 
 #: scripts/hats.gd
 msgctxt "hat.none"
@@ -1268,12 +1262,12 @@ msgstr "虹色の帽子"
 #: scripts/hats.gd
 msgctxt "hat.raincloud"
 msgid "RAINCLOUD"
-msgstr ""
+msgstr "雨雲"
 
 #: scripts/hats.gd
 msgctxt "hat.raincloud.desc"
 msgid "ITS VERY OWN DRIZZLE"
-msgstr ""
+msgstr "自分専用の小雨つき"
 
 #. station names are prompt-box labels, max 110px, grows to 200px (the prompt box widens, centred), 1 line
 #. budget: max 110px, lines 1
@@ -1313,32 +1307,28 @@ msgid "SETTINGS"
 msgstr "設定"
 
 #: scripts/hub.gd
-#, fuzzy
-#| msgid "HAT WHEEL"
 msgctxt "hub.station.wheel"
 msgid "PRIZE WHEEL"
-msgstr "帽子ルーレット"
+msgstr "景品ルーレット"
 
 #: scripts/hub.gd
-#, fuzzy
-#| msgid "SKINS & HATS"
 msgctxt "hub.station.wardrobe"
 msgid "COSMETICS"
-msgstr "スキンと帽子"
+msgstr "着せかえ"
 
 #. station name / prompt label, max 110px, 1 line; the daily maze (the same maze for everyone today)
 #. budget: max 110px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.station.daily"
 msgid "DAILY MAZE"
-msgstr ""
+msgstr "デイリー迷路"
 
 #. small label over the DAILY sign once today's daily is won, max 60px, 1 line; {h} = whole hours until the next one
 #. budget: max 60px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.daily.next"
 msgid "NEW IN {h}H"
-msgstr ""
+msgstr "あと{h}時間"
 
 #. max 150px each, grows to 280px (the notice widens, centred), 1 line each
 #. budget: max 150px, lines 1
@@ -1385,7 +1375,7 @@ msgstr "戻る"
 #: scripts/hub.gd
 msgctxt "hub.menu.title"
 msgid "MENU"
-msgstr ""
+msgstr "メニュー"
 
 #. hub Esc menu button, max 90px, 1 line; opens the achievements page
 #. settings button (top right corner), max 90px, grows with the text, 1 line; opens the achievements page
@@ -1393,14 +1383,14 @@ msgstr ""
 #: scripts/hub.gd scripts/ui/controls.gd
 msgctxt "hub.menu.achievements"
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "実績"
 
 #. hub Esc menu button, max 90px, 1 line (a longer one widens all three); goes back to the title screen
 #. budget: max 90px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.menu.quit_title"
 msgid "QUIT TO TITLE"
-msgstr ""
+msgstr "タイトルへ戻る"
 
 #: scripts/hub.gd
 msgctxt "hub.portal.title"
@@ -1474,7 +1464,7 @@ msgstr "挑戦終了で賞金の半分"
 #: scripts/hub.gd scripts/ui/demo_end.gd scripts/ui/pause_menu.gd
 msgctxt "demo.wishlist"
 msgid "WISHLIST"
-msgstr ""
+msgstr "ウィッシュリスト"
 
 #. max 200px, grows to 280px (the board widens), 1 line; the spaces are spacing, not words
 #. budget: max 200px, lines 1
@@ -1508,14 +1498,14 @@ msgstr "回転"
 #: scripts/hub.gd
 msgctxt "hub.station.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "記録ボード"
 
 #. prompt label at the DAILY sign, max 110px, 1 line; this week's maze (the same for everyone, all week)
 #. budget: max 110px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.station.weekly"
 msgid "WEEKLY MAZE"
-msgstr ""
+msgstr "ウィークリー迷路"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.locked"
@@ -1527,35 +1517,35 @@ msgstr "ロック中"
 #: scripts/hub.gd
 msgctxt "hub.prompt.weekly_ends_d"
 msgid "#{n}  ENDS IN {d}D"
-msgstr ""
+msgstr "#{n}  残り{d}日"
 
 #. prompt next to the WEEKLY MAZE name, max 130px, 1 line; {n} = this week's weekly number (not played yet), {h} = hours until it ends (1..24)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.weekly_ends_h"
 msgid "#{n}  ENDS IN {h}H"
-msgstr ""
+msgstr "#{n}  残り{h}時間"
 
 #. prompt next to the DAILY MAZE name, max 80px, 1 line (a missed day is covered: winning today keeps the streak)
 #. budget: max 80px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_saved"
 msgid "STREAK SAVED"
-msgstr ""
+msgstr "連続記録キープ"
 
 #. prompt next to the DAILY MAZE name, max 130px, 1 line; {n} = days in a row with a daily win, {m} = minutes until the streak ends (1..59)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_streak_m"
 msgid "STREAK {n}  ENDS IN {m}M"
-msgstr ""
+msgstr "連続{n}  残り{m}分"
 
 #. prompt next to the DAILY MAZE name, max 130px, 1 line; {n} = days in a row with a daily win, {h} = hours until the streak ends (1..24)
 #. budget: max 130px, lines 1
 #: scripts/hub.gd
 msgctxt "hub.prompt.daily_streak"
 msgid "STREAK {n}  ENDS IN {h}H"
-msgstr ""
+msgstr "連続{n}  残り{h}時間"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.best_floor"
@@ -1577,7 +1567,7 @@ msgstr "無料"
 #: scripts/hub.gd
 msgctxt "hub.prompt.demo_clear"
 msgid "CLEAR LEVEL {level}"
-msgstr ""
+msgstr "レベル{level}をクリア"
 
 #: scripts/hub.gd
 msgctxt "hub.prompt.beat_all"
@@ -1589,124 +1579,131 @@ msgstr "全{count}レベルをクリア"
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.after"
 msgid "AFTER THE TOUR"
-msgstr ""
+msgstr "ツアーの後で"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {left} = the left key (A), or LEFT on a pad / touch
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.turn_back"
 msgid "HOLD {left} TO TURN IT BACK"
-msgstr ""
+msgstr "{left}長押しで引き返す"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; the two spaces are spacing (owner, 2026-11-01: no stop between the two parts)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.end"
 msgid "THE WAY UP  WALK IN"
-msgstr ""
+msgstr "上へ進め。飛びこもう"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.story"
 msgid "HOME  IT TURNS, HIT THE WHEEL"
-msgstr ""
+msgstr "我が家。回るよ、車輪をたたいて"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.maps"
 msgid "MAPS OF EVERY LEVEL YOU SMEARED"
-msgstr ""
+msgstr "ネバネバにした全レベルの地図"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.upgrades"
 msgid "COINS GO IN, STRONGER GOO COMES OUT"
-msgstr ""
+msgstr "コインを入れると強いネバネバに"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.quit"
 msgid "THE TRAPDOOR, FOR BEDTIME"
-msgstr ""
+msgstr "落とし戸。おやすみ用"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins"
 msgid "COINS STILL HIDING IN EACH LEVEL"
-msgstr ""
+msgstr "各レベルにまだ隠れているコイン"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line (the training's coin is never saved)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.coins_practice"
 msgid "THE PRACTICE COIN WAS FAKE  SORRY"
-msgstr ""
+msgstr "練習のコインは偽物。ごめんね"
 
 #. hub tour line (demo build: the portal plays the FULL GAME PREVIEW maze) in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_preview"
 msgid "A TASTE OF THE FULL GAME"
-msgstr ""
+msgstr "製品版をちょっと味見"
 
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random"
 msgid "A NEW MAZE EVERY TIME, NO MERCY"
-msgstr ""
+msgstr "毎回新しい迷路、容赦なし"
 
 #. hub tour line (demo build) in the hub prompt box (the use key follows), max 192px, 1 line; {count} = the demo's levels (4)
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_locked_demo"
 msgid "LOCKED: BEAT {count} LEVELS FIRST"
-msgstr ""
+msgstr "ロック中：先に{count}レベルをクリア"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line; {count} = 10
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.random_locked"
 msgid "LOCKED: BEAT ALL {count} LEVELS FIRST"
-msgstr ""
+msgstr "ロック中：先に全{count}レベルをクリア"
+
+#. hub tour line on phones / tablets (SETTINGS has no key rebinding there) in the hub prompt box (the use key follows), max 192px, 1 line
+#. budget: max 192px, lines 1
+#: scripts/hub_tour.gd
+msgctxt "hub.tour.settings_touch"
+msgid "SOUND AND FOG  THE BORING SIGN"
+msgstr "音と霧。退屈な看板"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.settings"
 msgid "SOUND, KEYS, FOG  THE BORING SIGN"
-msgstr ""
+msgstr "音、キー、霧。退屈なやつ"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wheel_free"
 msgid "SPIN FOR PRIZES, THE FIRST IS FREE"
-msgstr ""
+msgstr "回して景品、最初は無料"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wheel"
 msgid "SPIN FOR PRIZES, BRING TICKETS"
-msgstr ""
+msgstr "回して景品、チケット持参で"
 
 #. hub tour line in the hub prompt box (the use key follows), max 192px, 1 line
 #. budget: max 192px, lines 1
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.wardrobe"
 msgid "SKINS, HATS, TRAILS  DRY UP IN STYLE"
-msgstr ""
+msgstr "スキン、帽子、軌跡。おしゃれに乾こう"
 
-#. the stick / joystick held left, max 30px
-#. budget: max 30px
+#. the stick / joystick held left, max 54px (the whole line must still fit 192px)
+#. budget: max 54px
 #: scripts/hub_tour.gd
 msgctxt "hub.tour.left"
 msgid "LEFT"
-msgstr ""
+msgstr "左"
 
 #. HUD pod, max 60px, 1 line; {percent} = extra slime, e.g. 25
 #. budget: max 60px, lines 1
@@ -1754,21 +1751,21 @@ msgstr "{n}回目"
 #: scripts/hud.gd
 msgctxt "hud.pod.attempt_lurkers"
 msgid "ATTEMPT {n} LURKERS"
-msgstr ""
+msgstr "{n}回目 潜む影"
 
 #. HUD attempt pod, line 1 on a NORMAL maze with lurkers (they pay a premium), max 128px; {n} = which try at this maze, {x} = the pay factor, e.g. 1.25
 #. budget: max 128px, lines 1
 #: scripts/hud.gd
 msgctxt "hud.pod.attempt_lurkers_x"
 msgid "ATTEMPT {n} LURKERS X{x}"
-msgstr ""
+msgstr "{n}回目 潜む影X{x}"
 
 #. HUD attempt pod, line 1 on the weekly maze, max 80px; {time} = the maze's par as M:SS, e.g. 1:20
 #. budget: max 80px, lines 1
 #: scripts/hud.gd
 msgctxt "hud.pod.par"
 msgid "PAR {time}"
-msgstr ""
+msgstr "パー {time}"
 
 #. HUD pot pod, line 1, max 80px, grows to 128px (the pod widens under the timer row); {count} = tickets in the pot, {gain} = just added
 #. budget: max 80px, lines 1
@@ -1811,21 +1808,21 @@ msgstr "報酬枠{slot}/{total}"
 #: scripts/hud.gd
 msgctxt "result.tickets_locked"
 msgid "TICKETS: FULL GAME"
-msgstr ""
+msgstr "チケット：製品版"
 
 #. max 296px
 #. budget: max 296px
 #: scripts/hud.gd
 msgctxt "result.relaxed"
 msgid "RELAXED: NO MEDALS, RECORDS OR TICKETS"
-msgstr ""
+msgstr "のんびり：メダル・記録・チケットなし"
 
 #. result reward line, max 296px; asked on a dry-up, answered by the YES / NO buttons below
 #. budget: max 296px
 #: scripts/hud.gd
 msgctxt "result.calm_offer"
 msgid "RELAXED? MORE SLIME, NO MEDALS OR TICKETS"
-msgstr ""
+msgstr "のんびり？スライム増量、メダルとチケットなし"
 
 #. result reward line, max 296px; wraps onto 2 lines past that (broken at a space), lines 2; {percent} = extra slime, e.g. 25
 #. budget: max 296px, lines 2
@@ -1839,7 +1836,7 @@ msgstr "アシスト：スライム+{percent}%、メダル・チケットなし"
 #: scripts/hud.gd
 msgctxt "result.upgrade_hint"
 msgid "+{percent}% SLIME FOR {cost} COINS"
-msgstr ""
+msgstr "コイン{cost}枚でスライム+{percent}%"
 
 #. max 296px
 #. budget: max 296px
@@ -1947,8 +1944,6 @@ msgstr "- {name} -"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_01.gd
-#, fuzzy
-#| msgid "SPLAT. IT IS DAMP. UP IS THAT WAY."
 msgctxt "story.level_1"
 msgid "SPLAT  IT IS DAMP, UP IS THAT WAY"
 msgstr "ベチャッ。じめじめしてる。上はあっちだ。"
@@ -1956,8 +1951,6 @@ msgstr "ベチャッ。じめじめしてる。上はあっちだ。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_02.gd
-#, fuzzy
-#| msgid "THE MINERS LEFT IN A HURRY. SO WOULD YOU."
 msgctxt "story.level_2"
 msgid "THE MINERS LEFT IN A HURRY  SO WOULD YOU"
 msgstr "鉱夫たちは急いで逃げた。気持ちはわかる。"
@@ -1965,8 +1958,6 @@ msgstr "鉱夫たちは急いで逃げた。気持ちはわかる。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_03.gd
-#, fuzzy
-#| msgid "SOMEONE SWEPT THE SAND. NOT RECENTLY."
 msgctxt "story.level_3"
 msgid "SOMEONE SWEPT THE SAND  NOT RECENTLY"
 msgstr "誰かが砂を掃いた。最近ではない。"
@@ -1974,8 +1965,6 @@ msgstr "誰かが砂を掃いた。最近ではない。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_04.gd
-#, fuzzy
-#| msgid "NOT TECHNICALLY SWIMMING. STILL NOT DRY."
 msgctxt "story.level_4"
 msgid "NOT TECHNICALLY SWIMMING, STILL NOT DRY"
 msgstr "泳いではいない。厳密には。でも乾いてもいない。"
@@ -1983,8 +1972,6 @@ msgstr "泳いではいない。厳密には。でも乾いてもいない。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_05.gd
-#, fuzzy
-#| msgid "A SLIME IN SLIME. NOBODY WILL NOTICE."
 msgctxt "story.level_5"
 msgid "A SLIME IN SLIME, NOBODY WILL NOTICE"
 msgstr "ヘドロの中のスライム。誰も気づかない。"
@@ -1992,8 +1979,6 @@ msgstr "ヘドロの中のスライム。誰も気づかない。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_06.gd
-#, fuzzy
-#| msgid "THE RESIDENTS ARE QUIET. SUSPICIOUSLY."
 msgctxt "story.level_6"
 msgid "THE RESIDENTS ARE QUIET  SUSPICIOUSLY"
 msgstr "住人たちは静かだ。怪しいほどに。"
@@ -2001,8 +1986,6 @@ msgstr "住人たちは静かだ。怪しいほどに。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_07.gd
-#, fuzzy
-#| msgid "COLDER NOW. SLIME DOES NOT SHIVER. IT JIGGLES."
 msgctxt "story.level_7"
 msgid "COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES"
 msgstr "寒くなってきた。スライムは震えない。プルプルする。"
@@ -2010,8 +1993,6 @@ msgstr "寒くなってきた。スライムは震えない。プルプルする
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_08.gd
-#, fuzzy
-#| msgid "A CELL FOR THE FORGOTTEN. YOU ARE UNFORGETTABLE."
 msgctxt "story.level_8"
 msgid "A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE"
 msgstr "忘れられた者の牢屋。でも君は忘れがたい。"
@@ -2019,8 +2000,6 @@ msgstr "忘れられた者の牢屋。でも君は忘れがたい。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_09.gd
-#, fuzzy
-#| msgid "SO SHINY. DAYLIGHT MUST BE CLOSE."
 msgctxt "story.level_9"
 msgid "SO SHINY, DAYLIGHT MUST BE CLOSE"
 msgstr "キラキラだ。外の光は近いはず。"
@@ -2028,8 +2007,6 @@ msgstr "キラキラだ。外の光は近いはず。"
 #. joke under the level name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/level_data/level_10.gd
-#, fuzzy
-#| msgid "HOT. THE WAY OUT IS THE CRATER. RUN."
 msgctxt "story.level_10"
 msgid "HOT  THE WAY OUT IS THE CRATER, RUN"
 msgstr "熱い。出口は火口だ。走れ。"
@@ -2040,6 +2017,8 @@ msgstr "熱い。出口は火口だ。走れ。"
 msgctxt "notice.save_newer"
 msgid "NEWER SAVE KEPT: PROGRESS NOT SAVED"
 msgstr ""
+"新しいセーブを残した：\n"
+"進行は保存されない"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
@@ -2047,13 +2026,15 @@ msgstr ""
 msgctxt "notice.save_damaged"
 msgid "SAVE WAS DAMAGED: A BACKUP WAS KEPT"
 msgstr ""
+"セーブが破損：\n"
+"バックアップを1つ残した"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "notice.demo_unsaved"
 msgid "DEMO: PROGRESS NOT SAVED"
-msgstr ""
+msgstr "体験版：進行は保存されない"
 
 #. toast, max 296px, 2 lines
 #. budget: max 296px, lines 2
@@ -2061,48 +2042,50 @@ msgstr ""
 msgctxt "notice.save_failed"
 msgid "SAVE FAILED: COPY YOUR SAVE CODE IN SETTINGS"
 msgstr ""
+"保存に失敗：\n"
+"設定でセーブコードをコピーして"
 
 #. unlock toast with a reward, max 296px, 2 lines; {goal} = the goal text, {name} = the cosmetic won (e.g. NIGHT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast_reward"
 msgid "ACHIEVEMENT: {goal}  REWARD: {name}"
-msgstr ""
+msgstr "実績：{goal}  ごほうび：{name}"
 
 #. unlock toast, max 296px, 2 lines; {goal} = the achievement's goal text (e.g. BEAT LEVEL 1)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.toast"
 msgid "ACHIEVEMENT: {goal}"
-msgstr ""
+msgstr "実績：{goal}"
 
 #. toast, max 296px, 2 lines; {name} = the cosmetic a goal already met just granted (e.g. NIGHT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.reward_late"
 msgid "NEW REWARD: {name}"
-msgstr ""
+msgstr "新しいごほうび：{name}"
 
 #. toast, max 296px, 2 lines; {medals} = the medal count reached, {n} = tickets (one wheel spin)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.medal_reward"
 msgid "{medals} MEDALS: +{n} TICKETS"
-msgstr ""
+msgstr "メダル{medals}個：チケット+{n}"
 
 #. toast, max 296px, 2 lines; {medals} = the medal count reached, {name} = the cosmetic won (e.g. BLUEPRINT PAPER)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.medal_cosmetic"
 msgid "{medals} MEDALS: {name}"
-msgstr ""
+msgstr "メダル{medals}個：{name}"
 
 #. toast, max 296px, 2 lines; {n} = how many goal and medal rewards were granted at once (2 or more)
 #. budget: max 296px, lines 2
 #: scripts/progress.gd
 msgctxt "ach.reward_late_many"
 msgid "{n} NEW REWARDS FOR YOUR GOALS"
-msgstr ""
+msgstr "目標達成のごほうびが{n}個"
 
 #: scripts/skins.gd
 msgctxt "skin.custom"
@@ -2225,63 +2208,63 @@ msgstr "暗黒ダンジョン"
 #: scripts/training.gd
 msgctxt "training.name"
 msgid "SPLASHDOWN"
-msgstr ""
+msgstr "ポチャン"
 
 #. joke under the training maze's name, one line, max 296px. Keep it funny, not literal.
 #. budget: max 296px
 #: scripts/training.gd
 msgctxt "training.line"
 msgid "ROCK BOTTOM, NICE LANDING"
-msgstr ""
+msgstr "底に着いた。ナイス着地。"
 
-#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), 1 line; the coin is up the maze from the start
-#. budget: max 184px, lines 1
+#. training direction line (HUD pod, bottom centre), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the coin is up the maze from the start
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_ahead"
 msgid "A COIN IS UP AHEAD, GRAB IT!"
-msgstr ""
+msgstr "先にコインがある、取ろう！"
 
-#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training direction line at the fork (the coin's dead end goes up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_up"
 msgid "GO UP AND GRAB THE COIN!"
-msgstr ""
+msgstr "上に行ってコインを取ろう！"
 
-#. training line after the first coin, max 184px (its pod: 192), 1 line; the hub = the round room the player goes to next
-#. budget: max 184px, lines 1
+#. training line after the first coin, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the hub = the round room the player goes to next
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.coin_use"
 msgid "COINS BUY UPGRADES IN THE HUB"
-msgstr ""
+msgstr "コインは拠点で強化に使える"
 
-#. training line after drying up once, max 184px (its pod: 192), 1 line; the golden chalice is the maze's exit
-#. budget: max 184px, lines 1
+#. training line after drying up once, max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; the golden chalice is the maze's exit
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice"
 msgid "FIND THE CHALICE TO GET OUT!"
-msgstr ""
+msgstr "聖杯を見つけて脱出だ！"
 
-#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIME SNIPER lesson (the shot lit up the coin's dead end, straight up), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_rifle"
 msgid "THE COIN IS UP THERE, GRAB IT"
-msgstr ""
+msgstr "コインはこの上だ、取ろう"
 
-#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), 1 line; UP = the up direction
-#. budget: max 184px, lines 1
+#. training line after the GOO GRENADE lesson (the bomb showed the way down is a dead end), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines; UP = the up direction
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.after_splat"
 msgid "DEAD END DOWN THERE, GO UP"
-msgstr ""
+msgstr "下は行き止まり、上へ行こう"
 
-#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), 1 line
-#. budget: max 184px, lines 1
+#. training line after the SLIMAKAZE / SLIME SENSE lessons (the splat lit up the golden chalice, the exit, nearby), max 184px (its pod: 192), wraps (HUD.show_training_line), 2 lines
+#. budget: max 184px, lines 2
 #: scripts/training.gd
 msgctxt "training.chalice_near"
 msgid "THE CHALICE IS CLOSE, GO GET IT"
-msgstr ""
+msgstr "聖杯はすぐそこ、取ろう"
 
 #. tutorial keycap on touch screens, max 27px (a 29 px drawn key), grows to 60px (the key widens), 1 line
 #. budget: max 27px, lines 1
@@ -2295,55 +2278,55 @@ msgstr "跳ぶ"
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.header_done"
 msgid "MEDALS {n} / ALL MEDAL REWARDS WON"
-msgstr ""
+msgstr "メダル{n} / メダルのごほうびは全部獲得"
 
 #. ACHIEVEMENTS page header, max 296px, 1 line; {n} = medals earned (any tier, normal + hard), {name} = the next milestone's cosmetic, {next} = its medal count
 #. budget: max 296px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.header_next"
 msgid "MEDALS {n} / NEXT: {name} AT {next}"
-msgstr ""
+msgstr "メダル{n} / 次：{next}個で{name}"
 
 #. page title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.title"
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "実績"
 
 #. button, max 70px, 1 line; shows the next page of achievements (wraps to the first)
 #. budget: max 70px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.next"
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "次"
 
 #. ACHIEVEMENTS page, the reward road's label (randomizer wins), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.road"
 msgid "WINS"
-msgstr ""
+msgstr "勝利"
 
 #. ACHIEVEMENTS page, a goal's reward line, max 200px, 1 line; {name} = the cosmetic it grants (e.g. NIGHT PAPER)
 #. budget: max 200px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.reward"
 msgid "REWARD: {name}"
-msgstr ""
+msgstr "ごほうび：{name}"
 
 #. ACHIEVEMENTS page footer, max 150px, 1 line; {page} / {pages} = this page and the page count, {n} / {total} = unlocked and all goals
 #. budget: max 150px, lines 1
 #: scripts/ui/achievements_screen.gd
 msgctxt "ach.count"
 msgid "{n}/{total}  PAGE {page}/{pages}"
-msgstr ""
+msgstr "{n}/{total}  {page}/{pages}ページ"
 
 #. boards row, month-day of a time you set; {m} = month 1-12, {d} = day 1-31; 8 chars at most
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.date"
 msgid "{m}-{d}"
-msgstr ""
+msgstr "{m}/{d}"
 
 #. boards button, max 70px, 1 line; SHOW GHOST ON = the ghost of your best run (a translucent slime racing you) is shown
 #. boards button, max 70px, 1 line; the ghost is hidden (your runs are still recorded)
@@ -2351,7 +2334,7 @@ msgstr ""
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.ghost_on"
 msgid "SHOW GHOST"
-msgstr ""
+msgstr "ゴースト オン"
 
 #. boards button, max 70px, 1 line; SHOW GHOST ON = the ghost of your best run (a translucent slime racing you) is shown
 #. boards button, max 70px, 1 line; the ghost is hidden (your runs are still recorded)
@@ -2359,63 +2342,63 @@ msgstr ""
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.ghost_off"
 msgid "NO GHOST"
-msgstr ""
+msgstr "ゴースト オフ"
 
 #. page title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.title"
 msgid "BOARDS"
-msgstr ""
+msgstr "記録ボード"
 
 #. boards column header, max 140px, 1 line; {n} = today's daily number
 #. budget: max 140px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.daily"
 msgid "DAILY #{n}"
-msgstr ""
+msgstr "デイリー#{n}"
 
 #. boards column header, max 148px, 1 line; {n} = this week's weekly number, {d} = days left in the week incl. today (1..7)
 #. budget: max 148px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.weekly_ends"
 msgid "WEEKLY #{n}  ENDS IN {d}D"
-msgstr ""
+msgstr "ウィークリー#{n}  残り{d}日"
 
 #. boards page when no time is kept yet, max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.empty"
 msgid "YOUR BEST TIMES LIVE HERE  PLAY DAILY TO START"
-msgstr ""
+msgstr "ベストタイムはここに並ぶ。まずデイリーを遊ぼう"
 
 #. boards page note under the hint, max 296px, 1 line; the daily and the weekly end at 00:00 UTC (all players share the clock)
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.resets"
 msgid "RESETS 00:00 UTC"
-msgstr ""
+msgstr "00:00 UTCにリセット"
 
 #. boards footer, max 296px, 1 line; {time} = your best daily time ever (M:SS.cc, or a dash)
 #. budget: max 296px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.best"
 msgid "BEST DAILY {time}"
-msgstr ""
+msgstr "デイリーのベスト {time}"
 
 #. boards button, max 70px, 1 line; starts today's daily maze
 #. budget: max 70px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.play_daily"
 msgid "PLAY DAILY"
-msgstr ""
+msgstr "デイリー"
 
 #. boards button, max 80px, 1 line; starts this week's weekly maze
 #. budget: max 80px, lines 1
 #: scripts/ui/boards_screen.gd
 msgctxt "boards.play_weekly"
 msgid "PLAY WEEKLY"
-msgstr ""
+msgstr "ウィークリー"
 
 #. status line in the SAVE CODE panel, max 260px; the panel grows to 296px, then wraps onto 2 lines, lines 2
 #. budget: max 260px, lines 2
@@ -2445,8 +2428,6 @@ msgctxt "settings.title"
 msgid "SETTINGS"
 msgstr "設定"
 
-#. column headings, max 120px, 1 line
-#. budget: max 120px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.options"
 msgid "OPTIONS"
@@ -2463,7 +2444,7 @@ msgstr "その他"
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.hint"
 msgid "RELAXED: MORE SLIME, NO MEDALS OR TICKETS"
-msgstr ""
+msgstr "のんびり：スライム増量、メダルとチケットなし"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.controls"
@@ -2487,26 +2468,26 @@ msgstr "データ消去"
 #: scripts/ui/controls.gd
 msgctxt "settings.training"
 msgid "TRAINING"
-msgstr ""
+msgstr "練習"
 
 #. bottom-row button, grows with the text (max 120px), 1 line; the two states are whole strings
 #. budget: max 120px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.level_music.on"
 msgid "LEVEL MUSIC: ON"
-msgstr ""
+msgstr "レベルBGM：オン"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.level_music.off"
 msgid "LEVEL MUSIC: OFF"
-msgstr ""
+msgstr "レベルBGM：オフ"
 
 #. settings button (bottom row, right of BACK), max 56px, grows with the text, 1 line; opens the boards page
 #. budget: max 56px, lines 1
 #: scripts/ui/controls.gd
 msgctxt "settings.boards"
 msgid "BOARDS"
-msgstr ""
+msgstr "ボード"
 
 #. panel title, max 270px, 16 px font; grows to 296px, steps down to 8 px past that
 #. budget: max 270px
@@ -2559,11 +2540,9 @@ msgstr "閉じる"
 
 #. browser dialog, mixed case, any width
 #: scripts/ui/controls.gd
-#, fuzzy
-#| msgid "Paste your Slime Time save code:"
 msgctxt "savecode.prompt_paste"
 msgid "Paste your Dry Trying save code:"
-msgstr "Slime Timeのセーブコードを貼り付けてください："
+msgstr "Dry Tryingのセーブコードを貼り付けてください："
 
 #: scripts/ui/controls.gd
 msgctxt "savecode.click_box"
@@ -2586,11 +2565,9 @@ msgstr "貼り付けた - ロードを押して"
 
 #. browser dialog, mixed case, any width
 #: scripts/ui/controls.gd
-#, fuzzy
-#| msgid "Copy your Slime Time save code:"
 msgctxt "savecode.prompt_copy"
 msgid "Copy your Dry Trying save code:"
-msgstr "Slime Timeのセーブコードをコピーしてください："
+msgstr "Dry Tryingのセーブコードをコピーしてください："
 
 #. status line, max 260px; the panel grows to 296px, then wraps onto 2 lines, lines 2
 #. budget: max 260px, lines 2
@@ -2654,7 +2631,7 @@ msgstr "全画面：オフ"
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.hint"
 msgid "LURKERS IN RANDOM MAZES (HARD: ALWAYS)"
-msgstr ""
+msgstr "ランダム迷路に潜む影（ハードは常に出現）"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.motion.less"
@@ -2669,32 +2646,32 @@ msgstr "動き：フル"
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.on"
 msgid "RELAXED: ON"
-msgstr ""
+msgstr "のんびり：オン"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.relaxed.off"
 msgid "RELAXED: OFF"
-msgstr ""
+msgstr "のんびり：オフ"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.on"
 msgid "LURKERS: ON"
-msgstr ""
+msgstr "潜む影：オン"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.lurkers.off"
 msgid "LURKERS: OFF"
-msgstr ""
+msgstr "潜む影：オフ"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.vibration.on"
 msgid "VIBRATION: ON"
-msgstr ""
+msgstr "振動：オン"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.vibration.off"
 msgid "VIBRATION: OFF"
-msgstr ""
+msgstr "振動：オフ"
 
 #: scripts/ui/controls.gd
 msgctxt "settings.fog.dark"
@@ -2726,77 +2703,77 @@ msgstr "サウンド：オフ"
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.random"
 msgid "THE FULL GAME ADDS ENDLESS MAZES AND THE SHOP"
-msgstr ""
+msgstr "製品版には無限の迷路とお店がある"
 
 #. demo end screen, line under the title (the story's voice: the slime climbs to daylight), max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.line"
 msgid "THE WAY OUT IS STILL UP THERE"
-msgstr ""
+msgstr "出口はまだこの上だ"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = story areas past the demo (6, web 7)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.more_areas"
 msgid "{count} MORE AREAS"
-msgstr ""
+msgstr "あと{count}エリア"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = hard levels past the demo (9)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.hard"
 msgid "{count} MORE HARD LEVELS"
-msgstr ""
+msgstr "ハードがあと{count}レベル"
 
 #. demo end screen teaser card, max 168px, 1 line (the SHOP: hat dyes, goo trails, map papers)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.shop"
 msgid "THE SHOP: TRAILS AND PAPERS"
-msgstr ""
+msgstr "お店：軌跡と紙"
 
 #. demo end screen teaser card, max 168px, 1 line; {count} = abilities the demo lacks (2, web 3)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.abilities"
 msgid "{count} MORE ABILITIES"
-msgstr ""
+msgstr "能力があと{count}個"
 
 #. demo end screen teaser card, max 168px, 1 line (the last area: the story's voice)
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.out"
 msgid "THE WAY OUT, MAYBE"
-msgstr ""
+msgstr "出口、たぶん"
 
 #. demo end screen title, max 296px, 16 px font
 #. budget: max 296px
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.title"
 msgid "END OF THE DEMO"
-msgstr ""
+msgstr "体験版はここまで"
 
 #. demo end screen, under the teaser cards (the demo's random mazes open after its last level; RANDOMIZER = the hub station's name), max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.end.try_random"
 msgid "NOW TRY THE RANDOMIZER IN THE HUB"
-msgstr ""
+msgstr "次は拠点のランダマイザーを試そう"
 
 #. demo end screen button, back to the hub; max 80px, 1 line
 #. budget: max 80px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.keep_playing"
 msgid "KEEP PLAYING"
-msgstr ""
+msgstr "続けて遊ぶ"
 
 #. demo end screen teaser card, {level} = a story level number; max 168px, 1 line
 #. budget: max 168px, lines 1
 #: scripts/ui/demo_end.gd
 msgctxt "demo.teaser.level"
 msgid "LEVEL {level} - FULL GAME"
-msgstr ""
+msgstr "レベル{level} - 製品版"
 
 #: scripts/ui/descent_card.gd
 msgctxt "descent.pick_one"
@@ -2943,11 +2920,9 @@ msgid "FLOOR {floor} BONUS +{count}"
 msgstr "地下{floor}階ボーナス+{count}"
 
 #: scripts/ui/hat_wheel.gd
-#, fuzzy
-#| msgid "HAT WHEEL"
 msgctxt "wheel.title"
 msgid "PRIZE WHEEL"
-msgstr "帽子ルーレット"
+msgstr "景品ルーレット"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.tab.wheel"
@@ -2965,11 +2940,9 @@ msgid "SPIN"
 msgstr "回す"
 
 #: scripts/ui/hat_wheel.gd
-#, fuzzy
-#| msgid "EVERY HAT WON! NEW LOOKS IN THE SHOP"
 msgctxt "wheel.all_won"
 msgid "EVERY PRIZE WON! NEW LOOKS IN THE SHOP"
-msgstr "帽子コンプ！お店に新商品"
+msgstr "景品コンプ！お店に新商品"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.won"
@@ -2986,7 +2959,7 @@ msgstr "ルーレットは休憩中"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.key_to_spin"
 msgid "{key} TO SPIN"
-msgstr ""
+msgstr "{key}で回す"
 
 #. the top line of the prize wheel, {count} = prizes still on the wheel; max 200px, 1 line
 #. budget: max 200px, lines 1
@@ -2994,7 +2967,7 @@ msgstr ""
 msgctxt "wheel.prizes_left"
 msgid "{count} PRIZE TO WIN"
 msgid_plural "{count} PRIZES TO WIN"
-msgstr[0] ""
+msgstr[0] "当たる景品はあと{count}個"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.spin_free"
@@ -3011,57 +2984,57 @@ msgstr "回す  {cost}"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.rare"
 msgid "RARE"
-msgstr ""
+msgstr "レア"
 
 #. the odds legend beside the wheel, 3 lines of max 76px: the tier, {chance} = a percent
 #. budget: max 76px, lines 3
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.common"
 msgid "COMMON"
-msgstr ""
+msgstr "ノーマル"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.chance"
 msgid "{chance}% EACH"
-msgstr ""
+msgstr "各{chance}%"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.legend.left"
 msgid "{count} LEFT"
 msgid_plural "{count} LEFT"
-msgstr[0] ""
+msgstr[0] "残り{count}"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.count"
 msgid "WON PRIZES LEAVE THE WHEEL"
-msgstr ""
+msgstr "当てた景品はルーレットから消える"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.common"
 msgid "GEMS ARE COMMON PRIZES"
-msgstr ""
+msgstr "宝石はノーマル景品"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.rare"
 msgid "STARS ARE RARE PRIZES"
-msgstr ""
+msgstr "星はレア景品"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.spin"
 msgid "YOUR FIRST SPIN IS FREE"
-msgstr ""
+msgstr "最初の1回は無料"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.coach.pointer"
 msgid "THE POINTER PICKS YOUR PRIZE"
-msgstr ""
+msgstr "針が景品を選ぶ"
 
 #. max 44px, grows to 56px (tab_widths: the three alike), 1 line; hat dyes (colors)
 #. budget: max 44px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.section.dyes"
 msgid "DYES"
-msgstr ""
+msgstr "染料"
 
 #. max 44px, grows to 56px (tab_widths: the three alike), 1 line
 #. budget: max 44px, lines 1
@@ -3097,35 +3070,35 @@ msgstr "無料"
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dyes_empty"
 msgid "NO HATS TO DYE YET"
-msgstr ""
+msgstr "染める帽子がまだない"
 
 #. SHOP status lines (DYES with no dyeable hat yet), max 240px each, 1 line each
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dyes_win"
 msgid "WIN ONE ON THE WHEEL, THEN DYE IT HERE"
-msgstr ""
+msgstr "ルーレットで当てて、ここで染めよう"
 
 #. SHOP status line (demo build), max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.demo_shop"
 msgid "THE SHOP OPENS IN THE FULL GAME"
-msgstr ""
+msgstr "お店は製品版で開店"
 
 #. SHOP status line (DYES: a hat not won yet), max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dye_locked"
 msgid "WIN IT ON THE PRIZE WHEEL"
-msgstr ""
+msgstr "景品ルーレットで当てる"
 
 #. SHOP status line (DYES: a dyeable hat's tile), max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.pick_dye"
 msgid "PRESS TO PICK ITS COLOR"
-msgstr ""
+msgstr "押して色を選ぶ"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.wear"
@@ -3158,14 +3131,14 @@ msgstr "押して外す"
 #: scripts/ui/hat_wheel.gd scripts/ui/skins_screen.gd
 msgctxt "wheel.dye_title"
 msgid "{hat} - {dye}"
-msgstr ""
+msgstr "{hat} - {dye}"
 
 #. the buy confirm's name for a hat dye, e.g. BUY TEAL DYE?; max 120px with BUY ...?
 #. budget: max 120px
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.dye_name"
 msgid "{dye} DYE"
-msgstr ""
+msgstr "染料：{dye}"
 
 #: scripts/ui/hat_wheel.gd
 msgctxt "wheel.confirm"
@@ -3208,18 +3181,14 @@ msgid "INTERACT (HUB)"
 msgstr "調べる（拠点）"
 
 #: scripts/ui/key_controls.gd
-#, fuzzy
-#| msgid "SLIME RIFLE"
 msgctxt "keys.ability_rifle"
 msgid "SLIME SNIPER"
-msgstr "スライムライフル"
+msgstr "スライムスナイパー"
 
 #: scripts/ui/key_controls.gd
-#, fuzzy
-#| msgid "SLIME SPLAT"
 msgctxt "keys.ability_splat"
 msgid "GOO GRENADE"
-msgstr "スライムボム"
+msgstr "ネバネバグレネード"
 
 #: scripts/ui/key_controls.gd
 msgctxt "keys.ability_kaze"
@@ -3229,7 +3198,7 @@ msgstr "スライマカゼ"
 #: scripts/ui/key_controls.gd
 msgctxt "keys.ability_sense"
 msgid "SLIME SENSE"
-msgstr ""
+msgstr "スライムセンス"
 
 #. max 296px, 16 px font
 #. budget: max 296px
@@ -3289,7 +3258,7 @@ msgstr "言語"
 #: scripts/ui/level_select.gd
 msgctxt "levels.demo_hard.1"
 msgid "BEAT A LEVEL ON HARD FOR ITS JELLY SKIN"
-msgstr ""
+msgstr "ハードでレベルをクリアするとゼリースキン"
 
 #: scripts/ui/level_select.gd
 msgctxt "levels.info_normal.1"
@@ -3400,14 +3369,14 @@ msgstr "新シード"
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_training"
 msgid "SKIP TRAINING"
-msgstr ""
+msgstr "練習をスキップ"
 
 #. pause menu button, max 92px, 1 line (the first training run: skips the training maze and the hub tour)
 #. budget: max 92px, lines 1
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_tutorial"
 msgid "SKIP TUTORIAL"
-msgstr ""
+msgstr "説明をスキップ"
 
 #. max 300px, 1 line, under the panel
 #. budget: max 300px, lines 1
@@ -3435,21 +3404,21 @@ msgstr "シード {code}"
 #: scripts/ui/pause_menu.gd
 msgctxt "pause.skip_sure"
 msgid "SURE? AGAIN"
-msgstr ""
+msgstr "本当に？もう一度"
 
 #. random maze map view title, max 296px, 1 line
 #. budget: max 296px, lines 1
 #: scripts/ui/random_map_view.gd
 msgctxt "random_map.title"
 msgid "THIS MAZE SO FAR"
-msgstr ""
+msgstr "この迷路のここまで"
 
 #. random maze map view line, max 296px, 1 line; {percent} = share of the maze explored
 #. budget: max 296px, lines 1
 #: scripts/ui/random_map_view.gd
 msgctxt "random_map.explored"
 msgid "{percent}% EXPLORED"
-msgstr ""
+msgstr "探索{percent}%"
 
 #. title max 150px; buttons max 96px, 1 line each
 #. budget: max 150px, lines 1
@@ -3474,11 +3443,9 @@ msgid "ROTATE YOUR DEVICE"
 msgstr "端末を横にしてね"
 
 #: scripts/ui/rotate_hint.gd
-#, fuzzy
-#| msgid "SLIME TIME IS PLAYED SIDEWAYS"
 msgctxt "rotate.body"
 msgid "DRY TRYING IS PLAYED SIDEWAYS"
-msgstr "SLIME TIMEは横画面で遊ぶゲーム"
+msgstr "DRY TRYINGは横画面で遊ぶゲーム"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_jelly"
@@ -3488,24 +3455,22 @@ msgstr "ゼリースキンはハードモードで解放"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_hats"
 msgid "WIN HATS ON THE PRIZE WHEEL IN THE HUB"
-msgstr "帽子は拠点の帽子ルーレットで当てよう"
+msgstr "帽子は拠点の景品ルーレットで当てよう"
 
 #: scripts/ui/skins_screen.gd
-#, fuzzy
-#| msgid "BUY OR WIN TRAILS AT THE PRIZE WHEEL"
 msgctxt "skins.rule_trails"
 msgid "WIN TRAILS AT THE PRIZE WHEEL"
-msgstr "軌跡は帽子ルーレットのお店で買おう"
+msgstr "軌跡は景品ルーレットで当てる"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_papers"
 msgid "BUY MAP PAPERS IN THE PRIZE WHEEL'S SHOP"
-msgstr ""
+msgstr "地図の紙は景品ルーレットのお店で買う"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_hub"
 msgid "THE HUB TAKES THIS COLOR"
-msgstr ""
+msgstr "拠点がこの色に変わる"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.rule_skins"
@@ -3525,12 +3490,12 @@ msgstr "軌跡"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_papers"
 msgid "PAPERS"
-msgstr ""
+msgstr "紙"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_hub"
 msgid "HUB"
-msgstr ""
+msgstr "拠点"
 
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.page_skins"
@@ -3542,42 +3507,42 @@ msgstr "スキン"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hat_color"
 msgid "COLOR"
-msgstr ""
+msgstr "色"
 
 #. wardrobe dice toggle on the status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.random_look_on"
 msgid "RANDOM LOOK: ON"
-msgstr ""
+msgstr "ランダムな見た目：オン"
 
 #. wardrobe dice toggle on the status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.random_look_off"
 msgid "RANDOM LOOK: OFF"
-msgstr ""
+msgstr "ランダムな見た目：オフ"
 
 #. wardrobe HUB page tile (the hub follows the worn skin), max 32px, 1 line
 #. budget: max 32px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hub_auto"
 msgid "AUTO"
-msgstr ""
+msgstr "自動"
 
 #. wardrobe HUB page status, max 240px, 1 line
 #. budget: max 240px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.hub_auto_line"
 msgid "AUTO - YOUR SKIN'S COLOR"
-msgstr ""
+msgstr "自動 - スキンの色"
 
 #. wardrobe HUB page status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.locked_hub"
 msgid "{name} - UNLOCK THIS SKIN FIRST"
-msgstr ""
+msgstr "{name} - 先にこのスキンを解放"
 
 #. {name} = the hat's, trail's or paper's name; status line, max 300px, 1 line. The two spaces are spacing.
 #. budget: max 300px, lines 1
@@ -3607,14 +3572,14 @@ msgstr[0] "{name} - お店で{price}枚"
 msgctxt "skins.locked_pastel"
 msgid "PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count})"
 msgid_plural "PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count})"
-msgstr[0] ""
+msgstr[0] "パステルはロック中 - ランダム迷路で{count}勝（{have}/{count}）"
 
 #. status line (demo build), max 300px, 1 line; {name} = a skin name
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.demo_locked"
 msgid "{name} - IN THE FULL GAME"
-msgstr ""
+msgstr "{name} - 製品版で登場"
 
 #. {count} = medals needed (30), {have}/{count} = progress; status line, max 312px (EDGE to EDGE, centred), 1 line
 #. budget: max 312px, lines 1
@@ -3666,14 +3631,14 @@ msgstr "{name} （選択中）"
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.pastel.on"
 msgid "PASTEL: ON"
-msgstr ""
+msgstr "パステル：オン"
 
 #. max 72px (the button grows from 64 to fit), 1 line; the two states are whole strings
 #. budget: max 72px, lines 1
 #: scripts/ui/skins_screen.gd
 msgctxt "skins.pastel.off"
 msgid "PASTEL: OFF"
-msgstr ""
+msgstr "パステル：オフ"
 
 #. max 72px (button 80 wide, 4 px margins), 1 line; the two states are whole strings
 #. budget: max 72px, lines 1
@@ -3692,11 +3657,9 @@ msgstr "ゼリー：オフ"
 #. status line, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/skins_screen.gd
-#, fuzzy
-#| msgid "LOCKED - WIN IT ON THE HAT WHEEL"
 msgctxt "skins.locked_hat"
 msgid "LOCKED - WIN IT ON THE PRIZE WHEEL"
-msgstr "ロック中 - 帽子ルーレットで当てよう"
+msgstr "ロック中 - 景品ルーレットで当てる"
 
 #. max 168px, grows to 224px (the button widens, the slimes move out with its ends), 1 line, 16 px font; the button text is PLAY on a fresh save, else ENTER THE HUB
 #. budget: max 168px, lines 1
@@ -3727,8 +3690,6 @@ msgstr "霧から逃げろ"
 #. tagline, two lines (\n) of the 16 px font, max 300px each; the game is called DRY TRYING (drying up = losing), keep it short
 #. budget: max 300px
 #: scripts/ui/title.gd
-#, fuzzy
-#| msgid "OR DRY TRYING"
 msgctxt "title.tagline.2"
 msgid "BEFORE YOU DRY UP"
 msgstr "ひからびる前に"
@@ -3738,21 +3699,21 @@ msgstr "ひからびる前に"
 #: scripts/ui/transition.gd
 msgctxt "ach.toast_many"
 msgid "+{n} ACHIEVEMENTS"
-msgstr ""
+msgstr "実績+{n}"
 
 #. toast action line, max 150px, 1 line; touch screens (tap the toast)
 #. budget: max 150px, lines 1
 #: scripts/ui/transition.gd
 msgctxt "notice.wear_touch"
 msgid "TAP: WEAR IT"
-msgstr ""
+msgstr "タップ：装備"
 
 #. toast action line, max 150px, 1 line; {key} = the use key's name (e.g. F) or the pad button
 #. budget: max 150px, lines 1
 #: scripts/ui/transition.gd
 msgctxt "notice.wear_key"
 msgid "PRESS {key}: WEAR IT"
-msgstr ""
+msgstr "{key}：装備"
 
 #. max 40px (button 48 wide, 4 px margins), grows to 60px (both buttons alike, the panel with them), 1 line
 #. budget: max 40px, lines 1
@@ -3766,14 +3727,14 @@ msgstr "買う"
 #: scripts/ui/ui_kit.gd
 msgctxt "settings.volume_music"
 msgid "MUSIC"
-msgstr ""
+msgstr "BGM"
 
 #. sound-effects volume slider label, max 60px, 1 line (the slider shrinks to fit)
 #. budget: max 60px, lines 1
 #: scripts/ui/ui_kit.gd
 msgctxt "settings.volume_sfx"
 msgid "SFX"
-msgstr ""
+msgstr "効果音"
 
 #. title max 200px, 16 px font
 #. budget: max 200px
@@ -3834,7 +3795,7 @@ msgstr "コインはストーリー迷路の行き止まりに隠れてる"
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.demo_caps"
 msgid "MORE UPGRADE LEVELS IN THE FULL GAME"
-msgstr ""
+msgstr "強化の続きは製品版で"
 
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.hint_coins.2"
@@ -3853,7 +3814,7 @@ msgstr "チケットはランダマイザーで - ハードモードでは無効
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.hint_tickets_full_game"
 msgid "TICKETS AND ABILITY UPGRADES: FULL GAME"
-msgstr ""
+msgstr "チケットと能力強化：製品版"
 
 #. bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
@@ -3865,11 +3826,9 @@ msgstr "まずランダマイザーでチケットを稼ごう"
 #. {a} {b} {c} {d} = four pad button names (LB, Y, RB, LS...), not translated; bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/upgrades_screen.gd
-#, fuzzy
-#| msgid "PAD {a} {b} {c} - RANDOM MAZES"
 msgctxt "upgrades.hint_pad"
 msgid "PAD {a} {b} {c} {d} - RANDOM MAZES"
-msgstr "パッド{a} {b} {c} - ランダム迷路で"
+msgstr "パッド {a} {b} {c} {d} - ランダム迷路"
 
 #. bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
@@ -3881,18 +3840,16 @@ msgstr "ボタンをタップ - ランダム迷路で"
 #. {a} {b} {c} {d} = four key names (1, 2, 3, M ...), not translated; bottom hint, max 300px, 1 line
 #. budget: max 300px, lines 1
 #: scripts/ui/upgrades_screen.gd
-#, fuzzy
-#| msgid "KEYS {a} {b} {c} - RANDOM MAZES"
 msgctxt "upgrades.hint_keys"
 msgid "KEYS {a} {b} {c} {d} - RANDOM MAZES"
-msgstr "キー{a} {b} {c} - ランダム迷路で"
+msgstr "キー {a} {b} {c} {d} - ランダム迷路"
 
 #. upgrade row cost column (demo build), max 40px, 1 line
 #. budget: max 40px, lines 1
 #: scripts/ui/upgrades_screen.gd
 msgctxt "upgrades.demo_full"
 msgid "FULL"
-msgstr ""
+msgstr "製品版"
 
 #. max 296px, 16 px font
 #. budget: max 296px
@@ -4076,22 +4033,18 @@ msgstr "再読み込み"
 
 #. Shown when the browser cannot even read the engine script. In a browser font, mixed case. Keep DRY TRYING (the game's name) and the browser names in Latin letters.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time can't run in this browser. Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)."
 msgctxt "web.unsupported"
 msgid "Dry Trying can't run in this browser  Try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer)"
-msgstr "Slime Time はこのブラウザでは動きません。最新の Chrome、Firefox、Edge、Safari をお試しください（iPhone/iPad は iOS 15 以降）。"
+msgstr "Dry Trying はこのブラウザでは動きません。最新の Chrome、Firefox、Edge、Safari をお試しください（iPhone/iPad は iOS 15 以降）。"
 
 #. Shown when WebGL 2 or another feature is missing; followed by web.details and the list of missing features. In a browser font, mixed case.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time can't run in this browser.\nIt needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on."
 msgctxt "web.no_webgl"
 msgid ""
 "Dry Trying can't run in this browser\n"
 "It needs WebGL 2: try an up-to-date Chrome, Firefox, Edge or Safari (iPhone/iPad: iOS 15 or newer), and check that hardware acceleration is turned on"
 msgstr ""
-"Slime Time はこのブラウザでは動きません。\n"
+"Dry Trying はこのブラウザでは動きません。\n"
 "WebGL 2 が必要です。最新の Chrome、Firefox、Edge、Safari をお試しのうえ（iPhone/iPad は iOS 15 以降）、ハードウェアアクセラレーションがオンか確認してください。"
 
 #. Heading above the technical details (English engine messages). In a browser font, mixed case.
@@ -4108,11 +4061,9 @@ msgstr "Godot のプロジェクトをウェブで動かすのに必要な、次
 
 #. First line of the start-failure notice, followed by a blank line and the engine's English error text. In a browser font, mixed case.
 #: tools/web_shell.html
-#, fuzzy
-#| msgid "Slime Time couldn't start. Reloading the page usually helps."
 msgctxt "web.start_failed"
 msgid "Dry Trying couldn't start  Reloading the page usually helps"
-msgstr "Slime Time を起動できませんでした。ページを再読み込みすると直ることが多いです。"
+msgstr "Dry Trying を起動できませんでした。ページを再読み込みすると直ることが多いです。"
 
 #. Shown when the engine fails without any message. In a browser font, mixed case.
 #: tools/web_shell.html
@@ -4124,19 +4075,19 @@ msgstr "不明なエラーが発生しました。"
 #: tools/web_shell.html
 msgctxt "web.tap_play"
 msgid "TAP TO PLAY"
-msgstr ""
+msgstr "タップしてプレイ"
 
 #. Cover on a phone held upright, under a rotate icon. In a browser font, caps, large: keep it short (2 short lines at most).
 #: tools/web_shell.html
 msgctxt "web.rotate"
 msgid "TURN YOUR PHONE SIDEWAYS"
-msgstr ""
+msgstr "スマホを横にしてね"
 
 #. Small hint inside the TikTok / Instagram / Facebook / YouTube built-in browser. In a browser font, mixed case. Keep Chrome and Safari in Latin letters.
 #: tools/web_shell.html
 msgctxt "web.in_app"
 msgid "Plays best in Chrome or Safari: tap the menu (... or the share icon) and choose Open in browser"
-msgstr ""
+msgstr "ChromeかSafariで遊ぶのがおすすめです。メニュー（…または共有アイコン）をタップして「ブラウザで開く」を選んでください"
 
 #~ msgctxt "wheel.need_to_spin"
 #~ msgid "NEED {count} TICKET TO SPIN"

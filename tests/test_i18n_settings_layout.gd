@@ -95,9 +95,9 @@ func _settings() -> void:
 	if l != 320 - r_end or _rect(right[0]).position.x - _rect(left[0]).end.x != UIKit.GAP_L:
 		bad.append("columns not centred (L%d R%d)" % [l, 320 - r_end])
 	var bottom := _rect(left[left.size() - 1]).end.y
-	if bottom + UIKit.GAP_S > UIKit.bottom_row_y():
+	if bottom + (UIKit.GAP_S if page.headings_on else UIKit.GAP_XS) > UIKit.bottom_row_y():  # (the headings-off plan of a taller script: GAP_XS)
 		bad.append("last row ends at %d, bottom row at %d" % [bottom, UIKit.bottom_row_y()])
-	if page.heading_y < UIKit.title_bottom() or page.heading_y + UIKit.line_h() > page.first_row:
+	if page.headings_on and (page.heading_y < UIKit.title_bottom() or page.heading_y + UIKit.line_h() > page.first_row):
 		bad.append("headings at %d (title ends %d, first row %d)" % [page.heading_y, UIKit.title_bottom(), page.first_row])
 	if _code == "en" and (_rect(page.sound_button) != Rect2(36, 38, 120, 13) or page.row_step != 20 or _rect(page.language_button) != Rect2(164, 98, 120, 13)):
 		bad.append("English grid moved: SOUND %s LANGUAGE %s" % [_rect(page.sound_button), _rect(page.language_button)])

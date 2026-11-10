@@ -86,3 +86,32 @@ Widths measured with `assets/fonts/pixel.fnt` (sum of advances, `{x}` = 888, big
 - `language.title` (JĘZYK) is filled for the new key that the working-tree code has but the committed
   messages.pot does not yet.
 - Fix pass F4: `skins.wearing` is (W UŻYCIU), not (NA GŁOWIE): the key is shared by hats and trails.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | KOŁO NAGRÓD | `hub.station.wheel` |
+| SLIME SNIPER | SZLAMOWY SNAJPER | `ability.rifle.name` |
+| GOO GRENADE | GRANAT Z MAZI | `ability.splat.name` |
+| SLIME SENSE | SZLAMOWY ZMYSŁ | `ability.sense.name` |
+| WALL DASH | TARAN ŚCIAN | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | WYPRAWY Z NAGRODĄ {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | CZYHACZE: WŁ. | `settings.lurkers.on` |
+| RELAXED: ON | LUZ: WŁ. | `settings.relaxed.on` |
+| STREAK SAVED | SERIA OCALONA | `hub.prompt.daily_saved` |
+| DAILY MAZE | LABIRYNT DNIA | `hub.station.daily` |
+| WEEKLY MAZE | LABIRYNT TYGODNIA | `hub.station.weekly` |
+| BOARDS | TABLICE | `hub.station.boards` |
+| SHOW GHOST | Z DUCHEM | `boards.ghost_on` |
+| ACHIEVEMENTS | OSIĄGNIĘCIA | `hub.menu.achievements` |
+| FULL GAME | PEŁNA | `demo.full_game` |
+| FULL GAME PREVIEW | PRZEDSMAK PEŁNEJ GRY | `hud.area.preview` |
+| COSMETICS | KOSMETYKI | `hub.station.wardrobe` |
+| DYES | FARBY | `wheel.section.dyes` |
+| SPLASHDOWN | CHLUP | `training.name` |
+| TRAINING | TRENING | `settings.training` |
+| PAR {time} | PAR {time} | `hud.pod.par` |

@@ -101,3 +101,32 @@ Abilities: 黏液步枪, 黏液爆弹, 史莱玛卡兹. Heat modifiers: 昏暗, 
 10. **RANDOMIZER = 随机关卡** and **RESUME = 回到游戏 / 回到本局** (fix pass F4): chosen for legibility at 10 px over
     随机模式 / 继续; 关卡 is also "level", so check 随机关卡 reads as the randomizer portal and not one level.
     DESCEND said 继续深入 until R4 (继 is the same dense glyph); now 深入下层, and 继 is used nowhere on a button.
+
+## Catch-up 2026-11-10 (terms added or corrected)
+
+PAID RUN = a run that pays out tickets (never "paid for"); SLIMAKAZE dashes INTO a wall (not through it);
+the hat wheel is now the PRIZE WHEEL. Training / coach lines wrap to two lines (`HUD.show_training_line`, 192 px).
+
+| English | Translation | ctx |
+|---|---|---|
+| PRIZE WHEEL | 奖品转盘 | `hub.station.wheel` |
+| SLIME SNIPER | 黏液狙击 | `ability.rifle.name` |
+| GOO GRENADE | 黏液手雷 | `ability.splat.name` |
+| SLIME SENSE | 黏液感知 | `ability.sense.name` |
+| WALL DASH | 撞墙冲刺 | `ability.kaze.desc` |
+| PAID RUNS {left}/{total} | 有奖局 {left}/{total} | `hub.portal.info` |
+| LURKERS: ON | 潜伏者：开 | `settings.lurkers.on` |
+| RELAXED: ON | 轻松：开 | `settings.relaxed.on` |
+| STREAK SAVED | 连胜已保住 | `hub.prompt.daily_saved` |
+| DAILY MAZE | 每日迷宫 | `hub.station.daily` |
+| WEEKLY MAZE | 每周迷宫 | `hub.station.weekly` |
+| BOARDS | 纪录榜 | `hub.station.boards` |
+| SHOW GHOST | 幽灵 开 | `boards.ghost_on` |
+| ACHIEVEMENTS | 成就 | `hub.menu.achievements` |
+| FULL GAME | 完整版 | `demo.full_game` |
+| FULL GAME PREVIEW | 完整版预览 | `hud.area.preview` |
+| COSMETICS | 装扮 | `hub.station.wardrobe` |
+| DYES | 染料 | `wheel.section.dyes` |
+| SPLASHDOWN | 扑通 | `training.name` |
+| TRAINING | 练习 | `settings.training` |
+| PAR {time} | 标准 {time} | `hud.pod.par` |

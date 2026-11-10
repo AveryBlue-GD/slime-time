@@ -11,42 +11,42 @@ reported here but do not fail them (the other languages are brought in line late
 | locale | budget open | budget accepted | screens open | screens accepted |
 |---|---|---|---|---|
 | en | 0 | 3 | 0 | 123 |
-| es | 0 | 1 | 6 | 112 |
-| pt_BR | 0 | 1 | 6 | 112 |
-| fr | 2 | 1 | 10 | 112 |
-| de | 1 | 1 | 6 | 112 |
-| it | 0 | 1 | 2 | 112 |
-| ru | 1 | 1 | 6 | 112 |
-| pl | 1 | 1 | 2 | 112 |
-| tr | 1 | 1 | 6 | 112 |
-| ja | 0 | 0 | 7 | 112 |
-| ko | 0 | 0 | 2 | 112 |
-| zh_CN | 0 | 0 | 3 | 112 |
-| zh_TW | 0 | 0 | 11 | 112 |
-| th | 0 | 0 | 8 | 112 |
-| vi | 0 | 1 | 2 | 112 |
-| id | 1 | 1 | 0 | 112 |
-| ar | 0 | 0 | 33 | 112 |
-| hi | 1 | 0 | 19 | 112 |
-| pseudo | 54 | 3 | 25 | 112 |
-| **total** | 62 | 16 | 154 | 2139 |
+| es | 0 | 0 | 4 | 112 |
+| pt_BR | 0 | 0 | 4 | 112 |
+| fr | 0 | 0 | 12 | 112 |
+| de | 0 | 1 | 5 | 112 |
+| it | 0 | 0 | 0 | 112 |
+| ru | 0 | 0 | 7 | 112 |
+| pl | 0 | 0 | 3 | 112 |
+| tr | 0 | 0 | 8 | 112 |
+| ja | 0 | 0 | 4 | 112 |
+| ko | 0 | 0 | 4 | 112 |
+| zh_CN | 0 | 0 | 0 | 112 |
+| zh_TW | 0 | 0 | 0 | 112 |
+| th | 0 | 0 | 0 | 112 |
+| vi | 0 | 0 | 4 | 112 |
+| id | 0 | 0 | 4 | 112 |
+| ar | 0 | 0 | 31 | 112 |
+| hi | 0 | 0 | 4 | 112 |
+| pseudo | 48 | 3 | 18 | 112 |
+| **total** | 48 | 7 | 112 | 2139 |
 
 ## budget: what was measured
 
-- budgets: 313 of 662 template entries carry a `max Npx` note
+- budgets: 322 of 672 template entries carry a `max Npx` note
 - fonts: pixel.fnt at 8 px (pixel_big.fnt at 16 px for notes saying 16 px font) + the locale's fallback (Language.set_locale)
 - limits: each call site's max Npx, or its grows to Npx where the screen widens the box for the text (wraps: wrapped there, line count and longest word measured); enforced for every locale
 - placeholders: filled with tests/test_i18n_fit.gd SAMPLES (numbers 88 / 888, times 8:88.88, names BUBBLEGUM; {about} / {how} empty)
 
 ## screens: what was measured
 
-- deliberate_widths: buttons wider than in English exactly as UIKit's sizing helpers make them for their text (not findings): es 31, pt_BR 37, fr 39, de 27, it 15, ru 11, pl 7, tr 8, ja 2, ko 1, zh_CN 1, zh_TW 1, th 5, vi 4, id 6, ar 2, hi 8, pseudo 58
+- deliberate_widths: buttons wider than in English exactly as UIKit's sizing helpers make them for their text (not findings): es 50, pt_BR 69, fr 58, de 32, it 50, ru 14, pl 14, tr 8, ja 2, ko 1, zh_CN 1, zh_TW 7, th 37, vi 35, id 6, ar 31, hi 20, pseudo 58
 - enforced: every locale (English-only mode: English fails, the other locales are reported)
 - measured: every visible Label / Button with text: width and lines vs its box, ink inside 320x180, overlaps with other texts and buttons, buttons grown past their English size
 - not_measured: draw_string text (tutorial key caps, touch JUMP), textures (logo), the web shell
 - states: 75 screen / overlay / HUD states per locale
 
-## budget: open (56 places)
+## budget: open (47 places)
 
 | screen | node / key | English | kind | locales | widest (text vs box) |
 |---|---|---|---|---|---|
@@ -56,10 +56,6 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | boards.play_daily | PLAY DAILY | overflow | 1: pseudo | pseudo [_PŁÁÝ ĐÁÍŁÝ_]: 73x1 vs 70x1 |
 | budget | boards.play_weekly | PLAY WEEKLY | overflow | 1: pseudo | pseudo [_PŁÁÝ WÉÉKŁÝ__]: 86x1 vs 80x1 |
 | budget | boards.weekly_ends | WEEKLY #{n}  ENDS IN {d}D | overflow | 1: pseudo | pseudo [____WÉÉKŁÝ #88  ÉÑĐŚ ÍÑ {d}Đ_: 182x1 vs 148x1 |
-| budget | coach.aim_cancel | LET GO TO FIRE, DRAG TO X TO CANCEL | overflow | 1: pseudo | pseudo [______ŁÉT ĞÖ TÖ FÍRÉ, ĐRÁĞ TÖ: 251x1 vs 192x1 |
-| budget | coach.aim_touch | AIM WITH THE STICK, THEN PRESS {jump} | overflow | 1: pseudo | pseudo [______ÁÍM WÍTH THÉ ŚTÍÇK, THÉ: 276x1 vs 192x1 |
-| budget | coach.done | THAT'S EVERY ABILITY, GOOD LUCK | overflow | 1: pseudo | pseudo [_____THÁT'Ś ÉVÉRÝ ÁBÍŁÍTÝ, ĞÖ: 231x1 vs 192x1 |
-| budget | coach.line_touch_aim | TAP {name}, AIM WITH THE STICK | overflow | 1: pseudo | pseudo [_____TÁP BUBBLEGUM, ÁÍM WÍTH : 234x1 vs 192x1 |
 | budget | demo.end.random | THE FULL GAME ADDS ENDLESS MAZES AND THE SHOP | overflow | 1: pseudo | pseudo [________THÉ FÜŁŁ ĞÁMÉ ÁĐĐŚ ÉÑ: 344x1 vs 300x1 |
 | budget | demo.full_game | FULL GAME | overflow | 1: pseudo | pseudo [_FÜŁŁ ĞÁMÉ_]: 68x1 vs 52x1 |
 | budget | demo.keep_playing | KEEP PLAYING | overflow | 1: pseudo | pseudo [_KÉÉP PŁÁÝÍÑĞ__]: 90x1 vs 80x1 |
@@ -75,12 +71,12 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | hub.prompt.demo_clear | CLEAR LEVEL {level} | overflow | 1: pseudo | pseudo [___ÇŁÉÁR ŁÉVÉŁ 10___]: 116x1 vs 110x1 |
 | budget | hub.prompt.weekly_ends_d | #{n}  ENDS IN {d}D | overflow | 1: pseudo | pseudo [___#88  ÉÑĐŚ ÍÑ {d}Đ___]: 132x1 vs 130x1 |
 | budget | hub.prompt.weekly_ends_h | #{n}  ENDS IN {h}H | overflow | 1: pseudo | pseudo [___#88  ÉÑĐŚ ÍÑ {h}H___]: 131x1 vs 130x1 |
-| budget | hub.quit.button | QUIT | overflow | 1: de | de BEENDEN: 42x1 vs 40x1 |
 | budget | hub.tour.coins_practice | THE PRACTICE COIN WAS FAKE  SORRY | overflow | 1: pseudo | pseudo [______THÉ PRÁÇTÍÇÉ ÇÖÍÑ WÁŚ F: 248x1 vs 192x1 |
 | budget | hub.tour.coins | COINS STILL HIDING IN EACH LEVEL | overflow | 1: pseudo | pseudo [_____ÇÖÍÑŚ ŚTÍŁŁ HÍĐÍÑĞ ÍÑ ÉÁ: 235x1 vs 192x1 |
 | budget | hub.tour.maps | MAPS OF EVERY LEVEL YOU SMEARED | overflow | 1: pseudo | pseudo [_____MÁPŚ ÖF ÉVÉRÝ ŁÉVÉŁ ÝÖÜ : 239x1 vs 192x1 |
 | budget | hub.tour.random_locked_demo | LOCKED: BEAT {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT 88 ŁÉVÉŁŚ : 225x1 vs 192x1 |
 | budget | hub.tour.random_locked | LOCKED: BEAT ALL {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT ÁŁŁ 88 ŁÉV: 251x1 vs 192x1 |
+| budget | hub.tour.settings_touch | SOUND AND FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [_____ŚÖÜÑĐ ÁÑĐ FÖĞ  THÉ BÖRÍÑ: 220x1 vs 192x1 |
 | budget | hub.tour.settings | SOUND, KEYS, FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [______ŚÖÜÑĐ, KÉÝŚ, FÖĞ  THÉ B: 241x1 vs 192x1 |
 | budget | hub.tour.story | HOME  IT TURNS, HIT THE WHEEL | overflow | 1: pseudo | pseudo [_____HÖMÉ  ÍT TÜRÑŚ, HÍT THÉ : 208x1 vs 192x1 |
 | budget | hub.tour.upgrades | COINS GO IN, STRONGER GOO COMES OUT | overflow | 1: pseudo | pseudo [______ÇÖÍÑŚ ĞÖ ÍÑ, ŚTRÖÑĞÉR Ğ: 256x1 vs 192x1 |
@@ -94,16 +90,11 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | pause.skip_training | SKIP TRAINING | overflow | 1: pseudo | pseudo [__ŚKÍP TRÁÍÑÍÑĞ__]: 98x1 vs 92x1 |
 | budget | pause.skip_tutorial | SKIP TUTORIAL | overflow | 1: pseudo | pseudo [__ŚKÍP TÜTÖRÍÁŁ__]: 100x1 vs 92x1 |
 | budget | result.calm_offer | RELAXED? MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ? MÖRÉ ŚŁÍMÉ, Ñ: 312x1 vs 296x- |
-| budget | result.choice.new_maze | NEW MAZE | overflow | 6: fr, ru, pl, tr, id, hi | pl NOWY LABIRYNT: 72x1 vs 62x1 |
-| budget | result.choice.restart | RESTART | overflow | 1: fr | fr RECOMMENCER: 66x1 vs 62x1 |
 | budget | settings.relaxed.hint | RELAXED: MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ: MÖRÉ ŚŁÍMÉ, Ñ: 308x1 vs 296x1 |
 | budget | skins.locked_pastel | PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count}) | overflow | 2: pseudo, pseudo | pseudo [__________PÁŚTÉŁ ŁÖÇKÉĐ - WÍÑ: 360x1 vs 300x1 |
 | budget | skins.pastel.off | PASTEL: OFF | overflow | 1: pseudo | pseudo [_PÁŚTÉŁ: ÖFF__]: 82x1 vs 72x1 |
 | budget | story.level_7 | COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES | overflow | 1: pseudo | pseudo [________ÇÖŁĐÉR ÑÖW  ŚŁÍMÉ ĐÖÉ: 330x1 vs 296x- |
 | budget | story.level_8 | A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE | overflow | 1: pseudo | pseudo [________Á ÇÉŁŁ FÖR THÉ FÖRĞÖT: 358x1 vs 296x- |
-| budget | training.chalice | FIND THE CHALICE TO GET OUT! | overflow | 1: pseudo | pseudo [_____FÍÑĐ THÉ ÇHÁŁÍÇÉ TÖ ĞÉT : 207x1 vs 184x1 |
-| budget | training.coin_ahead | A COIN IS UP AHEAD, GRAB IT! | overflow | 1: pseudo | pseudo [_____Á ÇÖÍÑ ÍŚ ÜP ÁHÉÁĐ, ĞRÁB: 197x1 vs 184x1 |
-| budget | training.coin_use | COINS BUY UPGRADES IN THE HUB | overflow | 1: pseudo | pseudo [_____ÇÖÍÑŚ BÜÝ ÜPĞRÁĐÉŚ ÍÑ TH: 217x1 vs 184x1 |
 | budget | training.name | SPLASHDOWN | overflow | 1: pseudo | pseudo [_ŚPŁÁŚHĐÖWÑ_]: 158x1 vs 120x1 |
 | budget | wheel.dyes_win | WIN ONE ON THE WHEEL, THEN DYE IT HERE | overflow | 1: pseudo | pseudo [_______WÍÑ ÖÑÉ ÖÑ THÉ WHÉÉŁ, : 279x1 vs 240x1 |
 
@@ -115,49 +106,39 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | hud.pod.tix_available | overflow | TIX AVAILABLE 88 |  | English source over its own budget note |
 | budget | hud.pod.tix_available | overflow | TIX AVAILABLE 88 |  | English source over its own budget note |
 
-## screens: open (39 places)
+## screens: open (29 places)
 
 | screen | node / key | English | kind | locales | widest (text vs box) |
 |---|---|---|---|---|---|
 | demo end screen | demo.keep_playing | KEEP PLAYING | grew | 1: pseudo | pseudo [_KÉÉP PŁÁÝÍÑĞ__]: 90x7 vs 92x7 (over English 88x13) |
-| demo end screen | demo.try_full_game | TRY THE FULL GAME | grew | 1: pseudo | pseudo [__TRÝ THÉ FÜŁŁ ĞÁMÉ___]: 126x7 vs 128x7 (over English 100x13) |
-| demo end screen | demo.end.try_random | NOW TRY THE RANDOMIZER IN THE HUB | overlap | 2: ar, ar | ar NOW TRY THE RANDOMIZER IN THE : 170x19 vs 320x19 (over KEEP PLAYING) |
-| demo skin locked | skins.jelly.off | JELLY: OFF | grew | 1: pseudo | pseudo [_JÉŁŁÝ: ÖFF_]: 70x7 vs 84x7 (over English 80x13) |
-| hub notice | CanvasLayer24/Control0/PanelContainer8/VBoxContainer0/Label1 | COINS RETURNED +888 | overlap | 7: ja, zh_CN, zh_TW, ar, hi, pseudo, pseudo | zh_CN 金币已退还 +888: 76x14 vs 76x14 (over COSMETICS) |
-| hub tour end | hub.station.map_table | MAP TABLE | overlap | 9: es, pt_BR, fr, fr, de, ru, tr, ja, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SKIP) |
-| hub tour hint | hub.station.map_table | MAP TABLE | overlap | 9: es, pt_BR, fr, fr, de, ru, tr, ja, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SKIP) |
-| hub tour story | hub.station.map_table | MAP TABLE | overlap | 9: es, pt_BR, fr, fr, de, ru, tr, ja, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SKIP) |
-| hub tour wardrobe | hub.station.map_table | MAP TABLE | overlap | 9: es, pt_BR, fr, fr, de, ru, tr, ja, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SKIP) |
+| demo end screen | demo.try_full_game | TRY THE FULL GAME | grew | 4: fr, de, ar, pseudo | fr ESSAIE LE JEU COMPLET: 112x7 vs 114x7 (over English 100x13) |
+| demo end screen | demo.end.try_random | NOW TRY THE RANDOMIZER IN THE HUB | overlap | 2: ar, ar | ar جرب الآن المتاهات العشوائية في: 203x19 vs 320x19 (over جرب اللعبة الكاملة) |
+| demo skin locked | skins.jelly.off | JELLY: OFF | grew | 3: tr, ar, pseudo | tr JÖLE: KAPALI: 62x7 vs 74x7 (over English 80x13) |
+| hat wheel shop | wheel.coach.count | WON PRIZES LEAVE THE WHEEL | overlap | 2: ar, ar | ar الجوائز المربوحة تخرج من العجل: 155x19 vs 304x19 (over عادي / ⁦4.4%⁩ لكل واحدة / بقي ⁦21⁩) |
+| hat wheel wheel | wheel.coach.count | WON PRIZES LEAVE THE WHEEL | overlap | 2: ar, ar | ar الجوائز المربوحة تخرج من العجل: 155x19 vs 304x19 (over عادي / ⁦4.4%⁩ لكل واحدة / بقي ⁦21⁩) |
+| hub notice | CanvasLayer24/Control0/PanelContainer8/VBoxContainer0/Label1 | COINS RETURNED +888 | overlap | 3: ar, pseudo, pseudo | ar أعيدت العملات ⁦+888⁩: 99x19 vs 99x19 (over طاولة الخرائط) |
+| hub tour end | hub.station.map_table | MAP TABLE | overlap | 12: es, pt_BR, fr, fr, de, ru, tr, ja, ko, vi, id, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SALTAR) |
+| hub tour hint | hub.station.map_table | MAP TABLE | overlap | 12: es, pt_BR, fr, fr, de, ru, tr, ja, ko, vi, id, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SALTAR) |
+| hub tour story | hub.station.map_table | MAP TABLE | overlap | 12: es, pt_BR, fr, fr, de, ru, tr, ja, ko, vi, id, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SALTAR) |
+| hub tour wardrobe | hub.station.map_table | MAP TABLE | overlap | 12: es, pt_BR, fr, fr, de, ru, tr, ja, ko, vi, id, hi | es MESA DE MAPAS: 70x7 vs 70x7 (over SALTAR) |
 | result win L10 | result.new_record | NEW RECORD! | overlap | 8: ar, ar, ar, ar, ar, ar, ar, ar | ar رقم قياسي جديد!: 88x19 vs 88x19 (over 0:00.0) |
 | result win L3 | result.new_record | NEW RECORD! | overlap | 8: ar, ar, ar, ar, ar, ar, ar, ar | ar رقم قياسي جديد!: 88x19 vs 88x19 (over 0:13.6) |
-| settings reset confirm | settings.relaxed.off | RELAXED: OFF | overlap | 4: ar, ar, hi, hi | ar RELAXED: OFF: 64x19 vs 112x19 (over LEVEL MUSIC: ON) |
-| settings reset confirm | common.back | BACK | overlap | 1: pseudo | pseudo [BÁÇK]: 30x7 vs 32x7 (over [_TRÁÍÑÍÑĞ_]) |
+| settings reset confirm | settings.reset | RESET PROGRESS | grew | 1: ar | ar لحن المستوى: مفعل: 102x19 vs 104x19 (over English 92x13) |
 | settings reset confirm | settings.reset | RESET PROGRESS | overlap | 1: pseudo | pseudo [__RÉŚÉT PRÖĞRÉŚŚ__]: 110x7 vs 112x7 (over [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]) |
-| settings reset confirm | settings.level_music.on | LEVEL MUSIC: ON | grew | 1: pseudo | pseudo [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]: 106x7 vs 108x7 (over English 104x13) |
-| settings reset confirm | settings.fog.bright | FOG: BRIGHT | overlap | 4: ar, ar, hi, hi | ar الضباب: ساطع: 70x19 vs 112x19 (over LEVEL MUSIC: ON) |
-| settings reset confirm | hub.station.settings | SETTINGS | overlap | 1: pseudo | pseudo [_ŚÉTTÍÑĞŚ_]: 128x14 vs 320x20 (over [_ÁÇHÍÉVÉMÉÑTŚ__]) |
-| settings training | settings.relaxed.off | RELAXED: OFF | overlap | 8: zh_TW, zh_TW, th, th, ar, ar, hi, hi | zh_TW RELAXED: OFF: 64x16 vs 112x16 (over LEVEL MUSIC: ON) |
-| settings training | common.back | BACK | overlap | 1: pseudo | pseudo [BÁÇK]: 30x7 vs 32x7 (over [_TRÁÍÑÍÑĞ_]) |
+| settings reset confirm | settings.level_music.on | LEVEL MUSIC: ON | grew | 4: fr, ru, pl, pseudo | fr MUSIQUE NIVEAU : OUI: 98x7 vs 100x7 (over English 104x13) |
+| settings training | settings.reset | RESET PROGRESS | grew | 1: ar | ar لحن المستوى: مفعل: 102x19 vs 104x19 (over English 92x13) |
 | settings training | settings.reset | RESET PROGRESS | overlap | 1: pseudo | pseudo [__RÉŚÉT PRÖĞRÉŚŚ__]: 110x7 vs 112x7 (over [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]) |
-| settings training | settings.level_music.on | LEVEL MUSIC: ON | grew | 1: pseudo | pseudo [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]: 106x7 vs 108x7 (over English 104x13) |
-| settings training | settings.fog.bright | FOG: BRIGHT | overlap | 6: zh_TW, th, ar, ar, hi, hi | ar الضباب: ساطع: 70x19 vs 112x19 (over LEVEL MUSIC: ON) |
-| settings training | hub.station.settings | SETTINGS | overlap | 1: pseudo | pseudo [_ŚÉTTÍÑĞŚ_]: 128x14 vs 320x20 (over [_ÁÇHÍÉVÉMÉÑTŚ__]) |
-| settings | settings.relaxed.off | RELAXED: OFF | overlap | 8: zh_TW, zh_TW, th, th, ar, ar, hi, hi | zh_TW RELAXED: OFF: 64x16 vs 112x16 (over LEVEL MUSIC: ON) |
-| settings | common.back | BACK | overlap | 1: pseudo | pseudo [BÁÇK]: 30x7 vs 32x7 (over [_TRÁÍÑÍÑĞ_]) |
+| settings training | settings.level_music.on | LEVEL MUSIC: ON | grew | 4: fr, ru, pl, pseudo | fr MUSIQUE NIVEAU : OUI: 98x7 vs 100x7 (over English 104x13) |
+| settings | settings.reset | RESET PROGRESS | grew | 1: ar | ar لحن المستوى: مفعل: 102x19 vs 104x19 (over English 92x13) |
 | settings | settings.reset | RESET PROGRESS | overlap | 1: pseudo | pseudo [__RÉŚÉT PRÖĞRÉŚŚ__]: 110x7 vs 112x7 (over [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]) |
-| settings | settings.level_music.on | LEVEL MUSIC: ON | grew | 1: pseudo | pseudo [__ŁÉVÉŁ MÜŚÍÇ: ÖÑ__]: 106x7 vs 108x7 (over English 104x13) |
-| settings | settings.fog.bright | FOG: BRIGHT | overlap | 6: zh_TW, th, ar, ar, hi, hi | ar الضباب: ساطع: 70x19 vs 112x19 (over LEVEL MUSIC: ON) |
-| settings | hub.station.settings | SETTINGS | overlap | 1: pseudo | pseudo [_ŚÉTTÍÑĞŚ_]: 128x14 vs 320x20 (over [_ÁÇHÍÉVÉMÉÑTŚ__]) |
-| title | title.story | STORY | overlap | 1: zh_TW | zh_TW 劇情: 24x16 vs 32x16 (over 逃離迷霧 BEFORE YOU DRY UP) |
-| title | hub.station.quit | QUIT | overlap | 1: zh_TW | zh_TW 離開: 24x16 vs 32x16 (over 逃離迷霧 BEFORE YOU DRY UP) |
+| settings | settings.level_music.on | LEVEL MUSIC: ON | grew | 4: fr, ru, pl, pseudo | fr MUSIQUE NIVEAU : OUI: 98x7 vs 100x7 (over English 104x13) |
 | training pause | hub.resume.resume | RESUME | grew | 1: pseudo | pseudo [RÉŚÜMÉ_]: 48x7 vs 98x7 (over English 100x13) |
 | training pause | result.choice.restart | RESTART | grew | 1: pseudo | pseudo [RÉŚTÁRT_]: 54x7 vs 98x7 (over English 100x13) |
 | training pause | settings.sound.on | SOUND: ON | grew | 1: pseudo | pseudo [_ŚÖÜÑĐ: ÖÑ_]: 65x7 vs 98x7 (over English 100x13) |
 | training pause | pause.skip_training | SKIP TRAINING | grew | 1: pseudo | pseudo [__ŚKÍP TRÁÍÑÍÑĞ__]: 98x7 vs 98x7 (over English 100x13) |
-| wardrobe hats | skins.hat_color | COLOR | grew | 1: pseudo | pseudo [ÇÖŁÖR]: 36x7 vs 84x7 (over English 80x13) |
-| wardrobe skins | skins.jelly.off | JELLY: OFF | grew | 1: pseudo | pseudo [_JÉŁŁÝ: ÖFF_]: 70x7 vs 84x7 (over English 80x13) |
-| wardrobe skins | skins.pastel.off | PASTEL: OFF | grew | 1: pseudo | pseudo [_PÁŚTÉŁ: ÖFF__]: 82x7 vs 84x7 (over English 80x13) |
-| wardrobe skins | skins.page_skins | SKINS | overlap | 33: es, es, pt_BR, pt_BR, fr, fr, de, de, it, it, ru, ru, pl, pl, tr, tr, ja, ja, ko, ko, zh_CN, zh_CN, zh_TW, zh_TW, th, th, vi, vi, ar, ar, hi, hi, pseudo | pl SKÓRKI: 68x14 vs 320x20 (over Button17) |
+| wardrobe hats | skins.hat_color | COLOR | grew | 3: tr, ar, pseudo | ar اللون: 26x19 vs 74x19 (over English 80x13) |
+| wardrobe skins | skins.jelly.off | JELLY: OFF | grew | 3: tr, ar, pseudo | tr JÖLE: KAPALI: 62x7 vs 74x7 (over English 80x13) |
+| wardrobe skins | skins.pastel.off | PASTEL: OFF | grew | 3: tr, ar, pseudo | tr PASTEL KAPALI: 72x7 vs 74x7 (over English 80x13) |
 
 ## screens: accepted in English (the source layout; the same finding in another locale is accepted too)
 

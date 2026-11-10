@@ -67,6 +67,12 @@ const PANEL_MAX := Vector2(320 - 2 * UIKit.EDGE, 180 - 2 * UIKit.EDGE)
 var col_w := COL_W
 var col_x: Array[int] = [COL_L, COL_R]
 var heading_y := FIRST_ROW - 11
+## False when _plan_page had to drop the OPTIONS / MORE headings to fit a taller script's rows.
+var headings_on := true
+## True when even that was not enough (22 px buttons: Devanagari, Arabic): the grid keeps ROWS rows and the extra row's
+## buttons (LURKERS, on desktop TRAINING beside it) sit in the top-left corner, mirroring ACHIEVEMENTS; the title is
+## hidden when they reach it.
+var extra_up := false
 var first_row := FIRST_ROW
 var row_step := ROW_STEP
 ## The column width the VOLUME label + a VOLUME_SLIDER_MIN slider need (_plan_page).
@@ -130,8 +136,9 @@ func _ready() -> void:
 	UIKit.setup_screen(self, Loc.t("settings.title", "SETTINGS"))  # i18n: max 296px, 16 px font
 	_plan_page()
 	# i18n: column headings, max 120px, 1 line
-	_section(Loc.t("settings.options", "OPTIONS"), col_x[0], heading_y)
-	_section(Loc.t("settings.more", "MORE"), col_x[1], heading_y)
+	if headings_on:
+		_section(Loc.t("settings.options", "OPTIONS"), col_x[0], heading_y)
+		_section(Loc.t("settings.more", "MORE"), col_x[1], heading_y)
 	sound_button = _column_button(_cell(0, 0), _toggle_sound)
 	volume_slider = _volume_row(1, "sfx")
 	music_slider = _volume_row(2, "music")
@@ -152,13 +159,13 @@ func _ready() -> void:
 	relaxed_hint = UIKit.make_label(Loc.t("settings.relaxed.hint", "RELAXED: MORE SLIME, NO MEDALS OR TICKETS"), UIKit.FONT, UIKit.TEXT)
 	add_child(relaxed_hint)
 	relaxed_hint.size = Vector2(UIKit.SCREEN.x, UIKit.line_h())
-	relaxed_hint.position = Vector2(0, minf(_cell(1, rows() - 1).y + UIKit.button_h() + UIKit.GAP_XS, UIKit.bottom_row_y() - UIKit.line_h() - 1))  # (BUG4-05: never over the bottom row at touch pitch)
+	relaxed_hint.position = Vector2(0, minf(_cell(1, (ROWS if extra_up else rows()) - 1).y + UIKit.button_h() + UIKit.GAP_XS, UIKit.bottom_row_y() - UIKit.line_h() - 1))  # (BUG4-05: never over the bottom row at touch pitch)
 	relaxed_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	relaxed_hint.visible = false  # (only while the RELAXED button has focus or the pointer over it)
 	for sig in [relaxed_button.focus_entered, relaxed_button.mouse_entered, relaxed_button.focus_exited, relaxed_button.mouse_exited]:
 		sig.connect(_update_relaxed_hint)
 	if rows() > ROWS:
-		calm_button = _column_button(_cell(1, ROWS), _toggle_calm)
+		calm_button = _column_button(_corner_cell(0) if extra_up else _cell(1, ROWS), _toggle_calm)
 		for sig in [calm_button.focus_entered, calm_button.mouse_entered, calm_button.focus_exited, calm_button.mouse_exited]:
 			sig.connect(_update_relaxed_hint)
 	_refresh_sound()
@@ -194,7 +201,12 @@ func _ready() -> void:
 		elif rows() > ROWS:
 			# LANGUAGE took the last MORE cell: the OPTIONS column's extra row, beside LURKERS (the bottom row is full
 			# with BOARDS and LEVEL MUSIC).
-			training_button = _column_button(_cell(0, ROWS), _start_training, training_text)
+			training_button = _column_button(_corner_cell(1) if extra_up else _cell(0, ROWS), _start_training, training_text)
+			if extra_up:
+				# (beside LURKERS in the corner: as wide as its word, so the two end left of ACHIEVEMENTS)
+				var corner_w := UIKit.button_size(training_text, 56).x
+				training_button.custom_minimum_size.x = corner_w
+				training_button.size.x = corner_w
 		else:
 			training_button = UIKit.make_button(training_text, _start_training, UIKit.button_size(training_text, 56))
 			UIKit.note_text_w(training_button, [training_text], 56)
@@ -231,10 +243,24 @@ func _ready() -> void:
 			var from_x := float(UIKit.EDGE) + UIKit.back_size().x
 			var span := reset_button.position.x - from_x
 			var row := training_button.size.x + boards_button.size.x + level_music_button.size.x + 2 * UIKit.GAP_S
-			training_button.position.x = UIKit.center_x(row, from_x, span)
-			boards_button.position.x = training_button.position.x + training_button.size.x + UIKit.GAP_S
-			boards_button.position.y = training_button.position.y
-			level_music_button.position.x = boards_button.position.x + boards_button.size.x + UIKit.GAP_S
+			if row + 2 * UIKit.GAP_XS > span:
+				# (a longer language: the three do not fit between BACK and RESET, so TRAINING takes the top-left
+				# corner, mirroring ACHIEVEMENTS, and BOARDS + LEVEL MUSIC are the centred pair)
+				training_button.position = _corner_cell(0)
+				var pair := boards_button.size.x + UIKit.GAP_S + level_music_button.size.x
+				boards_button.position.x = UIKit.center_x(pair, from_x, span)
+				level_music_button.position.x = boards_button.position.x + boards_button.size.x + UIKit.GAP_S
+			else:
+				training_button.position.x = UIKit.center_x(row, from_x, span)
+				boards_button.position.x = training_button.position.x + training_button.size.x + UIKit.GAP_S
+				boards_button.position.y = training_button.position.y
+				level_music_button.position.x = boards_button.position.x + boards_button.size.x + UIKit.GAP_S
+	if training_button != null and training_button.position.y == reset_button.position.y \
+			and training_button.position.x < UIKit.EDGE + UIKit.back_size().x + UIKit.GAP_XS:
+		# (a longer language: TRAINING does not fit on the bottom row beside BACK, so it takes the top-left corner,
+		# mirroring ACHIEVEMENTS)
+		training_button.position = _corner_cell(0)
+	_place_title()
 	sound_button.grab_focus()
 	_build_reset_confirm()
 	_build_code_panel()
@@ -275,7 +301,23 @@ func _plan_page() -> void:
 	for gap: int in gaps:
 		row_step = UIKit.button_h() + gap
 		if first_row + (rows() - 1) * row_step + UIKit.button_h() <= bottom:
-			break
+			return
+	# A taller script whose rows still reach the bottom row (the grid's extra LURKERS row came after the plan above:
+	# Thai, Chinese, Devanagari, Arabic): the column headings go and the rows start under the title, then close up
+	# (GAP_XS over the bottom row at least).
+	headings_on = false
+	heading_y = UIKit.title_bottom()
+	first_row = UIKit.title_bottom() + UIKit.GAP_XS
+	for gap: int in [UIKit.GAP_M, UIKit.GAP_S, UIKit.GAP_XS, 1]:
+		row_step = UIKit.button_h() + gap
+		if first_row + (rows() - 1) * row_step + UIKit.button_h() <= UIKit.bottom_row_y() - UIKit.GAP_XS:
+			return
+	if rows() > ROWS:
+		extra_up = true
+		for gap: int in [UIKit.GAP_M, UIKit.GAP_S, UIKit.GAP_XS, 1]:
+			row_step = UIKit.button_h() + gap
+			if first_row + (ROWS - 1) * row_step + UIKit.button_h() <= UIKit.bottom_row_y() - UIKit.GAP_XS:
+				return
 
 
 ## A volume box ("sfx" / "music") in the left column's `row`; returns its slider.
@@ -286,6 +328,35 @@ func _volume_row(row: int, kind: String) -> HSlider:
 	box.custom_minimum_size = Vector2(col_w, UIKit.button_h())
 	box.size = Vector2(col_w, UIKit.button_h())
 	return box.get_meta("slider")
+
+
+## The extra row's spots while it sits in the top-left corner (extra_up): 0 = the corner itself, 1 = right of it.
+func _corner_cell(index: int) -> Vector2:
+	var safe := UIKit.safe_rect()
+	return Vector2(safe.position.x + UIKit.EDGE + index * (col_w + UIKit.GAP_M), safe.position.y + UIKit.EDGE)
+
+
+## Keeps the title clear of the top row's buttons: ACHIEVEMENTS in the right corner (German EINSTELLUNGEN reaches
+## under it) and LURKERS / TRAINING when they sit in the left corner (_corner_cell). A centred title that is GAP_M
+## clear of both stays; else it is centred in the room between them, and hidden when it does not fit there.
+func _place_title() -> void:
+	var left := float(UIKit.EDGE)
+	for button: Button in [calm_button, training_button]:
+		if button != null and button.position.y < first_row - UIKit.button_h():
+			left = maxf(left, button.position.x + button.size.x + UIKit.GAP_M)
+	var right := UIKit.SCREEN.x - UIKit.EDGE
+	if achievements_button != null:
+		right = achievements_button.position.x - UIKit.GAP_M
+	for child in get_children():
+		if child is Label and child.get_theme_font_size("font_size") == UIKit.FONT_BIG:
+			var w: float = child.get_theme_font("font").get_string_size(child.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UIKit.FONT_BIG).x
+			if UIKit.center_x(w) >= left and UIKit.center_x(w) + w <= right:
+				continue
+			if w > right - left:
+				child.visible = false
+			else:
+				child.offset_left = left
+				child.offset_right = right - UIKit.SCREEN.x
 
 
 ## Top-left corner of a grid cell (column 0 = left, 1 = right).
