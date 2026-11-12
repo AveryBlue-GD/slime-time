@@ -72,11 +72,11 @@ GLYPHS = {
     "8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
     "9": [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
     ".": [".", ".", ".", ".", ".", ".", "#"],
-    ",": [".", ".", ".", ".", ".", "#", "#"],
+    ",": ["..", "..", "..", "..", "..", ".#", ".#"],  # + a tail under the baseline (TAILS)
     "!": ["#", "#", "#", "#", "#", ".", "#"],
     "?": [".###.", "#...#", "....#", "...#.", "..#..", ".....", "..#.."],
     ":": [".", ".", "#", ".", ".", "#", "."],
-    ";": [".", ".", "#", ".", ".", "#", "#"],
+    ";": ["..", "..", ".#", "..", "..", ".#", ".#"],  # + a tail under the baseline (TAILS)
     "'": ["#", "#", ".", ".", ".", ".", "."],
     '"': ["#.#", "#.#", "...", "...", "...", "...", "..."],
     "-": ["...", "...", "...", "###", "...", "...", "..."],
@@ -126,11 +126,20 @@ def trimmed(rows: list[str]) -> list[str]:
     return [r[columns[0]:columns[-1] + 1] for r in rows]
 
 
+## Pixels under the baseline (row 0 = the first drip row) that some punctuation hangs: the comma's tail, so it reads
+## as a comma and not a tall period (owner playtest, 2026-11-11). Same shade as the body.
+TAILS = {",": ["#."], ";": ["#."]}
+
+
 def slimed(ch: str, rows: list[str]) -> list[str]:
     """Shades a glyph and adds goo drips under some of its bottom pixels (same every run)."""
     width = len(rows[0])
     out = [[("e" if y < 2 else "1") if c == "#" else "." for c in row] for y, row in enumerate(rows)]
     out += [["."] * width for _ in range(DRIP_ROWS)]
+    for dy, row in enumerate(TAILS.get(ch, [])):
+        for x, c in enumerate(row):
+            if c == "#":
+                out[HEIGHT + dy][x] = "1"
     if not ch.isalnum():
         return ["".join(r) for r in out]
     rng = random.Random(ord(ch) * 7919)
@@ -357,7 +366,7 @@ def lower_codes(ch: str) -> list[int]:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    glyphs = {ch: trimmed(rows) for ch, rows in GLYPHS.items()}
+    glyphs = {ch: rows if ch in TAILS else trimmed(rows) for ch, rows in GLYPHS.items()}  # (a tail keeps its column)
     for ch, rows in glyphs.items():
         assert len(rows) == HEIGHT and len({len(r) for r in rows}) == 1, f"glyph {ch!r} is malformed"
     glyphs = {ch: slimed(ch, rows) for ch, rows in glyphs.items()}

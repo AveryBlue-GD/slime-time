@@ -33,7 +33,7 @@ reported here but do not fail them (the other languages are brought in line late
 
 ## budget: what was measured
 
-- budgets: 322 of 672 template entries carry a `max Npx` note
+- budgets: 325 of 675 template entries carry a `max Npx` note
 - fonts: pixel.fnt at 8 px (pixel_big.fnt at 16 px for notes saying 16 px font) + the locale's fallback (Language.set_locale)
 - limits: each call site's max Npx, or its grows to Npx where the screen widens the box for the text (wraps: wrapped there, line count and longest word measured); enforced for every locale
 - placeholders: filled with tests/test_i18n_fit.gd SAMPLES (numbers 88 / 888, times 8:88.88, names BUBBLEGUM; {about} / {how} empty)
@@ -77,26 +77,26 @@ reported here but do not fail them (the other languages are brought in line late
 | budget | hub.tour.random_locked_demo | LOCKED: BEAT {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT 88 ŁÉVÉŁŚ : 225x1 vs 192x1 |
 | budget | hub.tour.random_locked | LOCKED: BEAT ALL {count} LEVELS FIRST | overflow | 1: pseudo | pseudo [______ŁÖÇKÉĐ: BÉÁT ÁŁŁ 88 ŁÉV: 251x1 vs 192x1 |
 | budget | hub.tour.settings_touch | SOUND AND FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [_____ŚÖÜÑĐ ÁÑĐ FÖĞ  THÉ BÖRÍÑ: 220x1 vs 192x1 |
-| budget | hub.tour.settings | SOUND, KEYS, FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [______ŚÖÜÑĐ, KÉÝŚ, FÖĞ  THÉ B: 241x1 vs 192x1 |
-| budget | hub.tour.story | HOME  IT TURNS, HIT THE WHEEL | overflow | 1: pseudo | pseudo [_____HÖMÉ  ÍT TÜRÑŚ, HÍT THÉ : 208x1 vs 192x1 |
-| budget | hub.tour.upgrades | COINS GO IN, STRONGER GOO COMES OUT | overflow | 1: pseudo | pseudo [______ÇÖÍÑŚ ĞÖ ÍÑ, ŚTRÖÑĞÉR Ğ: 256x1 vs 192x1 |
-| budget | hub.tour.wardrobe | SKINS, HATS, TRAILS  DRY UP IN STYLE | overflow | 1: pseudo | pseudo [______ŚKÍÑŚ, HÁTŚ, TRÁÍŁŚ  ĐR: 259x1 vs 192x1 |
-| budget | hub.tour.wheel_free | SPIN FOR PRIZES, THE FIRST IS FREE | overflow | 1: pseudo | pseudo [______ŚPÍÑ FÖR PRÍŻÉŚ, THÉ FÍ: 246x1 vs 192x1 |
-| budget | hub.tour.wheel | SPIN FOR PRIZES, BRING TICKETS | overflow | 1: pseudo | pseudo [_____ŚPÍÑ FÖR PRÍŻÉŚ, BRÍÑĞ T: 218x1 vs 192x1 |
+| budget | hub.tour.settings | SOUND, KEYS, FOG  THE BORING SIGN | overflow | 1: pseudo | pseudo [______ŚÖÜÑĐ, KÉÝŚ, FÖĞ  THÉ B: 243x1 vs 192x1 |
+| budget | hub.tour.story | HOME  IT TURNS, HIT THE WHEEL | overflow | 1: pseudo | pseudo [_____HÖMÉ  ÍT TÜRÑŚ, HÍT THÉ : 209x1 vs 192x1 |
+| budget | hub.tour.upgrades | COINS GO IN, STRONGER GOO COMES OUT | overflow | 1: pseudo | pseudo [______ÇÖÍÑŚ ĞÖ ÍÑ, ŚTRÖÑĞÉR Ğ: 257x1 vs 192x1 |
+| budget | hub.tour.wardrobe | SKINS, HATS, TRAILS  DRY UP IN STYLE | overflow | 1: pseudo | pseudo [______ŚKÍÑŚ, HÁTŚ, TRÁÍŁŚ  ĐR: 261x1 vs 192x1 |
+| budget | hub.tour.wheel_free | SPIN FOR PRIZES, THE FIRST IS FREE | overflow | 1: pseudo | pseudo [______ŚPÍÑ FÖR PRÍŻÉŚ, THÉ FÍ: 247x1 vs 192x1 |
+| budget | hub.tour.wheel | SPIN FOR PRIZES, BRING TICKETS | overflow | 1: pseudo | pseudo [_____ŚPÍÑ FÖR PRÍŻÉŚ, BRÍÑĞ T: 219x1 vs 192x1 |
 | budget | hud.left_last_maze | LEFT LAST MAZE: ATTEMPT {n} | overflow | 1: pseudo | pseudo [____ŁÉFT ŁÁŚT MÁŻÉ: ÁTTÉMPT 8: 196x1 vs 140x- |
 | budget | hud.pod.assist | ASSIST +{percent}% | overflow | 1: pseudo | pseudo [___ÁŚŚÍŚT +25%___]: 102x1 vs 60x1 |
 | budget | hud.pod.attempt_lurkers | ATTEMPT {n} LURKERS | overflow | 1: pseudo | pseudo [___ÁTTÉMPT 88 ŁÜRKÉRŚ___]: 142x1 vs 128x1 |
 | budget | notice.save_failed | SAVE FAILED: COPY YOUR SAVE CODE IN SETTINGS | overflow | 1: pseudo | pseudo [________ŚÁVÉ FÁÍŁÉĐ: ÇÖPÝ ÝÖÜ: 330x1 vs 296x2 |
 | budget | pause.skip_training | SKIP TRAINING | overflow | 1: pseudo | pseudo [__ŚKÍP TRÁÍÑÍÑĞ__]: 98x1 vs 92x1 |
 | budget | pause.skip_tutorial | SKIP TUTORIAL | overflow | 1: pseudo | pseudo [__ŚKÍP TÜTÖRÍÁŁ__]: 100x1 vs 92x1 |
-| budget | result.calm_offer | RELAXED? MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ? MÖRÉ ŚŁÍMÉ, Ñ: 312x1 vs 296x- |
-| budget | settings.relaxed.hint | RELAXED: MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ: MÖRÉ ŚŁÍMÉ, Ñ: 308x1 vs 296x1 |
+| budget | result.calm_offer | RELAXED? MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ? MÖRÉ ŚŁÍMÉ, Ñ: 313x1 vs 296x- |
+| budget | settings.relaxed.hint | RELAXED: MORE SLIME, NO MEDALS OR TICKETS | overflow | 1: pseudo | pseudo [_______RÉŁÁXÉĐ: MÖRÉ ŚŁÍMÉ, Ñ: 309x1 vs 296x1 |
 | budget | skins.locked_pastel | PASTEL LOCKED - WIN {count} RANDOM MAZES ({have}/{count}) | overflow | 2: pseudo, pseudo | pseudo [__________PÁŚTÉŁ ŁÖÇKÉĐ - WÍÑ: 360x1 vs 300x1 |
 | budget | skins.pastel.off | PASTEL: OFF | overflow | 1: pseudo | pseudo [_PÁŚTÉŁ: ÖFF__]: 82x1 vs 72x1 |
-| budget | story.level_7 | COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES | overflow | 1: pseudo | pseudo [________ÇÖŁĐÉR ÑÖW  ŚŁÍMÉ ĐÖÉ: 330x1 vs 296x- |
+| budget | story.level_7 | COLDER NOW  SLIME DOES NOT SHIVER, IT JIGGLES | overflow | 1: pseudo | pseudo [________ÇÖŁĐÉR ÑÖW  ŚŁÍMÉ ĐÖÉ: 331x1 vs 296x- |
 | budget | story.level_8 | A CELL FOR THE FORGOTTEN  YOU ARE UNFORGETTABLE | overflow | 1: pseudo | pseudo [________Á ÇÉŁŁ FÖR THÉ FÖRĞÖT: 358x1 vs 296x- |
 | budget | training.name | SPLASHDOWN | overflow | 1: pseudo | pseudo [_ŚPŁÁŚHĐÖWÑ_]: 158x1 vs 120x1 |
-| budget | wheel.dyes_win | WIN ONE ON THE WHEEL, THEN DYE IT HERE | overflow | 1: pseudo | pseudo [_______WÍÑ ÖÑÉ ÖÑ THÉ WHÉÉŁ, : 279x1 vs 240x1 |
+| budget | wheel.dyes_win | WIN ONE ON THE WHEEL, THEN DYE IT HERE | overflow | 1: pseudo | pseudo [_______WÍÑ ÖÑÉ ÖÑ THÉ WHÉÉŁ, : 280x1 vs 240x1 |
 
 ## budget: accepted in English (the source layout; the same finding in another locale is accepted too)
 

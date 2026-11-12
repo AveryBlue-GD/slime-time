@@ -35,6 +35,8 @@ var _charges_at := 0
 var _wait := START_DELAY
 ## The aim's line showing ("" = the ability's own line): aim_line, or cancel_line while JUMP is held on touch.
 var _aim_text := ""
+## The current line's ability would fire as things stand (_ready_to_fire); its key is locked while not.
+var _ready_shown := true
 var _done_left := -1.0
 var _restart_left := -1.0
 ## The training maze: each line waits for its beat (Training.lesson_beat); `beats` = beats seen this attempt.
@@ -246,6 +248,13 @@ func _physics_process(delta: float) -> void:
 		runner.queue_redraw()
 	if runner.aiming == current:
 		want = cancel_line() if game.touch_controls.cancel_shown() else aim_line(way)
+	var ready := _ready_to_fire(way)
+	if ready != _ready_shown:
+		_ready_shown = ready
+		runner.set_locked(current if ready else "")  # (its key does nothing until it would fire)
+		game.touch_controls.set_coach(current if ready else "")  # (its button blinks only then)
+	if not ready:
+		want = turn_line(way)
 	if want != _aim_text:
 		_aim_text = want
 		game.hud.show_training_line(want if want != "" else line(current))  # ("": the aim was cancelled, back to the ability's line)
@@ -269,6 +278,7 @@ func _next() -> void:
 	if gated and Training.lesson_face(current) != Vector2.ZERO:
 		game.slime.facing = Training.lesson_face(current)  # (the aim starts on the way that shows something)
 	runner.set_locked(current)
+	_ready_shown = true
 	_charges_at = int(runner.charges.get(current, 0))
 	_aim_text = ""
 	game.slime.hold = true
@@ -287,6 +297,43 @@ func _finish_step() -> void:
 	game.hud.hide_training_line()
 	if gated:
 		game.lesson_done(done, _next_waits_here())
+
+
+## True when the current ability's key would do what its line says now. SLIMAKAZE (the one unaimed ability that
+## can be refused) needs room ahead to dash: in the training maze the lesson's way, elsewhere any way off a wall
+## (owner playtest 2026-11-11: the 3 prompt showed while the held direction key had turned the slime to the wall).
+func _ready_to_fire(way: Vector2i) -> bool:
+	if current != "kaze":
+		return true
+	var dir := Abilities.aim(game.slime.facing)
+	if way != Vector2i.ZERO:
+		return dir == way
+	var tile := Vector2i((game.slime.position / Abilities.TILE).floor())
+	return Abilities.dash_tile(game.maze, tile, dir) != tile
+
+
+## The line while the slime faces a way its ability won't fire (_ready_to_fire): turn `way` (ZERO: off the wall).
+static func turn_line(way: Vector2i) -> String:
+	if way != Vector2i.ZERO and on_touch():
+		# i18n: ability tutorial line (training maze, touch: the slime faces the wrong way to dash; push the joystick that way), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*
+		return Loc.t("coach.turn_touch_way", "PUSH THE STICK {way} TO TURN", {way = way_word(way)})
+	if way != Vector2i.ZERO:
+		# i18n: ability tutorial line (training maze: the slime faces the wrong way to dash; press that direction key to turn), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = that direction's key (D, RIGHT, a pad button), {way} = coach.way.*
+		return Loc.t("coach.turn_way", "{key} TO TURN {way}", {key = key_text(_move_action(way)), way = way_word(way)})
+	# i18n: ability tutorial line (the slime faces a wall, so SLIMAKAZE can't dash; turn to an open way first), max 192px, wraps (HUD.show_training_line), 2 lines
+	return Loc.t("coach.turn_open", "TURN AWAY FROM THE WALL FIRST")
+
+
+## The move action of grid direction `way`.
+static func _move_action(way: Vector2i) -> String:
+	match way:
+		Vector2i.UP:
+			return "move_up"
+		Vector2i.DOWN:
+			return "move_down"
+		Vector2i.LEFT:
+			return "move_left"
+	return "move_right"
 
 
 ## The training maze: the way the current lesson is about (ZERO elsewhere, or for a lesson without one).

@@ -16,8 +16,8 @@ const I18N_PER_LOCALE := true
 const Lang := preload("res://scripts/language.gd")
 const LOCALE_DIR := "res://locale"
 ## pixel.png as generated before the i18n work: the 86 English glyphs must stay byte-identical.
-const PIXEL_PNG_MD5 := "d757ad8f711f8c2ec0e1e65a099b736f"
-const PIXEL_BIG_PNG_MD5 := "e1cc2d99b743886aace2b703b875a56f"
+const PIXEL_PNG_MD5 := "e44f69459654922c663408157bba28ac"  # (2026-11-11: the comma and semicolon got a tail)
+const PIXEL_BIG_PNG_MD5 := "505c050ac91a57b495ace0efe642e2a7"
 ## Letters each locale needs even before its translation exists (fonts.md section 3.1; CJK / Thai /
 ## Devanagari / Arabic samples are characters the base subsets always carry).
 const SAMPLES := {

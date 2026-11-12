@@ -181,6 +181,24 @@ func _walk_through(leaps := {}) -> void:
 				Input.action_release(a)
 			for k in 10:
 				await physics_frame
+			if id == "kaze":
+				# (owner playtest 2026-11-11: a held key turned the slime to the wall below and 3 did nothing while its
+				# prompt said to press it; the line asks to turn first and the key waits until the dash would fire)
+				Input.action_press("move_down")
+				for k in 3:
+					await physics_frame
+				Input.action_release("move_down")
+				await physics_frame
+				var way := Vector2i(Training.lesson_face(id))
+				_check(game.hud.training_line_text() == AbilityCoach.turn_line(way) and "kaze" in game.abilities.locked,
+					"kaze facing the wall: asks to turn first, the key waits (%s)" % game.hud.training_line_text())
+				Input.action_press("move_right")
+				for k in 3:
+					await physics_frame
+				Input.action_release("move_right")
+				await physics_frame
+				_check(game.hud.training_line_text() == AbilityCoach.line(id) and not "kaze" in game.abilities.locked,
+					"kaze facing right: the 3 prompt is back (%s)" % game.hud.training_line_text())
 			var lit_before := _lit(game)
 			game.abilities.use(id) if not id in AbilityRunner.AIMED else game.abilities.start_aim(id)
 			await physics_frame

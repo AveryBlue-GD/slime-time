@@ -57,7 +57,8 @@ void fragment() {
 		float top = ext ? 5.0 : 0.0;
 		vec2 px = UV * atlas;
 		float row = floor(px.y / unit) - top;
-		bool mark = ext && row >= 7.0 && texture(TEXTURE, UV).a > 0.5 && texture(TEXTURE, UV).r > 0.75;
+		// (Also on the main atlas: the comma's and semicolon's tails, tools/make_font.py TAILS, 2026-11-11.)
+		bool mark = row >= 7.0 && texture(TEXTURE, UV).a > 0.5 && texture(TEXTURE, UV).r > 0.75;
 		if (row >= 7.0 && !mark) {
 			// Where this glyph's atlas origin lands on screen: the same for every pixel of one
 			// letter, different for each letter drawn. The shadow copy (dark, 1 px right on the

@@ -18,3 +18,4 @@ TRAINING over BACK on the bottom row, touch pause over the ability pod (ar), tra
 
 | date | change | strings added / changed (ctx) | screens / locales with gate warnings |
 |---|---|---|---|
+| 2026-11-11 | SLIMAKAZE lesson asks to turn first when the slime faces the wrong way (AbilityCoach.turn_line); comma / semicolon get a tail under the baseline (tools/make_font.py TAILS, every locale using page 0 punctuation) | coach.turn_way, coach.turn_touch_way, coach.turn_open | not run yet |

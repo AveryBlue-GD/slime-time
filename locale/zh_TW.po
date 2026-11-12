@@ -168,6 +168,27 @@ msgctxt "coach.done"
 msgid "THAT'S EVERY ABILITY, GOOD LUCK"
 msgstr "能力就這些了，祝你好運"
 
+#. ability tutorial line (training maze, touch: the slime faces the wrong way to dash; push the joystick that way), max 192px, wraps (HUD.show_training_line), 2 lines; {way} = coach.way.*
+#. budget: max 192px, lines 2
+#: scripts/ability_coach.gd
+msgctxt "coach.turn_touch_way"
+msgid "PUSH THE STICK {way} TO TURN"
+msgstr ""
+
+#. ability tutorial line (training maze: the slime faces the wrong way to dash; press that direction key to turn), max 192px, wraps (HUD.show_training_line), 2 lines; {key} = that direction's key (D, RIGHT, a pad button), {way} = coach.way.*
+#. budget: max 192px, lines 2
+#: scripts/ability_coach.gd
+msgctxt "coach.turn_way"
+msgid "{key} TO TURN {way}"
+msgstr ""
+
+#. ability tutorial line (the slime faces a wall, so SLIMAKAZE can't dash; turn to an open way first), max 192px, wraps (HUD.show_training_line), 2 lines
+#. budget: max 192px, lines 2
+#: scripts/ability_coach.gd
+msgctxt "coach.turn_open"
+msgid "TURN AWAY FROM THE WALL FIRST"
+msgstr ""
+
 #. ability tutorial (preview): the run starts over now, the tutorial is done; max 192px, wraps (HUD.show_training_line), 2 lines
 #. budget: max 192px, lines 2
 #: scripts/ability_coach.gd

@@ -208,7 +208,7 @@ func _results() -> void:
 		if _code == "en":
 			var want := {3: Rect2(106, 20, 108, 54), 10: Rect2(85, 20, 150, 42)}  # (2 px spaces since 2026-10-21; L3 since UI-09 / UI-12: placed clear of the slime, NEW BEST folded into the banner)
 			if c.get("dry", false):
-				_ok(panel == Rect2(57, 42, 206, 32), "English result panels pinned (dry-up)", str(panel))
+				_ok(panel == Rect2(56, 42, 207, 32), "English result panels pinned (dry-up)", str(panel))
 			elif not c.get("random", false) and want.has(c.level):
 				_ok(panel == want[c.level], "English result panels pinned", "L%d %s" % [c.level, panel])
 		game.free()
