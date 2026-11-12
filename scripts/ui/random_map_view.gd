@@ -18,8 +18,10 @@ var _return_focus: Control
 
 
 ## Builds the view over the whole screen for `maze` and `survey` in `maze_theme` (the maze's own theme), on
-## map paper `paper` in ink `ink` (the worn paper and skin color).
-func open(maze: Dictionary, survey: Dictionary, maze_theme: String, paper: String, ink: Color) -> void:
+## map paper `paper` in ink `ink` (the worn paper and skin color). `coins`: the coin cells to mark (a story
+## level's SLIME SENSE peek: the uncollected coins revealed so far, Game.run_map_coins; a random maze has none).
+func open(maze: Dictionary, survey: Dictionary, maze_theme: String, paper: String, ink: Color,
+		coins: Array[Vector2i] = []) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (all text goes through Loc)
 	theme = UIKit.make_theme()
@@ -40,7 +42,7 @@ func open(maze: Dictionary, survey: Dictionary, maze_theme: String, paper: Strin
 	var top := title.position.y + UIKit.line_h() + UIKit.GAP_M
 	var area := Vector2i(320 - 2 * MARGIN, int(line.position.y - UIKit.GAP_M - top))
 	var sizes := MapView.layout(maze.cells, area, true)
-	var image := MapView.render(maze, survey, sizes, [] as Array[Vector2i], maze_theme, paper, ink)
+	var image := MapView.render(maze, survey, sizes, coins, maze_theme, paper, ink, true)  # (coins already filtered to revealed ones)
 	var fog := ColorRect.new()
 	fog.color = MapView.palette(maze_theme, paper, ink).fog
 	fog.mouse_filter = Control.MOUSE_FILTER_IGNORE

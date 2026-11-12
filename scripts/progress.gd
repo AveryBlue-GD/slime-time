@@ -3669,14 +3669,17 @@ func record_survey(level: int, hard: bool, maze: Dictionary, tiles: PackedByteAr
 
 ## The coins the MAP TABLE draws on a level's map: never a collected one; with the map coin reveal on
 ## (Economy.map_coin_reveal_on: everyone, unless --nocoinreveal) the uncollected coins its survey's
-## runs revealed (`seen_coins`). Hard maps have no coins.
+## runs revealed (`seen_coins`: in the light's reach) or whose cell the map shows as seen (revealed by
+## the trail, a shot or a splat; owner playtest, 2026-11-12). Hard maps have no coins.
 func map_coins(level: int, hard: bool) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	if hard or not Economy.map_coin_reveal_on(dev_tools):
 		return cells
-	var seen: Array = survey_for(level, hard).get("seen_coins", [])
+	var survey := survey_for(level, hard)
+	var seen: Array = survey.get("seen_coins", [])
 	for cell in Levels.story_coin_cells(level):
-		if cell in seen and not has_coin(level, cell):
+		var shown: bool = cell in seen or (not survey.is_empty() and Survey.is_seen(survey, cell * 2 + Vector2i.ONE))
+		if shown and not has_coin(level, cell):
 			cells.append(cell)
 	return cells
 

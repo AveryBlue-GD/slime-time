@@ -3,8 +3,8 @@ extends Node2D
 
 ## SPLASHDOWN's wordless cues (the training maze, docs/tutorial/design.md sections 3, 4 and 14), drawn above the
 ## slime with the level 1-2 glyphs (TutorialCues' static helpers, so both draw identical keycaps):
-## - the move glyph (bound keys, or a d-pad for a pad / the touch joystick) from the start of each attempt
-##   until the slime first moves;
+## - the move glyph (bound keys, or a d-pad for a pad) from the start of each attempt until the slime first
+##   moves; none on touch (owner playtest, 2026-11-12);
 ## - the leap key (SPACE / the bound key, A on a pad, JUMP on touch) with a 2 px hold bar under it, from the
 ##   `"straight"` beat until the first leap: the bar fills while the key is held (it teaches *hold*);
 ## - nothing at all from the `"chalice"` beat on. No arrow, no beacon (D13).
@@ -90,7 +90,9 @@ func _process(delta: float) -> void:
 		progress.note_training_input(Progress.TUTORIAL_LEAP)
 	var live := not finished and not done
 	var fade := minf(delta, MAX_FADE_STEP) * FADE_SPEED
-	move_alpha = move_toward(move_alpha, 1.0 if live and want_move and not _moved else 0.0, fade)
+	# Touch: no move glyph (owner playtest, 2026-11-12: the d-pad picture over the slime goes on phones).
+	var show_move := live and want_move and not _moved and device_for(game) != Platform.INPUT_TOUCH
+	move_alpha = move_toward(move_alpha, 1.0 if show_move else 0.0, fade)
 	leap_alpha = move_toward(leap_alpha, 1.0 if live and want_leap and not _leapt else 0.0, fade)
 	if move_alpha > 0.0 or leap_alpha > 0.0 or drawn_alpha > 0.0:
 		queue_redraw()  # (every frame while shown: the device, the bob and the hold bar follow)

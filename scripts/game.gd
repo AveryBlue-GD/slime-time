@@ -3118,8 +3118,28 @@ func _open_map_view(survey: Dictionary) -> void:
 		var focus := get_viewport().gui_get_focus_owner()
 		if buttons.size() > 3 and is_instance_valid(buttons[3]) and not (focus in buttons):
 			(buttons[3] as Button).grab_focus())  # (back on MAP, even when it was clicked)
-	random_map_view.open(maze, survey, theme, progress.map_paper, progress.skin_color())
+	random_map_view.open(maze, survey, theme, progress.map_paper, progress.skin_color(), run_map_coins(survey))
 	DevLog.log_event(get_tree(), "random maze map opened", self)
+
+
+## The coins a map opened mid-run (SLIME SENSE, DEV MAP) marks: the ones still lying in this maze (a
+## collected coin leaves `coins` at once) that this run's light reached (survey_coins), that an earlier run
+## revealed (the level's MAP TABLE coins) or whose cell `survey` shows as seen. None with the map coin
+## reveal off.
+func run_map_coins(survey: Dictionary) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	if progress == null or not Economy.map_coin_reveal_on(progress.dev_tools):
+		return cells
+	var earlier: Array[Vector2i] = []
+	if not is_random() and not descent and not training:
+		earlier = progress.map_coins(level, hard_mode)
+	for coin in coins:
+		if not is_instance_valid(coin):
+			continue
+		var cell: Vector2i = coin.cell
+		if cell in survey_coins or cell in earlier or Survey.is_seen(survey, cell * 2 + Vector2i.ONE):
+			cells.append(cell)
+	return cells
 
 
 ## The dry-up row's MAP button (story levels only): opens the MAP TABLE on this level.

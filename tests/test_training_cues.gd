@@ -219,7 +219,13 @@ func _training_case() -> void:
 			_check(faults.is_empty(), "move glyph, keys: the level 1-2 keys, %d px taller, letters clear of the edges (%s)" % [TrainingCues.KEY_TOP_PAD, ", ".join(faults)])
 		else:
 			_check(pen.lines == level_pen.lines, "move glyph, %s: the same pixels as level 1-2's" % device)
+	# Touch (phones): no move glyph at all (owner playtest, 2026-11-12); back on keys it returns.
+	_device("touch")
+	await _physics_frames(40)
+	_check(cues.move_alpha == 0.0, "touch: no move glyph over the slime (alpha %.2f)" % cues.move_alpha)
 	_device("keys")
+	await _physics_frames(40)
+	_check(cues.move_alpha > 0.9, "keys again: the move glyph is back (alpha %.2f)" % cues.move_alpha)
 
 	# Moving fades it and notes MOVE (in the session, not the save).
 	var dir := StartDirs.open_dir(game.maze, game.maze.start)

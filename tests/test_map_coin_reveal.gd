@@ -42,6 +42,7 @@ func _initialize() -> void:
 	_test_collected_never_drawn()
 	await _test_reveal()
 	await _test_not_outside_dev()
+	await _test_run_map()
 	_test_child_flag()
 
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save))
@@ -73,7 +74,17 @@ func _test_collected_never_drawn() -> void:
 	var normal: Array[Vector2i] = progress.map_coins(2, false)
 	_check(not cells[0] in normal and normal.size() == cells.size() - 1, "normal mode: the collected coin is absent, the other revealed ones are there (%d)" % normal.size())
 	survey.erase("seen_coins")
-	_check(progress.map_coins(2, false).is_empty(), "...no revealed coins, no coin marks")
+	var by_cell: Array[Vector2i] = progress.map_coins(2, false)
+	_check(not cells[0] in by_cell and by_cell.size() == cells.size() - 1,
+		"...without seen_coins, the coins on seen cells (all of a full survey) still show, the collected one not (%d)" % by_cell.size())
+	progress.maps[progress.survey_key(2, false)] = Survey.blank(maze)
+	_check(progress.map_coins(2, false).is_empty(), "...nothing seen, no revealed coins: no coin marks")
+	var part := Survey.blank(maze)
+	Survey.mark_seen(part, cells[1] * 2 + Vector2i.ONE)
+	progress.maps[progress.survey_key(2, false)] = part
+	var one: Array[Vector2i] = progress.map_coins(2, false)
+	_check(one.size() == 1 and one[0] == cells[1], "...only the coin whose cell was revealed shows (%s)" % [one])
+	progress.maps[progress.survey_key(2, false)] = survey
 	survey.seen_coins = seen
 	progress.dev_tools = true
 	var dev: Array[Vector2i] = progress.map_coins(2, false)
@@ -200,6 +211,36 @@ func _test_not_outside_dev() -> void:
 	Economy.mapcoinreveal_force = -1
 	progress.dev_tools = false
 	progress.upgrades["brightness"] = 0
+
+
+## A map opened mid-run (SLIME SENSE's peek in a story level, DEV MAP; Game.run_map_coins): a coin shows once its
+## cell is revealed (or the light reached it) and goes the moment it is collected (owner playtest, 2026-11-12).
+func _test_run_map() -> void:
+	progress.reset_progress()
+	progress.saving_enabled = false
+	progress.tutorial_seen = 3
+	var game := await _spawn_running(2)
+	_check(game.coins.size() >= 2, "(level 2 has coins: %d)" % game.coins.size())
+	var a: Coin = game.coins[0]
+	var b: Coin = game.coins[1]
+	game.survey_coins.clear()
+	var far := true
+	for coin: Coin in game.coins:
+		far = far and not Survey.is_seen(game._survey_so_far(), coin.cell * 2 + Vector2i.ONE)
+	if far:
+		_check(game.run_map_coins(game._survey_so_far()).is_empty(), "nothing revealed yet: no coins on the run's map")
+	game.survey_tiles[(a.cell.y * 2 + 1) * game.maze.size.x + a.cell.x * 2 + 1] = 1
+	var shown: Array[Vector2i] = game.run_map_coins(game._survey_so_far())
+	_check(a.cell in shown, "a coin whose cell was revealed shows on the run's map (%s)" % [shown])
+	game.survey_coins.append(b.cell)
+	shown = game.run_map_coins(game._survey_so_far())
+	_check(a.cell in shown and b.cell in shown, "...and one the light reached (%s)" % [shown])
+	game.coins.erase(a)  # (as _pick_up_coins does on collecting it)
+	shown = game.run_map_coins(game._survey_so_far())
+	_check(not a.cell in shown and b.cell in shown, "a collected coin is gone from the run's map at once (%s)" % [shown])
+	var img := MapView.render(game.maze, game._survey_so_far(), MapView.layout(game.maze.cells, Vector2i(304, 130), true), shown, "", "", Color.WHITE, true)
+	_check(_coin_px(img) > 0, "...and the remaining one is drawn")
+	await _stop(game)
 
 
 func _test_child_flag() -> void:
