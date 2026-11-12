@@ -76,7 +76,7 @@ if [[ "${BUILD_ONLY:-}" == "1" ]]; then
 	exit 0
 fi
 
-DEVICE=$(xcrun devicectl list devices 2>/dev/null | awk '/physical/ && (/connected/ || /available/) {for (i = 1; i <= NF; i++) if ($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) {print $i; exit}}')
+DEVICE=$(xcrun devicectl list devices 2>/dev/null | awk '/physical/ && /iPhone/ && !/unavailable/ && (/connected/ || /available/) {for (i = 1; i <= NF; i++) if ($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) {print $i; exit}}')
 if [[ -z "$DEVICE" ]]; then
 	echo "Built, but no iPhone found: plug it in, unlock it, and run this again." >&2
 	exit 1
