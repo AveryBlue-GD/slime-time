@@ -3067,12 +3067,18 @@ func open_dev_map() -> void:
 	_open_map_view(dev_full_map() if dev_bright else _survey_so_far())
 
 
-## This maze's map as far as this run (and, in a random maze, its earlier tries) has seen it.
+## This maze's map as far as this run and the maze's earlier tries have seen it: a random maze's earlier tries
+## (Progress.random_map), a story level's MAP TABLE survey of every recorded run (owner playtest, 2026-11-12:
+## the SLIME SENSE peek shows the level's whole progress, not only this attempt's). The route is this run's.
 func _survey_so_far() -> Dictionary:
 	var survey := Survey.blank(maze)
-	var before: Dictionary = progress.random_map_for(attempt_key) if is_random() else {}
-	if not before.is_empty():
-		Survey.merge_seen(survey, before.seen)
+	var before: Dictionary = {}
+	if is_random():
+		before = progress.random_map_for(attempt_key)
+	elif not descent and not training and level >= 1 and level <= Levels.COUNT:
+		before = progress.survey_for(level, hard_mode)
+	if Survey.fits(before, maze) and (before.seen as PackedByteArray).size() == (survey.seen as PackedByteArray).size():
+		survey.seen = (before.seen as PackedByteArray).duplicate()  # (packed bits, as in `survey`: merge_seen takes one byte per tile)
 	Survey.merge_seen(survey, survey_tiles)
 	survey.goal = survey_goal or before.get("goal", false)
 	if survey.goal:

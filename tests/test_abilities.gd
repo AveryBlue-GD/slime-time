@@ -256,6 +256,7 @@ func Main() -> GDScript:
 # ---------------------------------------------------------------- SLIME SPLAT
 
 func _splat() -> void:
+	_check(Abilities.splat_area(1) == 2 and Abilities.splat_area(2) == 3 and Abilities.splat_area(3) == 4, "GOO GRENADE blast 5x5 / 7x7 / 9x9 by level")
 	_check(Abilities.splat_range(1) == 3 and Abilities.splat_range(2) == 4 and Abilities.splat_range(3) == 5, "GOO GRENADE lands 3 / 4 / 5 tiles ahead")
 	for level in [1, 3]:
 		_state({splat = level})
@@ -270,9 +271,9 @@ func _splat() -> void:
 		_check(not game.abilities.flying.is_empty(), "...it flies first (a lob)")
 		game.abilities.flush()
 		var after := _snapshot(game)
-		var area := Abilities.burst_tiles(game.maze, land)
-		var r := Economy.SPLAT_AREA
-		var want := 0  # the 5x5, clipped to the maze
+		var area := Abilities.burst_tiles(game.maze, land, level)
+		var r := Abilities.splat_area(level)
+		var want := 0  # the 5x5 / 9x9, clipped to the maze
 		for y in range(land.y - r, land.y + r + 1):
 			for x in range(land.x - r, land.x + r + 1):
 				if x >= 0 and y >= 0 and x < game.maze.size.x and y < game.maze.size.y:
@@ -284,9 +285,40 @@ func _splat() -> void:
 		for t in _changed(before, after):
 			if not t in area:
 				stray.append(t)
-		_check(ok and stray.is_empty(), "the burst reveals exactly the 5x5 around the landing tile %s (stray %s)" % [land, stray])
+		_check(ok and stray.is_empty(), "the burst reveals exactly the %dx%d around the landing tile %s (stray %s)" % [2 * r + 1, 2 * r + 1, land, stray])
 		_check(game.abilities.get_children().any(func(c: Node) -> bool: return c is Sprite2D), "...with a fading glow")
 		await _stop(game)
+	# The throw distance is the player's pick up to the owned level's (owner, 2026-11-12); the blast keeps its size.
+	_state({splat = 3})
+	var picker := await _spawn(4)
+	var runner: AbilityRunner = picker.abilities
+	var picks := [runner.splat_reach()]
+	runner.step_splat_pick()
+	picks.append(runner.splat_reach())  # (not aiming: no step)
+	var spot3 := _wall_spot(picker, Abilities.splat_range(1))
+	_place(picker, spot3.tile, spot3.dir)
+	runner.start_aim("splat")
+	for i in 3:
+		runner.step_splat_pick()
+		picks.append(runner.splat_reach())
+	_check(picks == [5, 5, 3, 4, 5], "GOO GRENADE 3: the aim steps the throw 5 -> 3 -> 4 -> 5 (%s)" % [picks])
+	runner.step_splat_pick()
+	var near := Abilities.lob_tile(picker.maze, spot3.tile, spot3.dir, 3)
+	var before3 := _snapshot(picker)
+	runner.fire_aim()
+	runner.flush()
+	var after3 := _snapshot(picker)
+	var changed3 := _changed(before3, after3)
+	var blast3 := Abilities.burst_tiles(picker.maze, near, 3)
+	_check(changed3.all(func(t: Vector2i) -> bool: return t in blast3) and changed3.size() > 25,
+		"...a level 1 distance throw lands 3 tiles ahead with the level 3 blast (%d tiles changed)" % changed3.size())
+	await _stop(picker)
+	_state({splat = 1})
+	var single := await _spawn(4)
+	single.abilities.start_aim("splat")
+	single.abilities.step_splat_pick()
+	_check(single.abilities.splat_reach() == 3, "GOO GRENADE 1: one distance only, nothing to step")
+	await _stop(single)
 	var maze: Dictionary = Levels.story_maze(4, false)
 	var size: Vector2i = maze.size
 	_check(Abilities.lob_tile(maze, Vector2i(1, 1), Vector2i.LEFT, 6) == Vector2i(0, 1)

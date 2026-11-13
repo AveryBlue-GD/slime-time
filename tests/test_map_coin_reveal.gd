@@ -241,6 +241,27 @@ func _test_run_map() -> void:
 	var img := MapView.render(game.maze, game._survey_so_far(), MapView.layout(game.maze.cells, Vector2i(304, 130), true), shown, "", "", Color.WHITE, true)
 	_check(_coin_px(img) > 0, "...and the remaining one is drawn")
 	await _stop(game)
+	# Earlier runs: the mid-run map shows the level's whole recorded progress (the MAP TABLE survey) plus this run's,
+	# with the coins on cells an earlier run revealed (owner playtest, 2026-11-12).
+	var maze := Levels.story_maze(2)
+	var cells: Array[Vector2i] = Levels.story_coin_cells(2)
+	var earlier := Survey.blank(maze)
+	var far_cell: Vector2i = cells[cells.size() - 1]
+	Survey.mark_seen(earlier, far_cell * 2 + Vector2i.ONE)
+	Survey.mark_seen(earlier, maze.goal * 2 + Vector2i.ONE)
+	earlier.goal = true
+	progress.maps[progress.survey_key(2, false)] = earlier
+	game = await _spawn_running(2)
+	var so_far: Dictionary = game._survey_so_far()
+	_check(Survey.is_seen(so_far, far_cell * 2 + Vector2i.ONE) and so_far.goal,
+		"the mid-run map includes what earlier runs revealed (the far coin's cell, the chalice)")
+	_check(far_cell in game.run_map_coins(so_far), "...and the uncollected coin an earlier run revealed")
+	for coin: Coin in game.coins.duplicate():
+		if coin.cell == far_cell:
+			game.coins.erase(coin)
+	_check(not far_cell in game.run_map_coins(game._survey_so_far()), "...gone once collected")
+	await _stop(game)
+	progress.maps = {}
 
 
 func _test_child_flag() -> void:

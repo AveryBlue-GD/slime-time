@@ -16,7 +16,8 @@ extends Node2D
 const Z := 12
 ## The goo trail's radius (game.TRAIL_RADIUS) for the dash's smear, and the bomb's splash (a landing's).
 const TRAIL_RADIUS := Economy.REVEAL_RADIUS
-const BURST_RADIUS := 18.0  # (11 for the old 3x3 blast)
+## Px of goo per tile of the blast's width (18 px for a 5x5, about 11 for the old 3x3).
+const BURST_GOO_PER_TILE := 3.6
 
 var game: Node2D
 var slime: Slime
@@ -44,6 +45,13 @@ var locked: Array[String] = []
 ## Ticks a straight aim must hold after a diagonal one before it takes over (see _aim_step).
 const AIM_SETTLE := 6
 var _aim_settle := 0
+## GOO GRENADE's throw distance, as the level whose SPLAT_RANGE it uses (owner, 2026-11-12: any distance up to the
+## owned level's). Starts at the owned level (the longest) each attempt; while aiming, pushing the direction already
+## aimed again (from letting go: a key tap, a stick or joystick flick) steps it one level out, the longest wrapping
+## back to level 1. The blast stays the owned level's size whatever the distance.
+var splat_pick := 0
+var _aim_from_neutral := false
+const AIM_OPTION_DOT := Color(1.0, 1.0, 1.0, 0.4)
 
 
 ## The runner for `owner_game`'s run (added as its child), or null when this run has no abilities.
@@ -64,6 +72,7 @@ static func create(owner_game: Node2D) -> AbilityRunner:
 	runner.levels = owned
 	for id: String in owned:
 		runner.charges[id] = Abilities.charges(id, owned[id])
+	runner.splat_pick = int(owned.get("splat", 0))
 	runner.z_index = Z
 	owner_game.add_child(runner)
 	runner.slime.dash_hit.connect(runner._on_dash_hit)
@@ -125,6 +134,7 @@ func start_aim(id: String) -> bool:
 		return false
 	aiming = id
 	aim_dir = Abilities.aim(slime.facing)
+	_aim_from_neutral = false  # (a direction held as the aim starts doesn't step the distance)
 	slime.aim_lock = true
 	slime.velocity = Vector2.ZERO  # (it stops dead: a held stick's glide doesn't slide on while it aims, owner 2026-10-23)
 	game.touch_controls.set_aim_ring(true)  # (touch: JUMP fires it, so JUMP blinks)
@@ -212,6 +222,11 @@ func _aim_step() -> void:
 		return
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var want := Abilities.aim8(v)
+	if v == Vector2.ZERO:
+		_aim_from_neutral = true
+	elif want == aim_dir and _aim_from_neutral:
+		_aim_from_neutral = false
+		step_splat_pick()
 	# Letting go of a diagonal never lands both keys on the same tick: a straight aim right after a
 	# diagonal one has to hold AIM_SETTLE ticks first (so the diagonal stays aimed for JUMP).
 	var diagonal_left := aim_dir.x != 0 and aim_dir.y != 0 and (want.x == 0 or want.y == 0)
@@ -219,6 +234,7 @@ func _aim_step() -> void:
 	if v != Vector2.ZERO and want != aim_dir and (not diagonal_left or _aim_settle >= AIM_SETTLE):
 		aim_dir = want
 		_aim_settle = 0
+		_aim_from_neutral = false
 		slime.facing = Vector2(aim_dir).normalized()
 		queue_redraw()
 	if Input.is_action_just_pressed("jump"):
@@ -232,6 +248,21 @@ func _aim_step() -> void:
 				aiming = id  # (the other aimed ability: switch to it)
 				queue_redraw()
 			return
+
+
+## GOO GRENADE aim: one distance step out (see splat_pick); the longest wraps back to the shortest. Only while the
+## grenade is aimed and more than one distance is owned.
+func step_splat_pick() -> void:
+	if aiming != "splat" or int(levels.get("splat", 0)) < 2:
+		return
+	splat_pick = splat_pick % int(levels.splat) + 1
+	_sfx("click", -8.0, 0.9 + 0.1 * splat_pick)
+	queue_redraw()
+
+
+## Tiles ahead the grenade lands at the picked distance.
+func splat_reach() -> int:
+	return Abilities.splat_range(clampi(splat_pick, 1, int(levels.get("splat", 1))))
 
 
 ## A left click (mouse) fires while aiming.
@@ -256,8 +287,12 @@ func _draw() -> void:
 		for t in Abilities.rifle_tiles(game.maze, tile, aim_dir, Abilities.rifle_range(levels.rifle)):
 			draw_rect(Rect2((Vector2(t) + Vector2(0.5, 0.5)) * size - Vector2.ONE, Vector2(2, 2)), AIM_DOT)
 	else:
-		var land := Abilities.lob_tile(game.maze, tile, aim_dir, Abilities.splat_range(levels.splat))
-		var r := Economy.SPLAT_AREA
+		for level in range(1, int(levels.splat) + 1):  # (the other distances it could be stepped to: a dim dot each)
+			if level != splat_pick:
+				var option := Abilities.lob_tile(game.maze, tile, aim_dir, Abilities.splat_range(level))
+				draw_rect(Rect2((Vector2(option) + Vector2(0.5, 0.5)) * size - Vector2.ONE, Vector2(2, 2)), AIM_OPTION_DOT)
+		var land := Abilities.lob_tile(game.maze, tile, aim_dir, splat_reach())
+		var r := Abilities.splat_area(levels.splat)
 		var box := Rect2(Vector2(land - Vector2i.ONE * r) * size, Vector2.ONE * size * (2 * r + 1))
 		draw_rect(box.grow(-1.0), AIM_DOT, false, 1.0)
 		draw_rect(Rect2((Vector2(land) + Vector2(0.5, 0.5)) * size - Vector2(1.5, 1.5), Vector2(3, 3)), AIM_DOT)
@@ -384,7 +419,7 @@ func _shot_hit(end: Vector2, dir: Vector2) -> void:
 # ---------------------------------------------------------------- SLIME SPLAT
 
 func _throw_splat(tile: Vector2i, dir: Vector2i) -> void:
-	var land := Abilities.lob_tile(game.maze, tile, dir, Abilities.splat_range(levels.splat))
+	var land := Abilities.lob_tile(game.maze, tile, dir, splat_reach())
 	var bomb := GooBomb.new()
 	bomb.runner = self
 	bomb.from = slime.position
@@ -396,13 +431,14 @@ func _throw_splat(tile: Vector2i, dir: Vector2i) -> void:
 
 
 func _bomb_burst(tile: Vector2i, at: Vector2) -> void:
-	var burst := Abilities.burst_tiles(game.maze, tile)
+	var r := Abilities.splat_area(levels.splat)
+	var burst := Abilities.burst_tiles(game.maze, tile, levels.splat)
 	for t in burst:
 		game.reveal_tile(t, false)
 	if game.lurkers != null:
 		game.lurkers.stun_tiles(burst, Economy.LURKER_STUN_SPLAT)  # (BM-01: the splat stuns lurkers in its blast)
-	game._paint_goo(at, BURST_RADIUS)
-	var glow := Fx.make_light(32 * (2 * Economy.SPLAT_AREA + 1), Color(game.skin_color, 0.55))  # 96 for a 3x3 blast
+	game._paint_goo(at, BURST_GOO_PER_TILE * (2 * r + 1))
+	var glow := Fx.make_light(32 * (2 * r + 1), Color(game.skin_color, 0.55))  # 96 for a 3x3 blast
 	glow.position = at
 	glow.z_index = 1  # (relative: above this runner, so above the fog)
 	add_child(glow)

@@ -198,6 +198,11 @@ static func splat_range(level: int) -> int:
 	return _by_level(Economy.SPLAT_RANGE, level)
 
 
+## SLIME SPLAT: the blast's half-width (tiles) at `level`: a (2r + 1)^2 square.
+static func splat_area(level: int) -> int:
+	return _by_level(Economy.SPLAT_AREA, level)
+
+
 ## SLIMAKAZE: the splatter's radius (tiles) at `level`.
 static func kaze_radius(level: int) -> float:
 	return _by_level(Economy.KAZE_RADIUS, level)
@@ -225,10 +230,10 @@ static func lob_tile(maze: Dictionary, from: Vector2i, dir: Vector2i, reach: int
 	return Vector2i(clampi(to.x, 0, maze.size.x - 1), clampi(to.y, 0, maze.size.y - 1))
 
 
-## SLIME SPLAT: the tiles its burst reveals (floor and wall alike), clipped to the maze.
-static func burst_tiles(maze: Dictionary, center: Vector2i) -> Array[Vector2i]:
+## SLIME SPLAT: the tiles its burst reveals at `level` (floor and wall alike), clipped to the maze.
+static func burst_tiles(maze: Dictionary, center: Vector2i, level := 1) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	var r := Economy.SPLAT_AREA
+	var r := splat_area(level)
 	for dy in range(-r, r + 1):
 		for dx in range(-r, r + 1):
 			var tile := center + Vector2i(dx, dy)
