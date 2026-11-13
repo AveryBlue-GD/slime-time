@@ -57,7 +57,7 @@ Three active ABILITIES bought with tickets in the cauldron's TICKETS tab (separa
 
 **Buff (owner, 2026-10-15: "far too weak"):** abilities now INTENTIONALLY reveal past walls - the rifle pierces them,
 the bomb is lobbed over them, the SLIMAKAZE splatter reaches the corridors beyond (only the physical dash stops at a
-wall). Per-level numbers: `Economy.RIFLE_RANGE` [8, 11, 14], `SPLAT_RANGE` [4, 5, 6], `KAZE_RADIUS` [6, 7, 8],
+wall). Per-level numbers: `Economy.RIFLE_RANGE` [8, 11, 14], `SPLAT_RANGE` [3, 4, 5], `KAZE_RADIUS` [6, 7, 8],
 `KAZE_CHANCE_NEAR / FAR` 0.9 / 0.4 (was 5.5 tiles, 0.75 / 0.25, with the rifle and bomb stopped by walls). Nothing is
 revealed outside the maze; a reveal over the goal's tile only shows the chalice / ticket (and marks it on the trail
 map), never takes it. Balance: prices and costs are unchanged (charges: see Decisions, always 1); abilities stay optional ticket purchases, and

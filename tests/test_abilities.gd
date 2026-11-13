@@ -256,7 +256,7 @@ func Main() -> GDScript:
 # ---------------------------------------------------------------- SLIME SPLAT
 
 func _splat() -> void:
-	_check(Abilities.splat_range(1) == 2 and Abilities.splat_range(2) == 3 and Abilities.splat_range(3) == 4, "GOO GRENADE lands 2 / 3 / 4 tiles ahead")
+	_check(Abilities.splat_range(1) == 3 and Abilities.splat_range(2) == 4 and Abilities.splat_range(3) == 5, "GOO GRENADE lands 3 / 4 / 5 tiles ahead")
 	for level in [1, 3]:
 		_state({splat = level})
 		var game := await _spawn(4)
