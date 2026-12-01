@@ -1562,9 +1562,10 @@ func _escape_ladder() -> bool:
 		if k == "main":
 			var g = current_scene
 			if g.pause_menu.visible:
-				var qb := button_with(g, "QUIT TO HUB")
+				# (by its translated text: a walk may have picked another language on the LANGUAGE screen)
+				var qb := button_with(g, Loc.t("pause.quit_hub", "QUIT TO HUB"))
 				if qb == null:
-					qb = button_with(g, "SKIP TRAINING")  # (the same button in the SPLASHDOWN training maze, on a replay)
+					qb = button_with(g, Loc.t("pause.skip_training", "SKIP TRAINING"))  # (the same button in the SPLASHDOWN training maze, on a replay)
 				if qb == null and g.get("training") == true:
 					# (the first training run has no SKIP TRAINING: leave it the way its win row's HUB does)
 					g.pause_menu.resume()
